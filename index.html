@@ -1,0 +1,2070 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; img-src data: blob:; media-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>品创dsp · 投放工作台</title>
+<style>
+:root{font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.62;color:#182940;background:#f3f6fb;--blue:#245cf4;--ink:#142841;--muted:#63768e;--line:#dfe6f0;--green:#008468;--nav:202px;--shadow:0 4px 12px #233e6906}
+*{box-sizing:border-box}body,p,h1,h2,h3,h4,ul,ol,pre{margin:0}body{min-width:320px}p,h1,h2,h3,b,small,div,span{overflow-wrap:anywhere}h1,h2,h3,h4{line-height:1.45}h1{font-size:23px;letter-spacing:-.6px}h2{font-size:17px}h3{font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}button:disabled{opacity:.46;cursor:not-allowed}button:not(:disabled){transition:background .17s,color .17s,border-color .17s,box-shadow .17s}
+input,select,textarea{display:block;width:100%;min-width:0;height:38px;border:1px solid #ced9e8;border-radius:7px;padding:6px 10px;background:white;outline:none}textarea{height:auto;resize:vertical}input:read-only:not([type=checkbox],[type=radio],[type=file]){background:#f5f7fc;color:#536883}input:focus,select:focus,textarea:focus{border-color:#5c89f8;box-shadow:0 0 0 3px #245cf41a}
+input[type=radio],input[type=checkbox]{cursor:pointer;display:inline-block;vertical-align:middle;width:16px;height:16px;accent-color:#245cf4;margin:0 5px 0 0;padding:0;flex:none}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #7fafff;outline-offset:3px}
+[hidden]{display:none!important}img{max-width:100%;object-fit:cover}svg{vertical-align:middle;flex:none}label{color:#41536d;font-size:13px;font-weight:500}label>input,label>select{font-weight:400;font-size:14px}
+summary{cursor:pointer;font-weight:600;color:#304c73}details[open]>summary{margin-bottom:12px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}table{width:100%;border-spacing:0;border-collapse:collapse;text-align:left;font-size:13px}th,td{padding:14px 17px;border-bottom:1px solid #e9eef6}td{vertical-align:middle}tr:last-child td{border:0}th{font-size:12px;background:#f7f9fc;color:#60728c;font-weight:500}td:first-child{font-weight:500}code,pre{font:12.5px/1.67 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}code{color:#1b57b0}pre{background:#132940;color:#d1f5ed;border-radius:9px;padding:16px 18px;overflow:auto;max-height:480px;text-align:left}
+.card{background:white;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}.pad{padding:20px}.row,.between{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.stack{display:grid;gap:16px;min-width:0;align-content:start}.stack>*{min-width:0}.muted{color:var(--muted)}.small{font-size:12px}.note{padding:12px 15px;background:#eef4ff;border-radius:8px;color:#305487;font-size:13px}.note.warn{background:#fff5e7;color:#915319}.note.good{background:#eaf9f5;color:#00785e}.note.bad{background:#fff1f2;color:#b63246}.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:#1d5cd9;border-radius:6px;line-height:1.65;background:#edf3ff;padding:2px 8px;white-space:nowrap;vertical-align:middle}.tag.good{background:#e3f8f1;color:#007c5d}.tag.warn{background:#fff2dc;color:#995608}.tag.bad{background:#ffedf0;color:#c02a41}.tag.gray{background:#eff2f7;color:#526782}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:37px;line-height:1.5;border:1px solid #d2dcea;border-radius:7px;padding:7px 14px;background:#fff;color:#2e4560;font-weight:500;font-size:13px;max-width:100%;white-space:normal}.btn:hover:not(:disabled){color:#2358ec;background:#f6f9ff;border-color:#a6bef5}.btn.primary{background:#245cf4;border-color:#245cf4;color:#fff;box-shadow:0 3px 6px #245cf416}.btn.primary:hover:not(:disabled){background:#164cd8;color:white;border-color:#164cd8}.btn.ghost{color:#215ce7;background:none;border-color:transparent;padding-inline:5px}.btn.danger{color:#c43243}.btn.sm{font-size:12px;padding:5px 9px;min-height:30px}.btn.accent{background:#008468;color:white;border-color:#008468}.btn.accent:not(:disabled):hover{background:#026350;color:#fff}
+#toast{position:fixed;z-index:200;left:50%;top:21px;transform:translateX(-50%);width:max-content;max-width:90%;box-shadow:0 9px 30px #06204822;border:1px solid #ccdee4;background:#16304d;color:#fff;padding:11px 20px;border-radius:10px;pointer-events:none;font-size:13px}
+dialog{border:0;border-radius:16px;color:var(--ink);padding:0;width:550px;max-width:94vw;max-height:88vh;box-shadow:0 20px 100px #0d1d4640}dialog::backdrop{background:#0a1b3959;backdrop-filter:blur(2px)}dialog .pad{padding:24px}dialog .between h2{flex:1}dialog .foot{padding:16px 22px;border-top:1px solid var(--line);justify-content:flex-end;background:#fafbfd}
+#rail{background:#12223e;color:#c6d2e7;position:fixed;inset:0 auto 0 0;width:var(--nav);display:flex;flex-direction:column;padding:0 14px 18px;overflow:auto;z-index:10}#rail .brand{height:74px;flex:none;font-size:19px;letter-spacing:.2px;padding:0 9px;color:white;width:100%;font-weight:650}#rail .brand span{font-weight:500;color:#acbfde;font-size:11px}#rail .railgroup{margin:19px 13px 7px;color:#8ea5c6;font-size:11px;letter-spacing:1px}#rail .navitem{display:flex;gap:12px;align-items:center;padding:11px 14px;margin:3px 0;border-radius:8px;width:100%;font-weight:450;min-height:43px;line-height:1.4;text-align:left}#rail .navitem:hover{background:#203656}#rail .navitem.on{background:#285fea;color:white;box-shadow:0 3px 10px #092b7226;font-weight:550}#rail .navitem small{margin-left:auto;background:#ffffff15;border-radius:5px;padding:1px 6px;color:#dbe7fa}#rail .railbase{margin-top:auto;padding-top:26px}#rail .railbase>div{border-top:1px solid #2e415f;padding:17px 9px 0;font-size:12px;color:#a0b7d1}#rail .railbase .navitem{font-size:13px;color:#c4d1e5}
+#frame{margin-left:var(--nav)}.shell-top{padding:0 29px;background:#fff;border-bottom:1px solid var(--line);min-height:63px;font-size:13px}.shell-top .org{font-weight:600;font-size:14px}.shell-top .space{border-left:1px solid #dce4ed;padding-left:15px;margin-left:6px}.shell-top .user{display:grid;place-items:center;background:#e7f0ff;border-radius:50%;color:#2154ad;font-weight:600;height:32px;width:32px}.shell-top .mobileOnly{display:none}.signal{width:7px;height:7px;display:inline-block;background:#0baf82;border-radius:50%}.signal.off{background:#c0ccdb}
+#workspace{padding:23px 29px 35px;max-width:1420px;margin:0 auto}#workspace>.worktitle{margin-bottom:18px}#workspace>.worktitle p{font-size:13px;color:#63768e;margin-top:5px}#workspace>.worktitle>div:first-child{flex:auto}.footnote{color:#72849b;font-size:12px;margin-top:25px}
+.splash{display:flex;position:relative;isolation:isolate;overflow:hidden;align-items:center;min-height:229px;background:#ebf3ff;padding:32px 34px;border:1px solid #d4e2f2;color:#132c56;border-radius:16px}
+.splash .backdrop{pointer-events:none;position:absolute;z-index:-1;inset:0 0 0 auto;width:62%;background-position:50% 55%;background-size:cover}
+.splash:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#edf4ff 15%,#eaf3ff 38%,#eaf3ffbf 46%,#eaf3ff00 68%)}
+.splash .heroText{position:relative;max-width:50%;z-index:1}
+.splash h2{font-size:27px;letter-spacing:-.7px;margin:10px 0 8px;font-weight:680}.splash p{font-size:14px;color:#425e81;max-width:390px}.splash .row{margin-top:22px}.splash .btn{font-size:14px;padding:10px 19px}.splash .over{display:flex;gap:10px;align-items:center;color:#335782;letter-spacing:.4px;font-size:12px;font-weight:600}.splash .over:before{content:'';height:2px;width:24px;background:#3169ef}.splash .caption{color:white;position:absolute;bottom:15px;right:18px;font-size:12px;text-shadow:0 1px 2px #152d4d}
+.way{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.way button{position:relative;padding:16px;border-radius:10px;border:1px solid #e0e7f2;display:flex;align-items:flex-start;flex-direction:column;text-align:left;gap:6px;min-width:0}.way button .between{width:100%;margin-bottom:6px;align-items:center}.way button b{font-size:15px;font-weight:600}.way button .minor{font-size:12px;color:#697894}.way button .box,.quickico{width:34px;height:34px;border-radius:9px;display:inline-grid;place-items:center;background:#eef3fc;color:#446389}.way button .num{font-size:12px;font-weight:600;color:#8191aa;font-variant-numeric:tabular-nums}
+.way button.selected,.way button:hover{border-color:#99b6f8;background:#f7faff}.way button.selected .box{color:white;background:#245cf4}.way button.done .box{background:#e3f8f1;color:#008468}
+.dcols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}.itemline{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf1f6}.itemline:last-child{border:0;padding-bottom:0}.itemline>div:nth-child(2){flex:1;min-width:0}.itemline img,.photoThumb{height:50px;width:50px;border-radius:8px;flex-shrink:0}.itemline .time{font-size:12px;color:#647992;white-space:nowrap}.infoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}.infoGrid>div{font-size:14px}.infoGrid small,.detailK small{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.headline{padding:16px 20px;border-bottom:1px solid #e9eff7}.hscroll{overflow:auto}.hscroll table{min-width:740px}td b{font-weight:600}.flexname{display:flex;gap:10px;align-items:center;min-width:166px;max-width:320px}.rightBtns{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.emptybox{text-align:center;padding:44px 20px;display:grid;gap:12px;justify-items:center}.emptybox .quickico{height:50px;width:50px;border-radius:14px;background:#e8f0ff;color:#245cf4}.receipt{border:1px solid #b9e6dc;background:#f6fffc;padding:22px}.receipt h2{color:#04765c}.codecard{font-size:13px}.codecard summary{display:flex;align-items:center;gap:9px}.codecard summary:after{content:'展开 ＋';margin-left:auto;font-size:12px;color:#557097;white-space:nowrap}.codecard[open] summary:after{content:'收起 －'}.codecard[open] pre{margin:10px 0 0}
+@media(max-width:1120px){:root{--nav:176px}#rail{padding-inline:10px}#workspace{padding:19px}#rail .brand{font-size:17px}.shell-top{padding-inline:18px}.way{gap:8px}.way button{padding:12px}.way button .minor{font-size:11.5px}.splash{padding:26px}}
+@media(max-width:930px){#rail{transform:translateX(-103%);transition:.2s;width:205px}#frame{margin:0}.shell-top .mobileOnly{display:inline-flex}body.navOpen #rail{transform:none}body.navOpen .veil{position:fixed;inset:0;z-index:9;background:#091b3b78}.splash h2{font-size:23px}.splash p{font-size:13px}}
+@media(max-width:720px){.dcols{grid-template-columns:1fr}.way{grid-template-columns:1fr}.way button{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}.way button .between{width:auto;margin:0}.way button .num{display:none}.way button b{font-size:14px}.way button .minor{margin-left:auto}.splash{padding:23px;min-height:250px}.splash .heroText{max-width:78%}.splash:before{background:linear-gradient(90deg,#eaf3ff 2%,#eaf3ffeb 49%,#eaf3ff30 100%)}.splash .backdrop{width:88%;background-position:37% 50%}.splash .caption,.shell-top .space,.hideSM{display:none}.splash .btn{font-size:13px;padding:9px 14px}.splash .row{gap:8px}.shell-top{padding:10px 14px;min-height:56px}.shell-top .row{gap:7px}.card.pad,.pad,dialog .pad{padding:15px}#workspace{padding:16px 13px}.headline{padding:14px}h1{font-size:20px}.stack{gap:13px}#workspace>.worktitle{margin-bottom:14px}}
+@media(max-width:480px){.splash{padding:19px}.splash .heroText{max-width:90%}.splash h2{font-size:21px}.splash .row{margin-top:15px}.splash .btn:not(.primary){background:#ffffffcf}.shell-top .user{display:none}.btn{padding:7px 11px}#workspace .worktitle .row{gap:5px}.card.pad,.pad{padding:14px}}
+.ua-main,.ua-site{min-width:0;line-height:1.6;color:#192b46}
+.ua-main>*{min-width:0}
+.ua-main p,.ua-site p,.ua-main h2,.ua-main h3,.ua-site h3,.ua-site h1{margin:0}
+.ua-logo,.ua-dsp,.ua-avatar{display:inline-grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;color:white;background:linear-gradient(130deg,#ff7142,#f63237);font-size:19px;font-weight:650}
+.ua-logo svg{width:80%;height:80%}
+.ua-dsp{background:#245cf4}
+.ua-progress{display:flex;gap:8px;margin:22px 0;padding:17px 20px;background:#f6f8fc;border-radius:9px}
+.ua-progress>div{flex:1;display:flex;align-items:center;gap:10px;color:#738096;white-space:nowrap;font-size:13px}
+.ua-progress>div:last-child{flex:0}
+.ua-progress>div:not(:last-child)::after{content:"";display:block;height:1px;flex:1;background:#d9e0ec;margin:0 10px}
+.ua-progress span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#e5eaf4;color:#637089;font-weight:650;font-size:12px}
+.ua-progress .ua-here{font-weight:650;color:#245cf4}
+.ua-here span{background:#245cf4;color:white}
+.ua-progress .ua-finished{color:#008468}
+.ua-finished span{background:#dbf4eb;color:#008468}
+.ua-meta{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px 24px;padding:2px 0 21px;border-bottom:1px solid #e8ecf3}
+.ua-pair{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
+.ua-pair code{white-space:normal;word-break:break-all}
+.ua-meta .ua-pair{grid-template-columns:auto 1fr;gap:14px}
+.ua-meta .ua-pair div{font-weight:550}
+.ua-box,.ua-connected,.ua-choose{margin-top:19px}
+.ua-box,.ua-choose{display:grid;gap:12px}
+.ua-box .row,.ua-choose>.between:last-child{margin-top:5px}
+.ua-box .between .row{margin-top:0}
+.ua-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.ua-copy input{background:#f8faff;font:13px ui-monospace,Consolas,monospace}
+.ua-choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ua-choice{display:flex;align-items:center;gap:12px;min-width:0;padding:16px;border:1px solid #dce3ee;border-radius:10px;text-align:left;background:white;color:#203451;font:inherit;cursor:pointer}
+.ua-choice:hover,.ua-choice.ua-picked{background:#f4f8ff;border-color:#245cf4}
+.ua-radio{width:16px;height:16px;background:white;border-radius:50%;border:1px solid #abb8ca;flex:none}
+.ua-picked .ua-radio{border:5px solid #245cf4}
+.ua-choice .small,.ua-who .small:not(h3 *){display:block;margin-top:2px}
+.ua-details summary{cursor:pointer;font-weight:600}
+.ua-details summary span{margin-left:12px;font-weight:400}
+.ua-trace{display:grid;gap:12px;margin:16px 0 0;font-size:13px;line-height:1.7}
+.ua-trace .ua-pair{grid-template-columns:92px minmax(0,1fr)}
+.ua-site{min-height:100vh;background:#f5f7fb;--accent:#245cf4;--light:#eaf1ff;--edge:#b2c9ff}
+.ua-site.ua-media{--accent:#ed432f;--light:#fff4ed;--edge:#ffd1c4;background:linear-gradient(#fff8f4 0%,#fff 78%)}
+.ua-browser,.ua-bar{display:flex;align-items:center;gap:16px;padding:10px 24px;border-bottom:1px solid #e7eaf1;background:#f4f6fa}
+.ua-dots{display:flex;gap:6px}
+.ua-dots i{height:9px;width:9px;border-radius:50%;background:#bec7d5}
+.ua-addr{font-size:13px;color:#55627a;background:white;border-radius:6px;padding:5px 12px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ua-bar{justify-content:space-between;padding:15px max(4.5vw,20px);background:white}
+.ua-bar .ua-logo,.ua-bar .ua-dsp{width:33px;height:33px;border-radius:9px}
+.ua-bar strong{letter-spacing:.5px;font-size:19px}
+.ua-subtitle{padding-left:12px;border-left:1px solid #dde3eb;color:#637189}
+.ua-center{width:min(100% - 32px,490px);margin:auto;padding:clamp(26px,6vh,74px) 0 30px}
+.ua-window{background:#fff;padding:30px 34px;border:1px solid #ebedf3;box-shadow:0 12px 42px #1627370c;border-radius:16px}
+.ua-window h1{font-size:23px;color:#202736;font-weight:650}
+.ua-window h3{font-size:14px}
+.ua-site .ua-intro{color:#6d7380;margin:6px 0 22px}
+.ua-who{display:flex;align-items:center;gap:12px;background:var(--light);border:1px solid var(--edge);padding:16px;border-radius:9px;margin:10px 0 20px;cursor:default}
+label.ua-who{cursor:pointer;font-size:14px}
+.ua-who:has(input:not(:checked)){background:#fff;border-color:#e0e3ea}
+.ua-who input[type="checkbox"]{width:17px;height:17px;margin:0;accent-color:var(--accent)}
+.ua-avatar{background:#ffdfcf;color:#c84e31;border-radius:50%}
+.ua-tick{margin-left:auto;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:white}
+.ua-window .ua-cta,.ua-window .ua-return{width:100%;min-height:43px;font-size:15px}
+.ua-window .ua-cta{background:var(--accent);border-color:var(--accent);color:white}
+.ua-window .ua-cta:enabled:hover{background:#ce331e;border-color:#ce331e}
+.ua-info,.ua-footer{font-size:12px;color:#727987}
+.ua-window .ua-info{margin-top:14px}
+.ua-site .ua-footer{text-align:center;margin-top:22px}
+.ua-rights{display:grid;gap:5px;padding-left:20px;margin:8px 0 22px;color:#545f72}
+.ua-rights li::marker{color:var(--accent)}
+.ua-grant{display:grid;grid-template-columns:1fr 2fr;gap:14px}
+.ua-debug{margin-top:18px;border-top:1px solid #eceef3;padding-top:14px}
+.ua-debug summary{font-size:12px;color:#66748a;cursor:pointer}
+.ua-debug .row,.ua-window .ua-return{margin-top:20px}
+.ua-result{text-align:center}
+.ua-result>span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-size:26px;color:#008468;background:#dbf4eb;margin:0 auto 16px}
+.ua-result.ua-fail>span{background:#fff1dc;color:#b86900}
+@media(max-width:900px){
+ .ua-meta .ua-pair{display:block}
+ .ua-progress{padding:12px;gap:4px}
+ .ua-progress>div{gap:6px}
+ .ua-progress>div:not(:last-child)::after{margin:0 4px}
+}
+@media(max-width:670px){
+ .ua-meta{grid-template-columns:1fr;gap:7px}
+ .ua-meta .ua-pair,.ua-pair,.ua-trace .ua-pair{display:grid;grid-template-columns:85px minmax(0,1fr);gap:4px}
+ .ua-progress{display:grid;gap:8px;margin:18px 0}
+ .ua-progress>div:not(:last-child)::after,.ua-dots,.ua-subtitle{display:none}
+ .ua-choices{grid-template-columns:1fr}
+ .ua-browser{padding:8px 10px;gap:8px}
+ .ua-addr{font-size:12px}
+ .ua-bar{padding:12px 16px}
+ .ua-bar strong{font-size:16px}
+ .ua-window{padding:24px 18px}
+ .ua-window h1{font-size:21px}
+ .ua-details summary span{display:block;margin:8px 0 0}
+}
+.ua-wrap,.ua-wrap *{min-width:0;box-sizing:border-box}
+.ua-wrap{overflow-wrap:anywhere}
+.ua-wrap [hidden]{display:none!important}
+.ua-wrap p,.ua-wrap h2,.ua-wrap h3{margin:0}
+.ua-start{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;overflow:hidden}
+.ua-sample,.ua-local{display:flex;padding:22px;align-items:center;gap:18px}
+.ua-sample{background:linear-gradient(112deg,#e9f3ff,#f4f8ff);border-right:1px solid #dfe9f5}
+.ua-sample img{width:104px;height:144px;object-fit:cover;border-radius:9px;box-shadow:0 4px 12px #2449771c}
+.ua-sample h3{font-size:17px;margin:5px 0}
+.ua-sample p{margin-bottom:14px}
+.ua-local{flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+.ua-local p,.ua-spec p{line-height:1.75}
+.ua-acct{font-size:13px;padding:0 3px}
+.ua-caption{margin-left:auto;font-size:12px;color:#536681}
+.ua-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(267px,100%),1fr));gap:16px}
+.ua-zero{border-radius:10px;border:1px dashed #cfdaeb;text-align:center;padding:32px 15px;color:#637893;background:#fbfcff;font-size:13px}
+.ua-filters{display:flex;flex-wrap:wrap;gap:5px}
+.ua-filters button{padding:7px 10px;font-size:12px;background:transparent;border-radius:6px;border:0;color:#506580;cursor:pointer}
+.ua-filters button:hover,.ua-filters button[aria-pressed=true]{color:#245cf4;background:#edf3ff}
+.ua-tile{border-radius:10px;border:1px solid #dce5ef;overflow:hidden;display:flex;flex-direction:column}
+.ua-tile:hover{border-color:#9cb9ed}
+.ua-tile.ua-selected{border-color:#245cf4;box-shadow:0 0 0 1px #245cf4}
+.ua-thumb{position:relative;background:#edf2f8;padding:0;display:grid;place-items:center;border:0;cursor:pointer;height:162px;width:100%;overflow:hidden}
+.ua-thumb img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ua-thumb img.ua-art{object-fit:cover}
+.ua-thumb svg{z-index:1}
+.ua-corner,.ua-mark{position:absolute;bottom:10px;left:10px;font-size:12px;color:white;padding:4px 8px;background:#132740cc;border-radius:5px}
+.ua-mark{background:#245cf4;left:auto;bottom:auto;top:10px;right:10px}
+.ua-data{padding:13px;display:grid;gap:9px}
+.ua-data strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.ua-data>.row{margin-top:4px;justify-content:space-between;gap:6px}
+.ua-shade{position:fixed;inset:0;background:#0b1e3c73;z-index:1500;display:grid;place-items:center;padding:16px;overscroll-behavior:contain}
+.ua-dialog{width:min(640px,100%);max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 24px 84px #0f234535;overscroll-behavior:contain}
+.ua-detail{display:grid;grid-template-columns:42% 1fr;gap:20px;align-items:center}
+.ua-screen{border-radius:9px;background:#12243c;overflow:hidden}
+.ua-screen img,.ua-screen video{width:100%;height:288px;display:block;object-fit:contain}
+.ua-screen .ua-art{object-fit:cover}
+.ua-spec{display:grid;gap:11px;font-size:13px}
+.ua-spec code{display:block;color:#132941;overflow-wrap:anywhere;white-space:normal;word-break:break-all}
+.ua-check{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.ua-check input[type=checkbox]{margin:0;width:15px;height:15px;accent-color:#245cf4}
+.ua-end{justify-content:flex-end}
+.ua-remote{max-width:1040px;margin:0 auto;padding:24px 18px}
+.ua-address{background:#e3eaf4;padding:10px 15px;border-radius:12px;font-size:12px;color:#51647e}
+.ua-address i{width:9px;height:9px;background:#adbdd0;border-radius:50%;flex:none}
+.ua-address span{flex:auto;border-radius:7px;background:white;padding:6px 12px}
+.ua-item{display:flex;align-items:center;gap:18px;border-top:1px solid #e1e6ef;padding-top:18px;flex-wrap:wrap}
+.ua-item img{width:100px;height:104px;object-fit:cover;border-radius:8px}
+.ua-item>div{flex:1 1 175px}
+.ua-item p{margin:6px 0}
+@media(max-width:900px){
+  .ua-start{grid-template-columns:1fr}
+  .ua-local,.ua-sample{padding:16px}
+  .ua-sample{border:0;border-bottom:1px solid #dfe9f5}
+  .ua-caption{width:100%}
+}
+@media(max-width:600px){
+  .ua-sample{gap:12px}
+  .ua-sample img{width:29%;height:134px}
+  .ua-sample h3{font-size:15px}
+  .ua-remote{padding:12px}
+  .ua-detail{grid-template-columns:1fr;gap:12px}
+  .ua-dialog.card{padding:14px}
+  .ua-screen img,.ua-screen video{height:190px}
+  .ua-spec{gap:7px}
+  .ua-filters button{padding:6px}
+  .ua-data{padding:10px}
+  .ua-item img{width:66px;height:80px}
+  .ua-item{gap:12px}
+}
+.ue-shell{--ue-blue:#245cf4;--ue-ink:#1c2f49;--ue-dim:#65768c;--ue-line:#e1e7ef;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(315px,1fr);gap:16px;align-items:start;color:var(--ue-ink);font-size:13px;line-height:1.55}
+.ue-preview{border:1px solid #dfe7f2;border-radius:9px;background:#f7faff;display:grid;grid-template-columns:minmax(92px,29%) minmax(0,1fr);overflow:hidden}
+.ue-art{position:relative;background:#213748;min-height:164px}
+.ue-art img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.ue-art span{position:absolute;top:8px;left:8px;font-size:10px;background:#0c203b9e;color:white;padding:1px 6px;border-radius:4px}
+.ue-adcopy{padding:14px;display:grid;align-content:center;gap:7px;overflow-wrap:anywhere}
+.ue-adcopy b{font-size:15px}
+.ue-full.ue-between small,.ue-head small{overflow-wrap:anywhere;max-width:100%}
+.ue-shell *{box-sizing:border-box}
+.ue-shell section,.ue-shell aside,.ue-shell>div,.ue-shell main{min-width:0}
+.ue-stack{display:grid;gap:14px;min-width:0}
+.ue-box{background:white;border:1px solid var(--ue-line);border-radius:11px;overflow:hidden}
+.ue-head,.ue-actions,.ue-between{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ue-head{padding:14px 18px;border-bottom:1px solid #edf1f6}
+.ue-head b{font-size:15px;font-weight:650}
+.ue-head small,.ue-soft,.ue-between small{font-size:12px;color:var(--ue-dim)}
+.ue-grid{padding:16px 18px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.ue-full,.ue-actions{grid-column:1/-1}
+.ue-control{display:flex;flex-direction:column;min-width:0;gap:6px;margin:0;font-size:13px;color:#354861}
+.ue-label{display:flex;align-items:baseline;gap:6px;font-weight:550}
+.ue-label small{color:#8493a9;font-size:11px;font-weight:400;margin-left:auto}
+.ue-shell button.ue-link{padding:0;border:0;border-radius:0;background:none;color:var(--ue-blue);font-size:12px;height:auto;min-height:0;line-height:1.5;font-weight:500}
+.ue-shell button.ue-link:hover{text-decoration:underline}
+.ue-shell input.ue-in,.ue-shell select.ue-in{width:100%;height:37px;padding:0 10px;margin:0;background:#fff;color:#233750;min-width:0;border:1px solid #d5dfeb;border-radius:6px;font-size:13px;outline:0;box-shadow:none;text-overflow:ellipsis}
+.ue-shell .ue-control .ue-in:focus{border-color:var(--ue-blue);box-shadow:0 0 0 3px #eaf1ff}
+.ue-shell .ue-control .ue-in:disabled,.ue-shell .ue-control .ue-in[readonly]{background:#f5f7fb;color:#63738b;opacity:1}
+.ue-shell .ue-error{font-size:12px;color:#bc3434;line-height:1.5;overflow-wrap:anywhere}
+.ue-error:empty{display:none}
+.ue-shell .ue-invalid .ue-in{border-color:#e6a29d;background:#fffafa}
+.ue-note{border-radius:7px;padding:10px 12px;background:#eff5ff;color:#335282;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.ue-note.ue-alert{background:#fff4e4;color:#945713}
+.ue-actions{padding:14px 16px;background:white;border:1px solid var(--ue-line);border-radius:10px}
+.ue-actions span{font-size:12px}
+.ue-actions>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ue-sticky{position:sticky;top:78px}
+.ue-brief{padding:16px 18px;display:grid;gap:12px}
+.ue-budget{display:grid;gap:3px;border-radius:9px;padding:13px 15px;background:#edf4ff;color:#345384;font-size:12px}
+.ue-budget strong{font-weight:680;font-size:25px;color:#164bbd;font-variant-numeric:tabular-nums}
+.ue-budget b{font-weight:500;font-size:13px;overflow-wrap:anywhere}
+.ue-brief dl{margin:0;display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px}
+.ue-brief dt{color:var(--ue-dim)}
+.ue-brief dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.ue-ok{color:#008468;font-size:12px}
+.ue-brief .ue-adcopy{padding:11px;font-size:13px}
+.ue-brief .ue-adcopy b{font-size:14px}
+.ue-brief .ue-preview{grid-template-columns:minmax(92px,34%) minmax(0,1fr)}
+@media(max-width:1120px){.ue-shell{grid-template-columns:minmax(0,1fr) minmax(275px,.79fr);gap:12px}.ue-grid{padding:14px;gap:12px}}
+@media(max-width:980px){.ue-shell{grid-template-columns:minmax(0,1fr)}.ue-sticky{position:static}}
+@media(max-width:560px){.ue-grid{grid-template-columns:minmax(0,1fr)}.ue-actions>div{width:100%}.ue-actions>div button{flex:auto}}
+.rfield{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rfield label select{margin-top:6px}.trackList{margin-top:10px;max-height:490px;overflow:auto}.track{display:grid;grid-template-columns:max-content 32px minmax(0,1fr) auto;align-items:center;gap:10px;border-bottom:1px solid #edf1f6;padding:8px 0;font-size:13px}.track:last-child{border:0}.track time{color:#687d97;font-size:12px}.track b{color:#2953aa;font-size:11px;background:#edf4ff;padding:2px 5px;text-align:center;border-radius:5px}
+.xworld{min-height:100vh;background:#f4f6fa}.xtop,.xnav{display:flex;align-items:center;gap:15px;padding:11px 25px;background:#e8edf4;color:#445575;font-size:13px}.xdots{display:flex;gap:6px}.xdots i{border-radius:50%;width:10px;height:10px;background:#f38177}.xdots i:nth-child(2){background:#f2c171}.xdots i:last-child{background:#60cca4}.xurl{flex:1;min-width:0;padding:6px 14px;border-radius:7px;background:white;color:#4b627d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xnav{padding:15px 5%;background:white;border-bottom:1px solid #e6ebf3;font-size:16px;color:#17293c}.xmark{font-size:23px;line-height:1;color:#f85946}.xmain{padding:34px 17px;max-width:900px;margin:auto}.xcreative{display:flex;gap:20px;align-items:center}.xcreative>img{height:162px;aspect-ratio:4/5;border-radius:10px}.xworld:not(.land) .primary{background:#ed5038;border-color:#ed5038}.xworld:not(.land) .primary:hover{background:#d74330}.xworld.land{background:#eaf2f1}.land .xmark{color:#008468}.land .xmain{max-width:560px}.landcard{overflow:hidden;box-shadow:0 10px 30px #12343212}.landart{display:flex;flex-direction:column;justify-content:flex-end;min-height:255px;color:white;padding:22px;background-position:center;background-size:cover}.landart h1{font-size:26px}
+@media(max-width:610px){.xtop,.xnav{padding:10px 13px;gap:6px}.xnav{font-size:14px}.xdots{display:none}.track{font-size:12px;gap:5px;grid-template-columns:max-content 25px minmax(0,1fr) auto}.xmain{padding:20px 13px}.rfield{grid-template-columns:1fr}.xcreative{align-items:flex-start;gap:10px}.xcreative>img{height:100px;width:78px}.xcreative>.stack{gap:10px}}
+.rf .rf-stages,.rf .rf-pair,.rf .rf-events,.rf .rf-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rf .rf-stages{grid-template-columns:repeat(5,1fr);background:#f4f7fc;border-radius:9px;padding:11px 13px;gap:6px}
+.rf-stages>div{display:flex;align-items:center;gap:8px;color:#627893;font-size:13px;line-height:1.35}
+.rf-stages b{border-radius:50%;width:24px;min-width:24px;height:24px;display:grid;place-items:center;background:#e4ebf6;color:#52668a}
+.rf-stages .now{color:#2053d4;font-weight:600}.rf-stages .now b{background:#245cf4;color:white}.rf-stages .past b{background:#cff5e9;color:#007961}
+.rf .rf-cta{background:linear-gradient(105deg,#142943,#214471);color:white;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-radius:10px}
+.rf-cta p{color:#d9e7fc;margin-top:6px;font-size:13px}
+.rf-action{display:flex;align-items:center;flex-direction:column;gap:2px;flex-shrink:0}
+.rf .rf-action .btn.primary{background:#7cf0d0;color:#11394a;border-color:#7cf0d0;padding:10px 18px;font-weight:600;font-size:14px}
+.rf .rf-action .btn.primary:hover{background:#b0ffe7}.rf-action .btn.ghost{color:#e0ecff}.rf-action .btn.ghost:hover{color:white;background:#ffffff1c}
+.rf .rf-pair{grid-template-columns:1fr 1fr;gap:16px}.rf-pair>.card{border-top:3px solid #00a389}.rf-pair>.card+.card{border-color:var(--line);border-top-color:#245cf4}.rf-pair .between{min-height:32px}
+.rf .rf-metrics{gap:7px}.rf-metrics small{display:block;font-size:12px;color:#62738a}
+.rf-metrics strong{display:block;font-size:clamp(17px,1.44vw,23px);font-variant-numeric:tabular-nums;letter-spacing:-.7px;color:#1a3557;margin-top:3px}.rf-metrics span{color:#0a886f;font-size:12px}
+
+.rf .rf-events{grid-template-columns:minmax(240px,32%) minmax(0,1fr);gap:0;overflow:hidden;border-radius:0 0 11px 11px}
+.rf-events>div:first-child{padding:9px;overflow:auto;max-height:440px}
+.rf-events .btn{display:flex;width:100%;justify-content:start;text-align:left;border-color:transparent;gap:11px;font-size:13px;padding:10px}
+.rf-events time{font-size:12px;color:#63748c;flex-shrink:0}.rf-events .picked{background:#e7f0ff;color:#134ac8}
+.rf-events>div:first-child{max-height:343px;padding:10px 14px}
+.rf-events .btn{position:relative;padding-left:26px}
+.rf-events .btn:before{content:'';position:absolute;left:9px;top:50%;width:7px;height:7px;transform:translateY(-50%);background:#c6d4e7;border-radius:50%}
+.rf-events .btn.picked:before{background:#245cf4;box-shadow:0 0 0 3px #cfdeff}
+.rf-history{background:#f7faff;border-left:1px solid #e2eaf4;padding:20px}
+.rf-history p{font-size:13px;color:#4d6380;margin:8px 0 15px;line-height:1.75}
+.rf-comparison{border:1px solid #dfe8f4;border-radius:9px;background:white;overflow:hidden;font-variant-numeric:tabular-nums}
+.rf-comparison>div{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:6px;text-align:right;padding:8px 16px;align-items:center;font-size:13px}
+.rf-comparison>div+div{border-top:1px solid #edf2f9}
+.rf-comparison>div:first-child{background:#eff5fc;font-size:12px;color:#516988}
+.rf-comparison>div>:first-child{text-align:left}
+.rf-comparison .rf-diff{color:#b45c13}
+@media(max-width:690px){.rf .rf-events>div:first-child{padding:9px;scrollbar-width:thin}.rf .rf-events .btn{padding-left:23px}.rf-history{padding:14px;border:0}.rf-comparison>div{padding:7px 10px;font-size:12px}}
+@media(max-width:1190px){.rf .rf-metrics{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+@media(max-width:1000px){.rf .rf-pair{grid-template-columns:1fr}.rf-stages>div{font-size:12px;gap:6px}}
+@media(max-width:690px){.rf .rf-cta{flex-wrap:wrap;padding:14px;gap:11px}.rf .rf-action{flex-direction:row;flex-wrap:wrap}.rf .rf-stages{padding:9px 5px;gap:0}.rf-stages>div{flex-direction:column;text-align:center;font-size:11px}.rf .rf-events{grid-template-columns:1fr}.rf-events>div:first-child{display:flex;max-height:none}.rf-events .btn{min-width:185px;flex-direction:column;align-items:start;gap:2px}.rf .rf-metrics{grid-template-columns:1.25fr 1fr 1fr .85fr;gap:4px}.rf-metrics small{font-size:11px}.rf-pair h2{font-size:15px}.rf .rf-action .btn.primary{padding:9px 12px}}
+@media(max-width:366px){.rf .rf-metrics{grid-template-columns:1fr 1fr}}
+.ja .ja-path,.ja-cards,.ja-match,.ja-strip,.ja-table,.ja-count,.ja.ja-site{display:grid;gap:16px;min-width:0}
+.ja .ja-path{grid-template-columns:repeat(5,1fr);background:#f4f7fc;border-radius:10px;gap:6px;padding:12px 15px}
+.ja-path>div{display:flex;align-items:center;gap:8px;color:#647894;line-height:1.35;font-weight:500;font-size:13px}
+.ja-path>div:not(:last-child):after{content:'›';color:#a0b2ce;font-size:20px;margin-left:auto;padding-right:12px}
+.ja-path i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;min-width:24px;background:#e1e9f5;border-radius:50%;font-size:12px;font-weight:650}
+.ja-path .focus{color:#1952d4;font-weight:600}.ja-path .focus i{background:#245cf4;color:white}.ja-path .done i{color:#007d5d;background:#d3f5eb}
+.ja-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ja-creative{position:relative;overflow:hidden;background:#184868;border-radius:12px;color:white}
+.ja-art,.ja-over:before{position:absolute;inset:0;background-size:cover;background-position:center 52%;pointer-events:none}
+.ja-lake .ja-art{transform:scaleX(-1);filter:hue-rotate(335deg) saturate(.84) sepia(.34);background-position:51% 86%}
+.ja-over{position:relative;isolation:isolate;padding:18px 21px;min-height:237px;display:flex;flex-direction:column;gap:30px;justify-content:space-between}
+.ja-over:before{content:"";z-index:-1;background:linear-gradient(165deg,#061b3380,transparent 40%),linear-gradient(0deg,#031e36ee 0%,#13264692 37%,transparent 79%)}
+.ja-over .between>span,.ja-over small{font-weight:500;background:#112e4ad9;color:#fff;padding:3px 9px;border-radius:6px;font-size:12px}
+.ja-over small{background:#112e4a96}.ja-over h2{font-size:22px;text-shadow:0 1px 6px #12284a77}.ja-over p{font-size:13px;color:#f2f6ff;margin:4px 0 14px}
+.ja-creative .btn.primary,.ja-banner .btn.primary{background:#fff;border-color:#fff;color:#133968;font-weight:600;padding:9px 18px}.ja-creative .btn.primary:hover,.ja-banner .btn.primary:hover{background:#e2edff;color:#184399}
+.ja-banner{display:flex;justify-content:space-between;align-items:center;gap:16px;border-radius:12px;padding:20px 24px;background:linear-gradient(114deg,#142b4b,#184766);color:#fff}
+.ja-banner span{font-size:12px;color:#7af0d6}.ja-banner h2{margin:4px 0;font-size:20px}.ja-banner p{font-size:13px;color:#d1e7ff}.ja-banner .btn{flex:none}
+.ja-match{grid-template-columns:repeat(3,minmax(0,1fr))}.ja-match>div{border:1px solid #dde7f3;border-radius:10px;padding:14px 16px}.ja-match h3{margin:5px 0 11px}
+.ja small{display:block;font-size:12px;color:#647994}.ja .ja-no{display:inline-block;letter-spacing:1px;background:#e5f4ef;color:#007762;padding:3px 13px;border-radius:6px;font-size:17px}
+.ja-table{gap:0}.ja-count{padding:13px 20px;display:flex;align-items:center;border-bottom:1px solid #edf1f7}.ja-count>span{flex:1;min-width:0}.ja-count>div{width:19%;min-width:90px;text-align:center}.ja-count strong{font-size:20px;color:#1d57d7}
+.ja-foot{padding:10px 20px;font-size:12px;color:#637791}.ja-strip{grid-template-columns:1fr auto 1fr;text-align:center;background:#f4f8fd;border-radius:12px;padding:21px 16px;align-items:center}.ja-strip span{color:#436895;font-size:13px}.ja-strip small{margin-bottom:6px}
+.ja-strip>div:first-child>b{font-size:18px}.ja.ja-site{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.ja-entry{overflow:hidden}.ja-hero{display:flex;flex-direction:column;justify-content:end;min-height:206px;background-size:cover;background-position:center 52%;color:white;padding:20px 22px}.ja-hero span,.ja-hero p{font-size:13px}.ja-hero h1{font-size:26px;margin:4px 0}.ja-site select{margin-top:6px}
+@media(max-width:850px){.ja.ja-site{grid-template-columns:1fr}.ja-over h2{font-size:18px}.ja-path>div:not(:last-child):after{display:none}.ja-over{padding:15px}.ja-cards{gap:10px}}
+@media(max-width:680px){.ja .ja-path{gap:5px;padding:10px 4px}.ja-path>div{flex-direction:column;text-align:center;font-size:11px}.ja-cards,.ja-match{grid-template-columns:1fr}.ja-over{min-height:200px;gap:22px}.ja-banner{flex-direction:column;align-items:flex-start;padding:16px}.ja-banner h2{font-size:17px}.ja-count{padding:12px 14px;gap:7px}.ja-count>div{min-width:71px}.ja .ja-count small{font-size:11px}.ja-count>span{font-size:13px}.ja-match>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:12px}.ja-match h3{margin:0;font-size:13px}.ja-match small:first-child{width:100%}.ja-match{gap:7px}.ja-strip{padding:16px 9px;gap:5px}}
+
+.ja .ja-over small{color:white;background:#102b46cc}.ja .ja-over p{text-shadow:0 1px 5px #10253c}.ja-site .ja-hero p{font-size:12px}.ja .ja-banner .btn{background:#75ecd0;border-color:#75ecd0}.ja-strip>.ja-no{white-space:nowrap}
+.mh .mh-chip,.mh .ja-over .between .mh-chip,#sheet .mh-chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;line-height:24px;color:#163d72}
+.mh .mh-chip i,#sheet .mh-chip i{display:block;width:13px;height:13px;border-radius:4px;transform:rotate(-15deg);background:linear-gradient(115deg,#ffb551,#fb3535)}
+.mh .mh-chip.tx i,#sheet .mh-chip.tx i{border-radius:50%;background:linear-gradient(120deg,#14baa4 45%,#1468fa 48%)}
+.mh .ja-over .between span.mh-chip{background:white;padding:3px 11px}.mh .ja-creative .ja-over small{background:#0f2e51c9;color:white}
+.mh .ja-creative{border-radius:12px}.mh .ja-over{min-height:225px}.mh .ja-lake .ja-art{background-position:50% 88%;filter:saturate(.8) hue-rotate(-22deg)}
+.mh .ja-banner.amber{background:#663a23}.mh .ja-banner.amber p{color:#fff2db}
+.mh .mh-route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.mh .mh-route>div,.mh-ticket{padding:16px;background:#f5f8fd;border:1px solid #e0e9f6;border-radius:10px}
+.mh-route>div:nth-of-type(2){background:#eef4ff;border-color:#ccddff}
+.mh-route small,.mh-history small{display:block;color:#63758d;font-size:12px}.mh-route h3{margin:8px 0 5px;color:#183967}.mh-route p,.mh-route span{font-size:13px;color:#425673}.mh-route i{font-style:normal;font-size:18px;color:#5177b5}.mh-ticket h3{margin-bottom:14px}
+.mh-trow{display:grid;grid-template-columns:minmax(105px,1.5fr) repeat(3,minmax(0,1fr));padding:12px 20px;align-items:center;text-align:center;gap:8px;border-bottom:1px solid #e8eff8}
+.mh-trow>span:first-child{text-align:left}.mh-trow:last-child{border-bottom:0}.mh-trow b{font-size:16px;font-variant-numeric:tabular-nums}.mh-trow b:last-child{color:#2359de}.mh-cols{font-size:12px;color:#63758d;background:#f8fafd;padding-block:8px}
+.mh-trow:has(>:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+.mh-history{display:grid;grid-template-columns:1.35fr repeat(3,1fr) auto;gap:12px;align-items:center;padding:11px 0 0;border-top:1px solid #ebf0f7;font-size:14px}
+.mh .ja-no{letter-spacing:1px}.mh .ja-hero{background-position:center 65%}
+@media(max-width:780px){.mh .mh-route{grid-template-columns:1fr;gap:5px}.mh .mh-route>i{text-align:center;transform:rotate(90deg);line-height:12px}.mh .mh-route>div{padding:12px 14px}.mh-route h3{margin:2px 0}.mh-route p,.mh-route span{display:inline-block;margin-right:8px;font-size:12px}.mh-history{grid-template-columns:1fr 1fr}.mh-history .tag{justify-self:start}}
+@media(max-width:560px){.mh-trow{grid-template-columns:90px 1fr 1fr 1.2fr;padding:10px;gap:4px}.mh .mh-chip{font-size:12px;gap:5px}.mh .mh-chip i{width:10px;height:10px}.mh .ja-over{min-height:185px}.mh-cols{font-size:11px}.mh .ja-over h2{font-size:18px}#hubMode{max-width:100%;font-size:13px;width:100%!important}}
+.in-map{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.in-map>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 15px;background:#eff5ff;border-radius:9px;color:#1f519a;font-size:13px}
+.in-map>div+div{background:#eaf8f5;color:#007261}
+.in-map b{padding-right:10px;border-right:1px solid #264f7824}
+.in-map i,.in-intro i{font-style:normal;font-size:18px;line-height:1}
+.in-check section{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #e3eaf4}
+.in-check section:first-child{padding-top:0}.in-check section:last-child{padding-bottom:0;border:0}
+.in-check i,.in-timeline i{display:grid;place-items:center;border-radius:50%;width:24px;height:24px;background:#eef4ff;color:#2356d6;font-size:12px;flex:none;font-weight:600;font-style:normal}
+.in-check p,.in-timeline p,.in-panel>p{font-size:13px;line-height:1.65;color:#526680;margin-top:4px}
+.land.in-world .xmain{max-width:1060px;padding-top:22px}
+.in-intro{margin-bottom:17px}.in-intro>span{font-size:13px;color:#476665}
+.in-grid{display:grid;grid-template-columns:minmax(0, .93fr) minmax(0,1.07fr);align-items:start;gap:22px}
+.in-grid .ja-entry select{margin-top:5px}
+.in-grid .ja-hero{min-height:194px}
+.in-panel{display:grid;gap:14px;padding:20px 24px;scroll-margin-top:14px}
+.in-panel>h2{font-size:20px;color:#17386a;margin-top:-9px}
+.in-label{font-size:13px;font-weight:650;color:#275eda;letter-spacing:.4px}
+.in-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;border-radius:9px;background:#f2f6fb;padding:13px 15px}
+.in-pair>div+div{border-left:1px solid #dbe6f2;padding-left:18px}
+.in-pair b{font-size:15px;display:block;margin-top:2px;color:#213f68}
+.in-pair .in-green{color:#007e67}
+.in-timeline{list-style:none;margin:1px 0 0;padding:0}
+.in-timeline li{position:relative;display:flex;gap:11px;align-items:start;color:#72829a;padding-bottom:13px}
+.in-timeline li:last-child{padding-bottom:0}
+.in-timeline li:not(:last-child):before{content:'';position:absolute;left:11px;top:24px;bottom:0;border-left:2px solid #e7edf5}
+.in-timeline .past:not(:last-child):before{border-color:#bfeadd}
+.in-timeline h3{font-size:14px;font-weight:500;line-height:24px}
+.in-timeline i{background:#eef2f7;color:#72829a}
+.in-timeline .now h3,.in-timeline strong{color:#2357cf;font-weight:650}
+.in-timeline .now i{background:#245cf4;color:white}
+.in-timeline .past i{background:#def6ed;color:#00795e}
+.in-timeline .past h3{color:#284967}
+.in-panel .in-status{color:#1d519c;padding:10px 14px;border-radius:8px;background:#ecf4ff;font-size:13px}
+.in-panel>p.small{font-size:12px;margin:0;color:#5d708a}.in-switch{margin:7px 0}
+.in-panel>.btn.primary,.in-grid .btn.accent{min-height:42px;font-size:14px}
+@media(max-width:1100px){.in-map>div{gap:7px;font-size:12px;padding:11px}.in-map b{padding-right:7px}}
+@media(max-width:880px){.in-map{grid-template-columns:1fr;gap:6px}.in-panel{padding:16px}.in-grid{gap:14px}}
+@media(max-width:790px){.in-grid{grid-template-columns:minmax(0,1fr)}.land.in-world .xmain{max-width:580px;padding-top:12px}
+.in-intro{gap:3px;margin-bottom:10px}.in-intro>span{font-size:12px}.in-grid .ja-hero{min-height:145px}
+.in-panel{order:-1;gap:12px}.in-panel>h2{font-size:18px;margin-top:-4px}
+.in-pair{padding:10px;gap:5px}.in-pair b{font-size:13px}.in-pair small{font-size:11px}.in-pair>div+div{padding-left:10px}
+.in-timeline li{padding-bottom:9px}.in-panel .in-status{padding:9px 11px}
+.in-ready .in-grid:has([data-act=hub-crm]) .in-panel{order:1}
+}
+@media(max-width:430px){.in-map>div{gap:5px;font-size:11px;padding:10px 8px}.in-map b{padding-right:5px}.in-panel{padding:14px}.in-map i{font-size:14px}}
+</style></head><body><div id="app"></div><dialog id="sheet"></dialog><div id="toast" role="status" hidden></div><script>
+"use strict";
+const SCENE="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 940 560\" preserveAspectRatio=\"xMidYMid slice\">\n<defs>\n<linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\".1\" y2=\"1\"><stop stop-color=\"#6ebbe4\"/><stop offset=\".35\" stop-color=\"#b7dded\"/><stop offset=\".61\" stop-color=\"#ffe3bd\"/><stop offset=\"1\" stop-color=\"#fcbb82\"/></linearGradient>\n<linearGradient id=\"snow\" x2=\".36\" y2=\"1\"><stop stop-color=\"#fff8eb\"/><stop offset=\".5\" stop-color=\"#caddeb\"/><stop offset=\"1\" stop-color=\"#689abd\"/></linearGradient>\n<linearGradient id=\"shade\" x2=\".05\" y2=\"1\"><stop stop-color=\"#325b91\"/><stop offset=\".75\" stop-color=\"#7eb4c9\"/><stop offset=\"1\" stop-color=\"#b9d5d2\"/></linearGradient>\n<linearGradient id=\"hill\" x2=\".1\" y2=\"1\"><stop stop-color=\"#588ca7\"/><stop offset=\"1\" stop-color=\"#97cbc4\"/></linearGradient>\n<linearGradient id=\"lake\" x2=\".1\" y2=\"1\"><stop stop-color=\"#bef1e4\"/><stop offset=\"1\" stop-color=\"#238499\"/></linearGradient>\n<g id=\"tree\" fill=\"currentColor\"><path d=\"M0 0l-6 21h3l-7 13h5l-9 16h11v6h5v-6h11L5 34h5L3 21h3z\"/></g>\n<g id=\"ridge\">\n<use href=\"#tree\" transform=\"translate(0 8) scale(.72)\"/><use href=\"#tree\" transform=\"translate(12 -6) scale(1.18)\"/><use href=\"#tree\" transform=\"translate(24 6) scale(.9)\"/><use href=\"#tree\" transform=\"translate(34 12) scale(.7)\"/><use href=\"#tree\" transform=\"translate(47 -14) scale(1.3)\"/><use href=\"#tree\" transform=\"translate(59 10) scale(.82)\"/>\n</g>\n</defs>\n<path fill=\"url(#sky)\" d=\"M0 0H940V560H0z\"/>\n<circle cx=\"601\" cy=\"138\" r=\"92\" fill=\"#ffedcd\" opacity=\".26\"/><circle cx=\"601\" cy=\"138\" r=\"64\" fill=\"#fff4ca\"/>\n<path d=\"M560 144h190l-49-6-24-9-40 8h-31zM50 123h300l-73-5-39-19-35 7-22-6-49 14zM292 179h165l-40-8-36-4z\" fill=\"#fff6e8\" opacity=\".65\"/>\n<path d=\"M0 311l149-107 29 14 69-70 51 51 16-7 95 61 82-51 51 18 45-10 59 19 77-71 22 1 16-21 54 49 35-14 90 33v187H0\" fill=\"#90b4cb\"/>\n<path fill=\"url(#shade)\" d=\"M0 305L250 192l39 27 48-27 47-54 23-11 38-54 33 51 14 8 68 79 27-21 120 88 125-33 108 45v125H0\"/>\n<path d=\"M127 261l123-69 41 29 46-29 47-54 23-11 38-54-13 62-18 11-32 60 38-33-12 49-67 65 10-50-22 10 6-33-25 14-21 17-40-37-44 45z\" fill=\"url(#snow)\"/>\n<path fill=\"#fff9f0\" d=\"M341 188l43-50 23-11 38-54-13 42-27 30-8 24-15-11zM445 73l33 51 14 8 68 79-78-61-3-17-12 5z\"/>\n<path fill=\"#527da6\" d=\"M448 129l16 58 24 14 78 71-76-46 8 21-49-40 14 42-32-29 9-55zM583 194l47 60-51-28-25 4z\"/>\n<path fill=\"url(#hill)\" d=\"M0 220l114 36 92 17 84 22 120 48 65-10 112-60 86-17 94-53 45 2 128-67v285H0z\"/>\n<path fill=\"#458198\" d=\"M0 258l105 21 78 45 36-5 72 35 104 19-43 27H0zM940 222l-116 58-60 2-94 42-157 49-32 31h459z\"/>\n<path fill=\"url(#lake)\" d=\"M0 370h940v190H0z\"/>\n<path fill=\"#e8f5dc\" opacity=\".73\" d=\"M226 379h394l-239 7zM370 392h130l57 4H401zM443 407h144l-42 5zM403 446h210l-98 7zM379 482h123l-28 4z\"/>\n<path fill=\"#23617a\" d=\"M0 309l162 32 41 16 73 13 41 13 73 9-38 5H0zM940 280l-75 27-80 47-116 21-49 13 103 7h217z\"/>\n<g color=\"#23617a\"><use href=\"#ridge\" transform=\"translate(241 351) scale(.5)\"/><use href=\"#ridge\" transform=\"translate(714 322) scale(.84)\"/><use href=\"#ridge\" transform=\"translate(770 293) scale(1.4)\"/></g>\n<path fill=\"#1b5368\" d=\"M0 323l109 33 55 36 112 40 108 9 49 24 44 47 241 48H0zM940 297l-114 47-98 69-148 37-44 110h404z\"/>\n<g color=\"#1b5368\"><use href=\"#ridge\" transform=\"translate(128 297) scale(2.1)\"/><use href=\"#ridge\" transform=\"translate(225 349) scale(1.6)\"/><use href=\"#ridge\" transform=\"translate(307 400) scale(.9)\"/><use href=\"#ridge\" transform=\"translate(668 369) scale(1.15)\"/><use href=\"#ridge\" transform=\"translate(734 314) scale(2)\"/></g>\n<path fill=\"#123950\" d=\"M0 320l191 67 120 104 106 19 31 50H0zM940 314L704 441l-92 23-57 38-94 58h479z\"/>\n<g color=\"#123950\"><use href=\"#ridge\" transform=\"translate(25 192) scale(5)\"/><use href=\"#ridge\" transform=\"translate(206 314) scale(3.5)\"/><use href=\"#ridge\" transform=\"translate(623 404) scale(1.1)\"/><use href=\"#ridge\" transform=\"translate(795 159) scale(5.7)\"/></g>\n<path d=\"M287 560l43-41 130-37 36-33 62 3 30 58 81 10 42 40z\" fill=\"#d98e56\"/><path d=\"M287 560l43-41 130-37 36-33 35 2-58 45-71 11 44 4-60 9z\" fill=\"#f8c884\"/><path d=\"M446 560l57-46 28-63 27 1-14 42 20 4-29 19 98 43z\" fill=\"#905957\"/>\n<g transform=\"translate(512 396)\"><path d=\"M-6 24l-5 31h6l6-21 6 21h6L6 23z\" fill=\"#142e43\"/><path d=\"M-6 9l8-2 8 6-3 20-16-1-2-15z\" fill=\"#f6552c\"/><circle cy=\"4\" r=\"6\" fill=\"#1b3046\"/><rect x=\"-11\" y=\"11\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#ffad39\"/><path d=\"M10 17l6 8 5-4m0-4l5 40\" stroke=\"#142f44\" stroke-width=\"2.5\" fill=\"none\"/></g>\n<path d=\"M653 69q6-2 11 4 4-6 12-6m-3 16q6-1 10 3 2-5 11-5\" fill=\"none\" stroke=\"#295577\" stroke-width=\"2.2\"/>\n</svg>";
+const root=document.querySelector('#app'),modal=document.querySelector('#sheet'), $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid='arclight.dsp.integrated.2.1', picture='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(SCENE);
+function poster(a){return /^data:image\/(jpeg|png|webp);base64,/.test(a?.poster||'')?a.poster:picture}
+const pathIcons={hub:'M4 10h4v4H4zM16 3h5v5h-5zM16 16h5v5h-5zM8 12h4V5.5h4M12 12v6.5h4',attrib:'M2 3l7 17 3-7 8-3ZM14 14l7 7M13 4V1M17 7l3-3',sync:'M3 6h17l-4-4M21 18H4l4 4M20 6v5M4 18v-5',
+ report:'M4 3v17h17M8 15v-4m5 4V6m5 9V9',home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ auth:'M9 12a4 4 0 0 0 6 1l5-5a4.2 4.2 0 0 0-6-6l-3 3M15 12a4 4 0 0 0-6-1l-5 5a4.2 4.2 0 0 0 6 6l3-3',
+ assets:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l6-6 5 5 3-3 4 4M15 8a1.5 1.5 0 1 1 3 0 1.5 1.5 0 1 1-3 0',
+ projects:'M2 7V5q0-2 2-2h5l3 3h8q2 0 2 2v10q0 2-2 2H4q-2 0-2-2ZM2 10h20',
+ ads:'M3 10v4q0 1 2 1h3l11 4V5L8 9H5q-2 0-2 1ZM7 15l2 6h3l-2-5M22 10v4M8 9v6',
+ review:'M6 4H4v17h16V4h-3M8 2h8v4H8zM8 13l3 3 5-6',
+ logs:'M5 2h11l4 4v16H5zM15 2v5h5M9 11h7M9 15h7M9 19h4',
+ setup:'M3 6h4M11 6h10M3 12h10M17 12h4M3 18h4M11 18h10M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z',
+ reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7', next:'M4 12h16m-6-6 6 6-6 6', out:'M14 4h6v6M20 4 9 15M10 5H4v15h15v-6',ok:'M4 13l5 5L20 6', menu:'M3 5h18M3 12h18M3 19h18',close:'M5 5l14 14M5 19 19 5', clock:'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M12 7v5l4 2',building:'M4 21V3h11v18M15 9h5v12M2 21h20M8 7h3M8 11h3M8 15h3'
+};
+const icon=(name,width=18)=>`<svg aria-hidden="true" width="${width}" height="${width}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${pathIcons[name]}"/></svg>`;
+const brand=`<svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26Q5 6 29 3Q11 11 2 26" fill="#68c4ff"/><path d="M6 27Q14 12 30 12L18 20L28 28H19L15 23Z" fill="#60dfc2"/></svg>`;
+function blank(){return {v:2,page:'home',acct:null,auth:{},assets:[],assetId:'',projects:[],projectId:'',ads:[],adId:'',editor:{},logs:[],subscribed:true,interval:5,clock:36000,seq:0,messages:[],sent:0,received:0,lastLog:0}}
+let S=blank(),memOnly=false,timer;
+try{let data=JSON.parse(localStorage.getItem(uid));if(data?.v===2)S=data}catch(e){memOnly=true}
+function save(){
+ try{localStorage.setItem(uid,JSON.stringify(S));memOnly=false}catch(e){memOnly=true}
+}
+function toast(t){clearTimeout(timer);$('toast').textContent=t;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3050)}
+function time(t=S.clock){const v=new Date(t*1000);return (t>=86400?'第'+(1+Math.floor(t/86400))+'日 ':'')+v.toISOString().slice(11,19)}
+function log(title,detail){S.logs.unshift({time:time(++S.clock),title,detail,id:++S.seq});if(S.logs.length>250)S.logs.pop();save()}
+const button=(act,text,style='',id='',extra='')=>`<button class="btn ${style}" data-act="${act}" data-id="${esc(id)}" ${extra}>${text}</button>`;
+const link=(page,text,style='')=>`<button class="btn ${style}" data-go="${page}">${text}</button>`;
+const tag=(text,tone='')=>`<span class="tag ${tone}">${esc(text)}</span>`;
+const money=n=>Number(n||0).toLocaleString('zh-CN',{style:'currency',currency:'CNY'});
+const info=list=>`<div class="infoGrid">${list.map(([key,val])=>`<div><small>${esc(key)}</small>${val}</div>`).join('')}</div>`;
+
+function popup(title,body,actions=''){modal.innerHTML=`<div class="pad stack"><div class="between"><h2>${esc(title)}</h2>${button('dismiss',icon('close'),'ghost sm','','aria-label="关闭"')}</div>${body}</div>${actions?`<div class="row foot">${button('dismiss','取消')}${actions}</div>`:''}`;if(!modal.open)modal.showModal()}
+const getAd=(id=S.adId)=>S.ads.find(a=>a.id===id),getProject=(id=S.projectId)=>S.projects.find(p=>p.id===id),getAsset=(id=S.assetId)=>S.assets.find(m=>m.id===id);
+const ready=()=>S.assets.filter(m=>m.ready);
+function blocked(hint,route,next,ico=route){
+ return `<section class="card emptybox"><div class="quickico">${icon(ico,24)}</div><h2>${hint}</h2><p class="small muted">操作会沿用同一个巨量账户，完成后可继续当前流程。</p>${link(route,next+' '+icon('next',16),'primary')}</section>`
+}
+function go(page,replace=false){
+ if(modal.open)modal.close();clearTimeout(timer);$('toast').hidden=true;if(!['assets','ext-assets'].includes(page))delete S.editor.returnToEdit;
+ if(page==='ad-new'&&S.receipt)page='reconcile';
+ if(page==='ad-edit'&&getAd()&&getAd().status!=='AUDIT_DENY'){page='review';replace=true}
+ if(S.page!==page){S.from=S.page;S.page=page}
+ document.body.classList.remove('navOpen');
+ try{if(location.hash!=='#'+page)history[replace?'replaceState':'pushState']({page},'','#'+page)}catch{}
+ render();window.scrollTo({top:0,behavior:'instant'})
+}
+function visitLanding(title,url){S.landing={title,url,from:S.page};go('ext-landing')}
+function createdProject(data){
+ const p={...data,id:String(1800000000000201+S.projects.length),enabled:false,account:S.acct.id,created:time()};
+ S.projects.unshift(p);S.projectId=p.id;
+ log('项目创建成功 · '+p.name,{method:'POST /open_api/v3.0/project/create/',body:p.payload,response:{code:0,data:{project_id:Number(p.id)}}});
+ log('核对项目回执',{advertiser_id:p.account,project_id:p.id,operation:"DISABLE",budget:p.budget,name:p.name});
+ go('project-ok')
+}
+function submittedAd(data){
+ const edit=S.page==='ad-edit',prev=edit?getAd():null;
+ if(!edit&&!S.receipt&&$('dropReceipt')?.checked){
+  S.receipt={data,ref:'TASK-'+(S.seq+1),id:String(1800000000000301+S.ads.length),match:false};
+  log('创建广告等待超时',{trace:S.receipt.ref,body:data.payload,result:'回执未知，暂停重试'});go('reconcile');return
+ }
+ const reconciled=!edit&&S.receipt?.match;
+ if(!getAsset(data.assetId)?.ready||!getProject(data.projectId))return toast('请确认项目和素材已同步');
+ const rev=prev?prev.rev+1:1;
+ const a={...data,account:S.acct.id,id:prev?.id||String(1800000000000301+S.ads.length),enabled:false,rev,created:prev?.created||time(),history:prev?.history||[],media:edit?'REAUDIT':'AUDIT',status:'WAIT',sync:'',reason:'',suggestion:'',reasonType:'',channel:'normal',note:''};
+ if(prev)S.ads.splice(S.ads.indexOf(prev),1);
+ S.ads.unshift(a);S.adId=a.id;S.projectId=a.projectId;S.assetId=a.assetId;
+ if(reconciled){recordAd(a,'找回媒体回执，未重复创建',{task:S.receipt.ref,matched_id:S.receipt.id,source:'媒体操作记录'});delete S.receipt}
+ else recordAd(a,edit?'广告修改成功，已重新提交':'广告创建成功，默认暂停',{method:'POST /open_api/v3.0/promotion/'+(edit?'update':'create')+'/',body:data.payload,response:{code:0,data:edit?{}:{promotion_id:Number(a.id),error_list:[]}}});
+ pull(a,'提交后首查');
+ go('review')
+}
+
+
+function bizSummary(l){
+ const d=l.detail;
+ let msg=d?.display||'本次操作已记录。';
+ if(d?.promotion_id)msg='广告单元 '+d.promotion_id+' · 版本 '+(d.version||1);
+ if(d?.project_id)msg='项目 '+d.project_id;
+ if(d?.投放账户)msg='投放账户 '+d.投放账户;
+ if(d?.DSP编号)msg='素材 '+d.DSP编号;
+ if(d?.minutes)msg='每 '+d.minutes+' 分钟检查一次';
+ if(typeof d==='string'&&d.startsWith('投放账户 '))msg=d;
+ return '<p class="muted small">'+esc(msg)+'</p>'
+}
+function bizLog(l){return '<section class="card pad"><div class="between"><h3>'+esc(l.title)+'</h3><span class="small muted">'+esc(l.time)+'</span></div>'+bizSummary(l)+'</section>'}
+
+
+const Auth=(()=>{
+'use strict'
+const users=[{id:'1800000000000101',name:'山野户外 · 线索推广'},{id:'1800000000000102',name:'山野户外 · 活动推广'}]
+const names={idle:'未授权',sent:'待客户打开',login:'待客户登录',grant:'待客户同意',ready:'授权完成，待绑定',bound:'已绑定',invalid:'身份校验失败',expired:'邀请已过期',denied:'客户已拒绝'}
+const problems={
+ invalid:['身份校验失败','当前授权与客户邀请不匹配。请核实联系人和登录身份后重新发起邀请，本次未绑定任何账户。'],
+ expired:['授权链接已过期','本次邀请已失效。请让运营重新生成链接，再用新链接授权。'],
+ denied:['客户拒绝了授权','本次邀请已结束，未获取账户权限。请先与客户核对应用和所需权限。']
+}
+const invitation=a=>'https://dsp.example.invalid/invite/'+a.invite
+const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,'0')).join('')
+const btn=(act,label,kind='',more='')=>`<button class="btn ${kind}" data-act="auth-${act}" ${more}>${label}</button>`
+const flag=(label,kind='')=>`<span class="tag ${kind}">${label}</span>`
+const logo=`<span class="ua-logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M3 19 11 8h7l-8 11zm8 5L23 7h6L17 24z" fill="currentColor"/><circle cx="25" cy="22" r="3" fill="currentColor"/></svg></span>`
+const agency=`<span class="ua-dsp" aria-hidden="true">品</span>`
+const key=(label,v)=>`<div class="ua-pair"><span class="muted">${label}</span><div>${v}</div></div>`
+const time=ms=>new Date(ms).toLocaleTimeString('zh-CN',{hour12:false})
+const ongoing=x=>['sent','login','grant'].includes(x)
+const status=()=>S.acct?'bound':ongoing(S.auth.stage)&&Date.now()>=S.auth.until?'expired':S.auth.stage||'idle'
+function flow(stage){
+ const idx={idle:0,sent:1,login:1,grant:1,ready:2,bound:3}[stage]??0
+ return `<div class="ua-progress">${['运营生成邀请','客户登录巨量并授权','运营绑定投放账户'].map((label,i)=>`<div class="${i<idx?'ua-finished':i===idx?'ua-here':''}"><span>${i<idx?'✓':i+1}</span>${label}</div>`).join('')}</div>`
+}
+function progressInfo(a,stage){
+ if(!a.invite) return ''
+ const good=['ready','bound'].includes(stage)
+ return `<details class="card pad ua-details"><summary>查看授权记录 <span class="muted small">${esc(a.no||'')}　·　${names[stage]}</span></summary><div class="ua-trace">
+ ${key('发起邀请',`${time(a.at)}　zy 为山野户外（C-101）创建一次性邀请。`)}
+ ${a.state?key('客户打开','zy 已打开邀请，进入巨量引擎授权页面。'):''}
+ ${problems[stage]?key('处理结果',problems[stage][1]):''}
+ ${good?key('客户同意','工作台 820001 已授权给品创dsp。')+key('核对账户','已确认 2 个投放账户属于山野户外。'):''}
+ ${stage==='bound'?key('确认绑定',esc(S.acct.name)+' · '+esc(S.acct.id)):''}
+ </div></details>`
+}
+function choose(a){
+ return `<div class="ua-choose"><div class="between"><h3>选择投放账户</h3>${flag('已核验主体','good')}</div>
+ <p class="muted">工作台 820001 下有 2 个可用账户。请选择一个用于本次投放。</p>
+ <div class="ua-choices">${users.map(u=>`<button type="button" class="ua-choice ${a.pick===u.id?'ua-picked':''}" data-act="auth-pick" data-id="${u.id}" aria-pressed="${a.pick===u.id}"><span class="ua-radio"></span><span><strong>${u.name}</strong><span class="muted small">账户编号 ${u.id}</span></span></button>`).join('')}</div>
+ <div class="between"><span class="muted small">绑定后进入素材库。此操作不会开启投放。</span>${btn('bind','确认绑定','primary',a.pick?'':'disabled')}</div></div>`
+}
+function actionArea(a,stage){
+ if(stage==='bound')return `<div class="ua-connected between"><div><h3>${esc(S.acct.name)}</h3><p class="muted">投放账户 ${esc(S.acct.id)}　·　工作台 820001</p></div><button class="btn primary" data-go="assets">前往素材库 →</button></div>`
+ if(stage==='ready')return choose(a)
+ if(problems[stage])return `<div class="ua-box"><div class="note warn"><strong>${problems[stage][0]}</strong><p>${problems[stage][1]}</p></div><div>${btn('new','重新生成授权链接','primary')}</div></div>`
+ if(ongoing(stage))return `<div class="ua-box"><div class="between"><h3>发送给客户的邀请链接</h3><span class="muted small">${time(a.until)} 到期 · 本次演练有效期 30 分钟</span></div>
+ <div class="ua-copy"><input aria-label="演示授权链接" id="ua-invite" readonly value="${esc(invitation(a))}">${btn('copy','复制模拟链接')}</div>
+ <p class="muted small">链接仅作展示，无法在外部打开。点击下方按钮，切换到客户联系人 zy 的视角。</p>
+ <div class="between"><div class="row">${btn('open',stage==='sent'?'客户打开链接 →':'继续客户授权 →','primary')}${btn('expire','模拟链接过期','ghost sm')}</div>${btn('new','重新生成','ghost sm')}</div></div>`
+ return `<div class="ua-box"><h3>邀请客户授权巨量账户</h3><p class="muted">运营生成邀请，客户在巨量引擎登录并同意授权。回到品创dsp 后，再从授权工作台选择投放账户。</p><div class="row">${btn('new','生成授权链接','primary')}<span class="small muted">仅在本页演练，不会发送消息</span></div></div>`
+}
+function page(){
+ const a=S.auth,stage=status()
+ return `<div class="stack ua-main"><section class="card pad"><div class="between"><div class="row">${logo}<div><h2>巨量引擎</h2><p class="muted small">广告账户授权</p></div></div>${flag(names[stage],stage==='bound'?'good':problems[stage]?'warn':stage==='idle'?'gray':'')}</div>
+ ${flow(stage)}<div class="ua-meta">${key('广告主','山野户外 · C-101')}${key('运营发起人','zy')}${key('客户联系人','zy')}</div>
+ ${actionArea(a,stage)}</section>${progressInfo(a,stage)}
+ <details class="card pad ua-details"><summary>客户可以在其他设备上完成授权吗？</summary>
+ <div class="ua-trace">${key('发送邀请','运营为山野户外生成专属链接，通过双方确认的渠道发给客户。')}
+ ${key('客户登录','客户在自己的设备上打开链接，用自己的巨量引擎账号登录，核对工作台和权限。请勿向他人提供密码或验证码。')}
+ ${key('查看进度','每份邀请都有独立编号。客户同意后，运营可回到本页查看对应邀请的授权结果。')}
+ ${key('绑定账户','运营核对广告主与投放账户，再选择本次要使用的账户。演练时请在本页切换视角，模拟链接无法在其他设备上打开。')}</div></details></div>`
+}
+function bodyFor(stage,a){
+ if(stage==='login')return `<h1>登录巨量引擎</h1><p class="ua-intro">山野户外的运营邀请你授权给品创dsp。请选择本次使用的示例身份。</p>
+ <div class="ua-who"><span class="ua-avatar">zy</span><div><h3>zy　<span class="small muted">演示身份</span></h3><p class="muted">山野户外 · 工作台管理员</p></div><span class="ua-tick">✓</span></div>
+ ${btn('login','模拟登录并继续','ua-cta')}<p class="ua-info">仅演示登录步骤，请勿提供真实账号、密码或验证码。已有登录状态时可能跳过此步。</p>`
+ if(stage==='grant')return `<h1>授权给品创dsp</h1><p class="ua-intro">zy，你正在为山野户外授权。请核对第三方应用、工作台和权限。</p>
+ <h3>选择工作台</h3><label class="ua-who"><input type="checkbox" data-act="auth-desk" ${a.checked?'checked':''}><span><strong>山野户外 · 普通工作台</strong><span class="muted small">820001　·　管理员</span></span></label>
+ <h3>应用申请的权限</h3><ul class="ua-rights"><li>读取授权工作台及其投放账户</li><li>管理素材、项目和广告单元</li><li>查询审核结果和投放数据</li></ul>
+ <div class="ua-grant">${btn('deny','拒绝授权')}${btn('accept','同意授权','ua-cta',a.checked?'':'disabled')}</div>
+ <div class="ua-info">同意后将自动返回品创dsp。此处的权限分组只作示例。</div>
+ <details class="ua-debug"><summary>模拟授权异常</summary>
+ <div class="row">${btn('invalid','模拟身份校验失败','sm')}${btn('expire','模拟邀请过期','sm')}</div></details>`
+ const ok=stage==='ready'||stage==='bound',issue=problems[stage]||['当前没有可用邀请','请返回品创dsp 生成授权链接。']
+ return `<div class="ua-result ${ok?'':'ua-fail'}"><span>${ok?'✓':'!'}</span><h1>${ok?'授权已完成':issue[0]}</h1><p class="ua-intro">${ok?'山野户外工作台 820001 已授权给品创dsp。客户可关闭此页，运营将在品创dsp 选择投放账户。':issue[1]}</p></div>
+ ${ok?`<div class="ua-trace">${key('邀请编号',esc(a.no))}${key('授权客户','山野户外')}</div>`:''}
+ ${btn('return','切回运营视角','primary ua-return')}`
+}
+function external(){
+ const a=S.auth,stage=status(),media=['login','grant'].includes(stage)
+ const addr=media?'巨量引擎 / '+(stage==='login'?'客户登录':'应用授权')+'（离线示意）':'品创dsp / 授权结果'
+ return `<div class="ua-site ${media?'ua-media':''}"><div class="ua-browser"><div class="ua-dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="ua-addr" title="${esc(addr)}">${esc(addr)}</div>${btn('return','切回运营视角','sm')}</div>
+ <div class="ua-bar"><div class="row">${media?logo:agency}<strong>${media?'巨量引擎':'品创dsp'}</strong><span class="ua-subtitle">${media?'开放平台':'授权结果'}</span></div>${flag('客户视角 · 离线模拟',media?'warn':'')}</div>
+ <div class="ua-center"><div class="ua-window">${bodyFor(stage,a)}</div><p class="ua-footer">${media?'巨量页面为教学示意，实际界面以官方为准。':'本次授权仅在当前页面模拟，未连接真实账户。'}</p></div></div>`
+}
+async function copy(a){
+ const box=document.getElementById('ua-invite')
+ try{await navigator.clipboard.writeText(invitation(a));toast('已复制模拟链接，仅供查看')}catch{
+  if(!box)return
+  box.focus();box.select()
+  try{if(document.execCommand('copy'))return toast('已复制模拟链接，仅供查看')}catch{}
+  toast('链接已选中，请使用系统复制快捷键')
+ }
+}
+function click(action,el){
+ const a=S.auth,stage=status(),act=action.slice(5)
+ if(act==='return')return go('auth')
+ if(S.acct)return
+ if(act==='new'&&stage!=='ready'){
+  const at=Date.now()
+  S.auth={stage:'sent',invite:'I_'+token(),no:'INV-'+String(at).slice(-6),at,until:at+1800000}
+  log('生成授权链接','山野户外 · '+S.auth.no+' · 发起人 zy，演示有效期 30 分钟')
+  return render()
+ }
+ if(stage==='expired')return render()
+ if(act==='copy'&&ongoing(stage))return copy(a)
+ if(act==='expire'&&ongoing(stage)){
+  a.stage='expired';a.until=Date.now();log('邀请已过期',a.no+' · 未新增绑定');return render()
+ }
+ if(act==='open'&&ongoing(stage)){
+  if(stage==='sent'){a.state='s_'+token();a.stage='login';log('客户打开邀请',a.no+' · 客户已进入巨量引擎登录页')}
+  return go('ext-auth')
+ }
+ if(act==='login'&&stage==='login'){a.stage='grant';a.checked=true;return render()}
+ if(act==='desk'&&stage==='grant'){
+  a.checked=el.checked
+  const button=document.querySelector('[data-act="auth-accept"]')
+  if(button)button.disabled=!a.checked
+  return save()
+ }
+ if(act==='deny'&&stage==='grant'){a.stage='denied';log('客户拒绝授权',a.no+' · 未获取账户权限');return render()}
+ if(['invalid','accept'].includes(act)&&stage==='grant'&&(a.checked||act==='invalid')){
+  const returned=act==='invalid'?'BAD_STATE':a.state
+  if(!returned||a.state!==returned||a.spent){a.stage='invalid';log('身份校验失败','未绑定投放账户 · '+a.no);return render()}
+  a.spent=true;a.stage='ready';a.pick=''
+  log('客户同意授权',a.no+' · 山野户外已授权工作台 820001')
+  log('同步授权账户','山野户外 · 工作台 820001 · 发现 2 个同主体投放账户')
+  return render()
+ }
+ if(stage==='ready'&&act==='pick'&&users.some(x=>x.id===el.dataset.id)){a.pick=el.dataset.id;return render()}
+ if(stage==='ready'&&act==='bind'&&a.spent){
+  const chosen=users.find(x=>x.id===a.pick)
+  if(!chosen)return toast('请先选择一个投放账户')
+  S.acct={...chosen};a.stage='bound';log('绑定投放账户',chosen.name+' · '+chosen.id+' · 工作台 820001')
+  go('assets');toast('投放账户已绑定')
+ }
+}
+return {page,external,click};
+})();
+
+const Assets=(()=>{
+  const sample=()=>({name:'山谷路线 · 竖屏短视频',kind:'video',w:1080,h:1920,duration:15,poster:'',source:'演示素材',key:'valley'});
+  const remote=()=>[
+    {...sample(),source:'巨量素材库',videoId:'v_demo_'+S.acct.id.slice(-4)+'_218',coverId:'img_demo_'+S.acct.id.slice(-4)+'_218'},
+    {name:'雪峰营地 · 方形主图',kind:'image',w:1080,h:1080,poster:'',source:'巨量素材库',key:'peak',imageId:'img_demo_'+S.acct.id.slice(-4)+'_219'}
+  ];
+  const clipUrls=new Map();
+  let store,stage=null,filter='all',ticket=0;
+  const get=id=>S.assets.find(a=>a.id===id);
+  const existing=a=>S.assets.find(b=>b.key===a.key);
+  const editDraft=()=>S.editor?.returnToEdit&&S.editor['edit_'+S.editor.returnToEdit];
+  const useLabel=()=>editDraft()?'选用并返回编辑':S.projects.length?'选用并创建广告':'选用并创建项目';
+  const btn=(k,t,id='',cls='')=>`<button type="button" class="btn ${cls}" data-act="assets-${k}" data-id="${esc(id)}">${t}</button>`;
+  const play='<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#102743" fill-opacity=".64"/><path fill="white" d="M13 9.5 23 16 13 22.5Z"/></svg>';
+  const desc=a=>[a.kind==='video'?'视频':'图片',a.w+' × '+a.h,a.kind==='video'?a.duration.toFixed(1).replace(/\.0$/,'')+' 秒':'',a.size].filter(Boolean).join(' · ');
+  const status=a=>a.ready?'已同步':a.error?'同步失败':'待同步';
+  const chip=a=>`<span class="tag ${a.ready?'good':a.error?'bad':'warn'}">${status(a)}</span>`;
+  function resetStage(){
+    if(stage?.url)URL.revokeObjectURL(stage.url);
+    stage=null;ticket++;
+  }
+  function checkReset(){
+    if(store===S)return;
+    resetStage();filter='all';store=S;
+    clipUrls.forEach(url=>URL.revokeObjectURL(url));clipUrls.clear();
+  }
+  function frame(a,large=false){
+    const url=clipUrls.get(a.id)||stage?.url;
+    if(large&&a.kind==='video'&&url)return `<video controls playsinline preload="metadata" src="${esc(url)}" poster="${esc(poster(a))}"></video>`;
+    return `<img alt="${esc(a.name)}" src="${esc(poster(a))}"${!a.poster?' class="ua-art"':''}>`;
+  }
+  function tile(a){
+    const selected=S.assetId===a.id;
+    return `<article class="ua-tile${selected?' ua-selected':''}">
+      <button class="ua-thumb" type="button" data-act="assets-view" data-id="${esc(a.id)}" aria-label="预览 ${esc(a.name)}">${frame(a)}
+        <span class="ua-corner">${a.kind==='video'?'视频 · '+a.duration.toFixed(1).replace(/\.0$/,'')+' 秒':'图片'}</span>
+        ${clipUrls.has(a.id)?play:''}${selected?'<span class="ua-mark">✓ 已选</span>':''}
+      </button>
+      <div class="ua-data"><div class="between"><strong title="${esc(a.name)}">${esc(a.name)}</strong>${chip(a)}</div>
+      <div class="muted small">${a.w} × ${a.h}　${esc(a.source)}　${esc(a.id)}</div>
+      <div class="row">${btn('view','查看详情',a.id,'sm')}${a.ready?btn('use',useLabel(),a.id,'primary sm'):btn('sync',a.error?'重试同步':'同步到巨量',a.id,'primary sm')}</div></div>
+    </article>`;
+  }
+  function library(){
+    const list=S.assets.filter(a=>filter==='all'||status(a)===filter);
+    const filters=[['all','全部'],['待同步','待同步'],['已同步','已同步'],['同步失败','同步失败']];
+    return `<section class="card pad stack">
+      <div class="between"><div class="row"><h2>品创dsp 素材库</h2><span class="muted small">共 ${S.assets.length} 条</span></div>
+      <div class="ua-filters">${filters.map(([k,t])=>`<button type="button" data-act="assets-filter" data-id="${k}" aria-pressed="${filter===k}">${t} ${k==='all'?S.assets.length:S.assets.filter(a=>status(a)===k).length}</button>`).join('')}</div></div>
+      ${list.length?`<div class="ua-grid">${list.map(tile).join('')}</div>`:`<div class="ua-zero">${S.assets.length?'当前筛选条件下没有素材。':'素材库为空。选用上方示例或上传素材，入库后即可同步到巨量。'}</div>`}
+    </section>`;
+  }
+  function page(){
+    checkReset();
+    const a=sample(),old=existing(a);
+    return `<div class="ua-wrap stack">
+      <input id="ua-file" type="file" hidden accept="video/mp4,video/webm,video/quicktime,image/png,image/jpeg,image/webp">
+      <div class="stack"${stage?' inert':''}>
+      <section class="card ua-start">
+        <div class="ua-sample"><img src="${esc(poster(a))}" alt="山谷路线封面">
+          <div><span class="small muted">内置示例 · 竖版 9∶16</span><h3>${a.name}</h3><p class="muted small">1080 × 1920 · 15 秒 · 示意封面</p>
+          ${old?btn('view','查看已入库素材',old.id):btn('sample','使用示例并入库','','primary')}</div>
+        </div>
+        <div class="ua-local"><h3>添加素材</h3><p class="small muted">视频支持 MP4、WebM、MOV，图片支持 JPG、PNG、WebP。文件仅在本机预览，刷新后只保留压缩图和素材信息。</p>
+          <div class="row">${btn('pick','＋ 上传本地素材','','primary')}${btn('remote','从巨量素材库导入')}</div>
+        </div>
+      </section>
+      <div class="ua-acct row"><span class="muted">同步账户</span><b>${esc(S.acct.name)}</b><span class="muted">${esc(S.acct.id)}</span><span class="ua-caption">同步后即可在当前账户选用，创建广告后才进入审核。</span></div>
+      ${library()}</div>${stage?overlay():''}
+    </div>`;
+  }
+  function overlay(){
+    const {type,a,msg}=stage;
+    const title={load:'读取本地文件',new:'确认入库',view:'素材详情',error:'无法读取文件',sync:'同步到巨量'}[type];
+    const fileHint=a?.kind==='video'&&!clipUrls.has(a.id)&&!stage.url?(a.poster?'刷新后只保留视频封面。':'示例视频仅展示封面。'):'';
+    const meta=type==='view'&&a.ready?(a.kind==='video'?[['视频','已同步'],['封面','已关联']]:[['图片','已同步']]):[];
+    return `<div class="ua-shade"><section class="ua-dialog card pad stack" role="dialog" aria-modal="true" aria-label="${title}">
+      <div class="between"><h2>${title}</h2>${btn('close','关闭','','ghost sm')}</div>
+      ${msg?`<div class="note ${type==='error'?'warn':''}" role="status">${esc(msg)}</div>`:''}
+      ${!a?'':`<div class="ua-detail"><div class="ua-screen">${frame(a,true)}</div><div class="ua-spec">
+        <h3>${esc(a.name)}</h3><p class="small muted">${esc(desc(a))}</p>${fileHint?`<p class="small muted">${fileHint}</p>`:''}
+        ${a.id?`<div class="row">${chip(a)}<span class="small">${esc(a.id)}</span></div><p class="small">${esc(S.acct.name)}<br>${esc(S.acct.id)}</p>`:''}
+        ${meta.map(([label,v])=>`<div class="small muted">${label}<br><strong>${esc(v)}</strong></div>`).join('')}
+        ${type==='sync'?`<p>模拟上传${a.kind==='video'?'视频并生成首帧封面':'图片到当前账户'}。</p>
+        <label class="ua-check"><input type="checkbox" id="ua-fail">模拟本次传输失败</label>`:''}
+      </div></div>
+      ${a.error?'<div class="note warn">上次同步未成功。素材已保留，请重新同步。</div>':''}
+      ${type==='new'?'<div class="note">入库后，选择「同步到巨量」，即可在当前投放账户使用。</div>':''}`}
+      <div class="row ua-end">
+        ${type==='error'||type==='new'?btn('pick','重新选择'):''}
+        ${type==='new'?btn('add','存入品创dsp 素材库','','primary'):type==='sync'?btn('confirm','确认同步',a.id,'primary'):type==='view'?(a.ready?btn('use',useLabel(),a.id,'primary'):btn('sync',a.error?'重试同步':'同步到巨量',a.id,'primary')):''}
+      </div></section></div>`;
+  }
+  function external(){
+    checkReset();
+    return `<div class="ua-wrap ua-remote stack">
+      <div class="ua-address row"><i></i><i></i><i></i><span>巨量引擎　/　资产　/　素材库</span><b>模拟外站</b></div>
+      <div class="between"><h2>巨量素材库</h2>${btn('back','返回品创dsp')}</div>
+      <div class="card pad stack"><div class="row"><b>${esc(S.acct.name)}</b><span class="small muted">${esc(S.acct.id)}</span></div>
+        <p class="note">导入后即可在当前账户使用，无需再次上传。以下数据均为演示。</p>
+        ${remote().map((a,i)=>`<div class="ua-item"><img src="${esc(poster(a))}" alt="${a.name}"><div><h3>${a.name}</h3><p class="muted small">${desc(a)}</p><span class="small muted">素材编号 ${218+i}</span></div>${existing(a)?.ready?'<span class="tag good">已关联品创dsp</span>':btn('import',existing(a)?'关联已入库素材':'导入到品创dsp',String(i),'primary')}</div>`).join('')}
+      </div>
+    </div>`;
+  }
+  function add(a){
+    const old=existing(a);
+    if(old)return old;
+    const item={id:'M'+String(1001+S.assets.length),ready:false,videoId:'',imageId:'',coverId:'',...a};
+    S.assets.unshift(item);
+    log('素材入库',item.name+' · 素材编号 '+item.id+' · '+item.source);
+    return item;
+  }
+  function synced(item,mapping){
+    Object.assign(item,mapping,{ready:true,error:false,acctId:S.acct.id});
+    log('素材同步完成',item.name+' · 素材编号 '+item.id+' · 投放账户 '+S.acct.id);
+  }
+  function click(action,el){
+    const id=el.dataset.id,a=get(id);
+    switch(action){
+      case 'assets-pick':document.getElementById('ua-file').click();return;
+      case 'assets-sample':add(sample());filter='all';toast('示例已入库，请同步到巨量');break;
+      case 'assets-close':resetStage();break;
+      case 'assets-filter':filter=id;break;
+      case 'assets-view':case 'assets-sync':resetStage();stage={type:action==='assets-view'||a.ready?'view':'sync',a};break;
+      case 'assets-add':{
+        if(stage?.type!=='new')return;
+        const item=add(stage.a);
+        if(stage.url&&item.kind==='video'){clipUrls.set(item.id,stage.url);stage.url=''}
+        resetStage();filter='all';toast('素材已入库，请同步到巨量');break;
+      }
+      case 'assets-confirm':{
+        if(!a||a.ready||stage?.a!==a)return;
+        const failed=document.getElementById('ua-fail').checked;
+        resetStage();filter='all';
+        if(failed){
+          a.error=true;log('素材同步失败',a.id+' · 模拟传输失败');stage={type:'view',a};break;
+        }
+        const code='demo_'+S.acct.id.slice(-4)+'_'+a.id;
+        synced(a,a.kind==='video'?{videoId:'v_'+code,coverId:'img_'+code}:{imageId:'img_'+code});
+        stage={type:'view',a,msg:'同步完成。可在该投放账户选用此素材，广告尚未送审。'};break;
+      }
+      case 'assets-use':
+        if(!a?.ready||a.acctId!==S.acct.id){toast('请先同步至当前账户');return}
+        resetStage();S.assetId=id;
+        if(editDraft()){
+          S.adId=S.editor.returnToEdit;editDraft().A09=id;delete S.editor.returnToEdit;
+          go('ad-edit');return;
+        }
+        go(S.projects.length?'ad-new':'project-new');return;
+      case 'assets-remote':resetStage();go('ext-assets');return;
+      case 'assets-back':go('assets');return;
+      case 'assets-import':{
+        const src=remote()[Number(id)];
+        if(!src||existing(src)?.ready)return;
+        const item=add(src);
+        synced(item,src.kind==='video'?{videoId:src.videoId,coverId:src.coverId}:{imageId:src.imageId});
+        filter='all';go('assets');toast('已关联媒体素材，可直接选用');return;
+      }
+      default:return;
+    }
+    render();
+  }
+  function compress(node,w,h){
+    const canvas=document.createElement('canvas');
+    for(const size of [600,420,240,160]){
+      const scale=Math.min(1,size/Math.max(w,h));
+      canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+      const ctx=canvas.getContext('2d');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(node,0,0,canvas.width,canvas.height);
+      const src=canvas.toDataURL('image/jpeg',.78);
+      if(src.length<79000)return src;
+    }
+    throw Error('无法生成预览，请换一个文件。');
+  }
+  async function change(el){
+    if(el.id!=='ua-file'||!el.files[0])return;
+    const f=el.files[0];el.value='';resetStage();
+    const rev=ticket,video=/^video\//.test(f.type),key=[f.name,f.size,f.lastModified].join('|');
+    const duplicate=existing({key});
+    if(duplicate){stage={a:duplicate,type:'view',msg:'文件名、大小和修改时间一致，已定位到库内素材。'};render();return}
+    const node=document.createElement(video?'video':'img');
+    let timer;
+    try{
+      if(!/^(video\/(mp4|webm|quicktime)|image\/(jpeg|png|webp))$/.test(f.type))throw Error('请使用 MP4、WebM、MOV、JPG、PNG 或 WebP。');
+      const url=URL.createObjectURL(f);
+      stage={type:'load',url,msg:'正在本机读取文件并生成预览…'};render();
+      await new Promise((resolve,reject)=>{
+        timer=setTimeout(reject,12000);
+        node.onerror=reject;node[video?'onloadeddata':'onload']=resolve;
+        if(video){node.muted=true;node.preload='auto';node.playsInline=true}
+        node.src=url;
+      });
+      if(rev!==ticket)return;
+      const w=video?node.videoWidth:node.naturalWidth,h=video?node.videoHeight:node.naturalHeight;
+      if(!w||!h||video&&(!Number.isFinite(node.duration)||!node.duration))throw Error('未能读取有效的尺寸或时长，请重新选择。');
+      if(video&&w===h)throw Error('本例支持横屏或竖屏视频，请换一个非正方形视频。');
+      const a={name:f.name,key,w,h,kind:video?'video':'image',source:'本地上传',poster:compress(node,w,h),duration:video?node.duration:0,size:(f.size/1048576).toFixed(2)+' MB'};
+      stage={type:'new',a,url};
+    }catch(e){
+      if(rev!==ticket)return;
+      resetStage();stage={type:'error',msg:e?.message||'文件损坏或浏览器不支持当前编码，请换一个文件。'};
+    }finally{
+      clearTimeout(timer);node.onerror=node.onload=node.onloadeddata=null;node.removeAttribute('src');if(video)node.load();
+    }
+    if(S.page==='assets')render();
+  }
+  return {page,click,change,external};
+})();
+
+const Editor=(()=>{
+ 'use strict';
+ const pMode=()=>S.page==='project-new', editing=()=>S.page==='ad-edit', original=()=>S.ads.find(a=>a.id===S.adId);
+ const h=s=>esc(String(s??''));
+ const key=()=>pMode()?'project':editing()?'edit_'+S.adId:'ad';
+ const project=()=>S.projects.find(x=>x.id===draft().A02), asset=()=>S.assets.find(x=>x.id===draft().A09&&x.ready);
+ const pf=()=>pMode()?draft():project()?.form||{};
+ const saved=()=>S.assets.filter(x=>x.ready&&(x.kind==='video'?x.videoId:x.imageId));
+ const site=(p,slug)=>'https://'+(p.P08==='ORANGE'?'hike':'brand')+'.example.invalid/'+slug;
+ const urls=p=>[[site(p,'signup'),'周末徒步体验营 · 报名表'],[site(p,'route'),'路线介绍 · 报名表'],[site(p,'intro'),'品牌介绍 · 无表单']];
+ const hour=x=>String(Math.floor(x/2)).padStart(2,'0')+':'+(x%2?'30':'00');
+ const amount=t=>/^\d{1,8}(\.\d{1,2})?$/.test(t)?Math.round(Number(t)*100)/100:null;
+ const wordLen=t=>[...String(t||'').trim()].reduce((n,c)=>n+(/[a-zA-Z]/.test(c)?.5:1),0);
+ const count=(a,list)=>{let t=a,i=1;while(list.some(x=>x.name===t))t=a+' '+(++i);return t};
+ function draft(){
+   const k=key();if(S.editor[k])return S.editor[k];
+   if(pMode())return S.editor[k]={P02:count('山野户外 · 周末徒步招募',S.projects),P08:'ORANGE',P10:'',P11:'MANUAL',P13:'CUSTOM',P16:'3000',P17:'ON',P19:'all',start:'16',end:'44',region:'不限',age:'不限',focus:'P16'};
+   const orig=editing()?original():null;
+   const proj=S.projects.find(p=>p.id===(orig?.projectId||S.projectId))||S.projects[0];
+   const mat=saved().find(x=>x.id===(orig?.assetId||S.assetId))||saved()[0];
+   return S.editor[k]={A02:proj?.id||'',A03:count('山谷路线 · 徒步体验营',S.ads),A04:'山野户外',A05:'80',A07:String(Math.min(proj?.budget||1000,1000)),A09:mat?.id||'',A11:'周末一起，走进山野',A12:site(proj?.form||{},'signup'),A13:'立即报名',A14:'周末徒步体验营',A15:'img_product_108',A16:'专业领队全程陪同',...(orig?.form||{}),focus:orig?'A11':'A09'};
+ }
+ function schedule(d){
+   if(d.P19==='full')return undefined;
+   return Array.from({length:336},(_,i)=>(d.P19==='all'||(d.P19==='work'?i<240:i>=240))&&i%48>=+d.start&&i%48<+d.end?'1':'0').join('');
+ }
+ function payload(){
+   const d=draft(),p=pf(),a={advertiser_id:Number(S.acct.id)};
+   if(pMode()){
+     const goal={external_action:'AD_CONVERT_TYPE_FORM'},range={inventory_catalog:d.P11};
+     if(d.P08==='THIRDPARTY'&&d.P10)goal.asset_ids=[Number(d.P10)];
+     if(d.P11==='MANUAL')range.inventory_type=['INVENTORY_AWEME_FEED'];
+     const set={budget_mode:'BUDGET_MODE_DAY',budget:amount(d.P16),budget_optimize_switch:d.P17,bid_type:d.P13,pricing:'PRICING_OCPM'};
+     if(d.P19!=='full')set.schedule_time=schedule(d);
+     return {...a,name:d.P02.trim(),landing_type:'LINK',asset_type:d.P08,marketing_goal:'VIDEO_AND_IMAGE',ad_type:'ALL',delivery_mode:'MANUAL',delivery_type:'NORMAL',optimize_goal:goal,delivery_range:range,delivery_setting:set,operation:'DISABLE'};
+   }
+   const m=asset(),portrait=vertical(m);
+   if(editing())a.promotion_id=Number(S.adId);else a.project_id=Number(d.A02);
+   a.name=d.A03.trim();a.source=d.A04.trim();
+   if(!editing()){
+     if(p.P13==='CUSTOM')a.cpa_bid=amount(d.A05);
+     if(p.P17==='OFF'){a.budget_mode='BUDGET_MODE_DAY';a.budget=amount(d.A07)}
+   }
+   const mat={};
+   if(m?.kind==='video'){
+     const v={image_mode:portrait?'CREATIVE_IMAGE_MODE_VIDEO_VERTICAL':'CREATIVE_IMAGE_MODE_VIDEO',video_id:m.videoId};
+     if(m.coverId)v.video_cover_id=m.coverId;
+     mat.video_material_list=[v];
+   }else if(m)mat.image_material_list=[{image_mode:portrait?'CREATIVE_IMAGE_MODE_LARGE_VERTICAL':'CREATIVE_IMAGE_MODE_SMALL',images:[{image_id:m.imageId}]}];
+   a.promotion_materials={...mat,title_material_list:[{title:d.A11.trim()}],external_url_material_list:d.A12?[d.A12]:[],call_to_action_buttons:[d.A13],product_info:{titles:[d.A14.trim()],image_ids:[d.A15],selling_points:[d.A16.trim()]}};
+   if(!editing())a.operation='DISABLE';
+   return a;
+ }
+ function check(){
+   const d=draft(),p=pf(),errors={};
+   const word=(k,min,max)=>{const n=wordLen(d[k]);if(n<min||n>max)errors[k]=`请填写 ${min}–${max} 字`};
+   const cash=(k,min,max)=>{const n=amount(d[k]);if(n===null||n<min||n>max)errors[k]=`请填写 ${min}–${max} 元，最多两位小数`};
+   if(pMode()){
+     word('P02',1,50);cash('P16',p.P17==='ON'?300:100,50000);
+     if(p.P08==='THIRDPARTY'&&!p.P10)errors.P10='自建页需选择已核验的事件资产';
+     if(p.P19!=='full'&&+p.start>=+p.end)errors.P19='结束时间须晚于开始时间';
+   }else{
+     if(!project())errors.A02='请选择当前账户中的项目';
+     word('A03',1,50);word('A04',2,10);word('A11',5,30);word('A14',1,20);word('A16',6,9);
+     if(S.ads.some(x=>x.name===d.A03.trim()&&(!editing()||x.id!==S.adId)))errors.A03='广告名已使用，请更换名称';
+     if(!editing()&&p.P13==='CUSTOM')cash('A05',1,1000);
+     if(!editing()&&p.P17==='OFF')cash('A07',p.P13==='CUSTOM'?300:100,50000);
+     if(!saved().some(x=>x.id===d.A09))errors.A09='请选择当前账户已同步的素材';
+     if(!urls(p).slice(0,2).some(x=>x[0]===d.A12))errors.A12='请选择匹配载体且支持表单提交的页面';
+     if(editing()&&original()){
+       const prev=original();
+       if(prev.reasonType==='素材'&&d.A09===prev.assetId)errors.A09='该素材被拒，请换一条已同步素材';
+       else if(prev.reasonType!=='素材'&&d.A11.trim()===prev.title)errors.A11='请按审核建议修改标题后再提交';
+     }
+   }
+   return errors;
+ }
+ const btn=(act,text,cls='btn')=>`<button type="button" class="${cls}" data-act="editor-${act}">${text}</button>`;
+ function section(title,hint,html){return `<section class="ue-box"><div class="ue-head"><b>${title}</b><small>${hint}</small></div><div class="ue-grid">${html}</div></section>`}
+ function control(k,label,options=null,full=false,readonly=null,helper=''){
+   const d=draft(),v=readonly??d[k], attrs=`data-ue="${k}" class="ue-in" aria-label="${h(label)}"${readonly!==null?' readonly':''}`;
+   const el=options?`<select ${attrs}>${opts(options,v)}</select>`:`<input ${attrs} value="${h(v)}" maxlength="140" ${['P16','A05','A07'].includes(k)?'inputmode="decimal"':''}>`;
+   return wrap(k,label,el,full,helper);
+ }
+ function opts(arr,v){return arr.map(x=>{const [a,b]=Array.isArray(x)?x:[x,x];return `<option value="${h(a)}"${String(v)===String(a)?' selected':''}>${h(b)}</option>`}).join('')}
+ function wrap(k,label,el,full,hint=''){
+   const e=check()[k]||'';
+   return `<label class="ue-control${full?' ue-full':''}${e?' ue-invalid':''}" data-ue-row="${k}"><span class="ue-label">${h(label)}<small>${h(hint)}</small></span>${el}<span class="ue-error">${h(e)}</span></label>`;
+ }
+ const ro=(k,label,v,wide=false)=>control(k,label,null,wide,v);
+ const account=k=>ro(k,'投放账户',S.acct.name+'  ·  '+S.acct.id,true);
+ const note=(s,c='')=>`<div class="ue-full ue-note ${c}">${s}</div>`;
+ function projectForm(){
+   const d=draft(),tp=d.P08==='THIRDPARTY',off=d.P17==='OFF';
+   const times=Array.from({length:49},(_,x)=>[x,hour(x)]);
+   return section('项目与转化目标','已授权 · 巨量营销',account('P01')+control('P02','项目名称',null,true,null,'1–50 字')+
+   ro('P03','营销目的','销售线索')+ro('P06','投放模式','手动通投 · 短视频或图片')+
+   control('P08','投放载体',[['ORANGE','橙子落地页'],['THIRDPARTY','自建落地页']])+ro('P09','优化目标','表单提交')+
+   '<div class="ue-full ue-between"><span class="ue-soft">体验自建站表单转化</span>'+btn('selfsite','使用自建页归因示例','btn sm')+'</div>'+
+   (tp?control('P10','事件管理资产',[['','请选择当前账户的资产'],['1800000000000401','山野报名 · 表单提交 · 401']],true):'')+
+   note(tp?'仅可选择已接入表单提交事件的自建站点。':'橙子页可直接使用表单提交目标，广告将从已发布的报名页中选择。'))+
+   section('预算与竞价','按展示计费 · oCPM',
+   control('P13','竞价策略',[['CUSTOM','稳定成本'],['NO_BID','最大转化']])+control('P17','预算择优分配',[['ON','开启 · 项目统一分配'],['OFF','关闭 · 广告独立设置']])+
+   control('P16','项目日预算（元）',null,false,null,(off?'100':'300')+'–50000')+ro('P20','创建后状态','暂停投放')+
+   note((off?'每条广告需另填日预算。':'广告共用此项目日预算。')+(d.P13==='CUSTOM'?'下一步在广告中填写目标转化成本。':'媒体自动出价，无需填写目标成本。')))+
+   section('版位与定向','手动通投 · 常规投放',control('P11','版位选择',[['MANUAL','首选媒体'],['UNIVERSAL_SMART','通投智选']])+ro('P12','投放版位',d.P11==='MANUAL'?'抖音短视频':'由媒体自动选择')+
+   control('region','地域',['不限','华东地区','全国一线城市','长三角地区'])+control('age','年龄',['不限','18–23 岁','24–30 岁','31–40 岁'])+
+   '<span class="ue-full ue-soft">地域与年龄用于预览目标人群，演示中不会限制实际访问。</span>')+
+   section('投放时段','北京时间 · 每 30 分钟一格',control('P19','每周排期',[['all','每天 · 自选时段'],['work','周一至周五'],['rest','周六、周日'],['full','全周全天']],true)+
+   (d.P19==='full'?'':control('start','开始时间',times.slice(0,-1))+control('end','结束时间',times.slice(1)))+
+   note(d.P19==='full'?'每周七天全天投放。':`${hour(+d.start)} 至 ${hour(+d.end)}，每周共 ${[...schedule(d)].filter(x=>x==='1').length/2} 小时。`));
+ }
+const vertical=m=>m&&m.h>m.w;
+ function adCard(){
+   const d=draft(),m=asset(); if(!m)return '';
+   const video=m.kind==='video';
+   return `<div class="ue-preview ue-full">
+    <div class="ue-art"><img src="${h(poster(m))}" alt="${video?'视频封面':'广告图片'}"><span>广告</span></div>
+    <div class="ue-adcopy"><span class="ue-soft">${h(d.A04)}　·　${video?'视频封面':'单图'}预览</span>
+    <b>${h(d.A11.trim()||'请填写标题')}</b><span class="ue-soft">${h(d.A14)}　${h(d.A16)}</span>
+    <div>${btn('visit',h(d.A13)+' ↗','btn primary sm')}</div>
+    <div class="ue-soft">${h(m.name)} · ${m.w} × ${m.h}</div></div>
+    </div>`
+ }
+ function adForm(){
+   const d=draft(),p=pf(),edit=editing(),a=edit?original():null,proj=project(),m=asset(),options=saved();
+   const hint=`${p.P08==='ORANGE'?'橙子落地页':'自建页'} · 表单提交　/　${p.P13==='CUSTOM'?'稳定成本':'最大转化'}　/　${p.P17==='ON'?'项目分配预算':'广告独立预算'}　/　项目 ¥${h(proj?.budget)} 每天`;
+   return (a?note(`<b>修改原广告 · ${h(a.id)}</b><br>${h(a.reasonType||'单元')}审核反馈　${h(a.reason)}<br>${h(a.suggestion)} <div style="margin-top:8px">${a.reasonType==='素材'?'<button class="btn sm" data-act="editor-assets">去素材库同步</button>':btn('fix','采用标题修改建议','btn sm')}</div>`,'ue-alert'):'')+
+   section(edit?'原广告信息':'广告与出价','销售线索',account('A01')+
+   (edit?ro('A02','所属项目',proj?.name+' · '+d.A02,true):control('A02','所属项目',S.projects.map(x=>[x.id,x.name+' · '+x.id]),true))+
+   note(hint)+control('A03','广告名称',null,false,null,'1–50 字')+control('A04','广告来源',null,false,null,'品牌或主体')+
+   (edit?ro('editId','原广告 ID',a.id,true):
+     (p.P13==='CUSTOM'?control('A05','目标转化成本（元）',null,false,null,'1–1000'):'')+(p.P17==='OFF'?control('A07','广告日预算（元）'):'')+ro('A17','创建后状态','暂停投放'))) +
+   section('创意与落地页',options.length+' 条已同步素材',
+     control('A09','投放素材',options.map(x=>[x.id,x.name+' · '+x.w+' × '+x.h]),true)+
+     `<div class="ue-full ue-between"><small>${m?.kind==='video'?'封面随视频切换':'图片按单图展示'}</small><button class="ue-link" data-act="editor-assets">管理素材 ↗</button></div>`+
+     control('A11','广告标题',null,true,null,'5–30 字')+
+     control('A12','落地页',[['','请选择兼容站点'],...urls(p)],true)+
+     `<div class="ue-full ue-between"><small>${h(d.A12)}</small>${btn('visit','预览落地页 ↗','ue-link')}</div>`+
+     control('A13','行动号召',['立即报名','了解详情','立即咨询'])+control('A14','产品名称',null,false,null,'1–20 字')+
+     control('A15','产品主图',[['img_product_108','营地 · 108 × 108'],['img_logo_108','品牌 · 108 × 108']])+control('A16','产品卖点',null,false,null,'6–9 字')+
+     (p.P08==='THIRDPARTY'?note('已选择自建落地页。发布后可到左侧「转化归因」体验从广告点击到提交表单的过程。'):''));
+ }
+
+ function summary(){
+   const d=draft(),p=pf(),mode=pMode(),err=check(),n=Object.keys(err).length;
+   const price=v=>amount(v)==null?'待填写':'¥'+amount(v).toLocaleString('zh-CN',{maximumFractionDigits:2});
+   const shift=p.P19==='full'?'每天全天':({all:'每天',work:'工作日',rest:'周末'}[p.P19]+' '+hour(+p.start)+'–'+hour(+p.end));
+   const rows=mode?[
+     ['转化目标',(p.P08==='ORANGE'?'橙子落地页':'自建落地页')+' · 表单提交'],
+     ['版位',p.P11==='MANUAL'?'抖音短视频':'通投智选'],
+     ['投放人群',p.region==='不限'&&p.age==='不限'?'不限地域及年龄':(p.region==='不限'?'不限地域':p.region)+' · '+(p.age==='不限'?'不限年龄':p.age)],
+     ['时段',err.P19?'请检查起止时间':shift],
+     ['出价方式',p.P13==='CUSTOM'?'稳定成本':'最大转化'],
+     ['预算分配',p.P17==='ON'?'项目统一分配':'广告独立设置']
+   ]:[
+     ['日预算',p.P17==='OFF'?price(d.A07):price(p.P16)+' · 项目共用'],
+     ['转化成本',p.P13==='CUSTOM'?price(d.A05)+' / 次':'媒体自动出价'],
+     ['落地页',urls(p).find(x=>x[0]===d.A12)?.[1]||'待选择']
+   ];
+   const items=mode?[
+     ['项目资料',['P02']],['表单转化设置',['P10']],['日预算',['P16']],['投放时段',['P19']]
+   ]:[
+     ['账户与项目',['A02']],['广告信息与出价',['A03','A04','A05','A07']],['素材和文案',['A09','A11','A14','A16']],['表单落地页',['A12']]
+   ];
+   const brief=mode?`<div class="ue-budget"><span>项目日预算</span><strong>${h(price(p.P16))}</strong><b>${h(p.P02.trim()||'待填写项目名称')}</b></div>`:adCard();
+   return `<section class="ue-box"><div class="ue-head"><b>${mode?'项目摘要':'广告预览'}</b><small>${mode?'销售线索':'信息流样式示意'}</small></div>
+     <div class="ue-brief">${brief}<dl>${rows.map(([l,r])=>`<dt>${h(l)}</dt><dd>${h(r)}</dd>`).join('')}</dl></div></section>
+     <section class="ue-box"><div class="ue-head"><b>上线前检查</b><span class="tag ${n?'warn':'good'}">${n?n+' 项待修改':'填写完整'}</span></div><div class="ue-brief">
+     ${items.map(([text,keys])=>{
+       const k=keys.find(x=>err[x]);
+       return `<div class="ue-between"><span>${text}</span>${k?btn('locate-'+k,'去修改 →','ue-link'):'<span class="ue-ok">✓ 已检查</span>'}</div>`
+     }).join('')}
+     <div class="ue-note">${mode?'新项目默认暂停。创建后，可继续添加广告并提交审核。':'审核结果请在审核中心查看。确认通过后，请分别检查项目与广告开关。'}</div></div></section>`;
+ }
+ const status=()=>Object.keys(check()).length?`<span class="ue-error">还有 ${Object.keys(check()).length} 项待修改</span>`:'<span style="color:#008468">填写完整</span>';
+ function page(){
+   if(editing()&&!original())return '<div class="note warn">广告不存在，请返回广告列表。</div>';
+   const d=draft();
+   if(!pMode()){
+      if(!editing()&&S.projects.some(p=>p.id===S.projectId)&&d.A02!==S.projectId)switchProject(S.projectId);
+      if(!editing()&&saved().some(m=>m.id===S.assetId))d.A09=S.assetId;
+      S.projectId=d.A02;S.assetId=d.A09;
+   }
+   return `<div class="ue-shell"><div class="ue-stack">${pMode()?projectForm():adForm()}
+   ${pMode()||editing()?'':'<details class="card pad"><summary>可选演练 · 创建结果延迟</summary><label><input id="dropReceipt" type="checkbox" '+(d.dropReceipt?'checked':'')+'>模拟媒体已创建广告，平台暂未收到结果</label><p class="muted small">提交后先核对媒体记录，避免重复创建。</p></details>'}
+   <div class="ue-actions"><span id="ue-status">${status()}</span><div>
+    <button class="btn" data-go="${pMode()?'projects':'ads'}">返回列表</button>
+    ${btn('submit',pMode()?'创建项目':editing()?'保存修改并重新送审':'创建广告并送审','btn primary')}</div></div>
+   </div><div class="ue-sticky ue-stack" id="ue-inspect">${summary()}</div></div>`
+ }
+function switchProject(id){
+   const d=draft(),old=pf();
+   d.A02=id;S.projectId=id;
+   if(old.P08!==pf().P08||old.P10!==pf().P10)d.A12='';
+ }
+ function update(){
+   const el=document.getElementById('ue-inspect');if(!el)return;
+   el.innerHTML=summary();
+   const errors=check();
+   document.querySelectorAll('[data-ue-row]').forEach(row=>{
+     const text=errors[row.dataset.ueRow]||'';
+     row.classList.toggle('ue-invalid',!!text);
+     row.querySelector('.ue-error').textContent=text;
+   });
+   document.getElementById('ue-status').innerHTML=status();
+ }
+ function input(el){
+   const k=el.dataset?.ue;
+   if(!k||el.readOnly||el.tagName!=='INPUT')return;
+   const d=draft();d[k]=el.value;d.focus=k;update();save();
+ }
+ function change(el){
+   if(el.id==='dropReceipt'){draft().dropReceipt=el.checked;save();return}
+   const k=el.dataset?.ue;if(!k||el.tagName!=='SELECT')return;
+   const d=draft();d.focus=k;
+   if(k==='A02')switchProject(el.value);else d[k]=el.value;
+   if(k==='P08')d.P10='';
+   if(k==='A09')S.assetId=d.A09;
+   const root=document.querySelector('.ue-shell');
+   root.outerHTML=page();save();update();
+   document.querySelector('[data-ue="'+k+'"]')?.focus({preventScroll:true});
+ }
+ function locate(k){
+   const el=document.querySelector('[data-ue="'+k+'"]');
+   if(!el)return;
+   el.focus({preventScroll:true});el.scrollIntoView({block:'center'});
+ }
+ function click(action,el){
+   const d=draft();
+   if(action==='editor-assets'){
+     if(editing())S.editor.returnToEdit=S.adId;else delete S.editor.returnToEdit;
+     go('assets');
+   }else if(action==='editor-selfsite'&&pMode()){
+     d.P08='THIRDPARTY';d.P10='1800000000000401';
+     document.querySelector('.ue-shell').outerHTML=page();save();
+     toast('已选择自建落地页和山野报名表单');
+   }else if(action.startsWith('editor-locate-')){
+     locate(action.slice('editor-locate-'.length));
+   }else if(action==='editor-fix'){
+     d.A11=original()?.title==='山野徒步体验营，限年满 18 周岁报名'?'周末徒步活动，限年满 18 周岁报名':'山野徒步体验营，限年满 18 周岁报名';d.focus='A11';
+     document.querySelector('[data-ue="A11"]').value=d.A11;save();update();locate('A11');
+   }else if(action==='editor-visit'){
+     if(check().A12){locate('A12');toast('请先选择支持表单提交的落地页');return}
+     save();visitLanding(d.A14.trim()||d.A11.trim(),d.A12);
+   }else if(action==='editor-submit'){
+     const err=check(),bad=Object.keys(err)[0];
+     if(bad){update();locate(bad);toast(err[bad]);return}
+     const form={...d};delete form.focus;delete form.dropReceipt;
+     for(const k of ['P02','A03','A04','A11','A14','A16'])if(k in form)form[k]=form[k].trim();
+     const body=payload();
+     if(!pMode()){
+       if(pf().P13==='NO_BID')delete form.A05;
+       if(pf().P17==='ON')delete form.A07;
+     }
+     delete S.editor[key()];
+     if(pMode())createdProject({name:body.name,budget:body.delivery_setting.budget,form,payload:body});
+     else submittedAd({name:body.name,title:form.A11,projectId:form.A02,assetId:form.A09,url:form.A12,form,payload:body});
+   }
+ }
+ return {page,click,change,input};
+})();
+
+const states={AUDIT:'新建审核中',REAUDIT:'修改审核中',AUDIT_DENY:'审核不通过',WAIT:'等待同步',NEED:'结论待核实',PASS:'审核通过'};
+const pending=a=>a&&['AUDIT','REAUDIT'].includes(a.status),live=a=>a?.enabled&&getProject(a.projectId)?.enabled&&a.status==='PASS';
+const stateLabel=a=>tag(states[a.status],a.status==='PASS'?'good':a.status==='AUDIT_DENY'?'bad':a.status==='NEED'?'warn':'');
+const liveLabel=a=>live(a)?tag('模拟投放中','good'):tag('未投放','gray');
+const endpoint='https://dsp.example.invalid/spi/ocean/promotion',serviceLabel='status.promotion.realtime';
+function recordAd(a,title,detail){
+ log(title+' · v'+a.rev,'投放账户 '+a.account+' · 广告 '+a.id+' · '+a.name);
+ a.history.unshift({title,time:time(),rev:a.rev,logId:S.seq});
+ if(a.history.length>50)a.history.pop()
+}
+function statusesOf(a){
+ const one=getProject(a.projectId).enabled&&a.enabled&&a.media==='PASS';
+ const second=[...a.media==='PASS'?[]:[a.media],...a.enabled?[]:['DISABLED'],...getProject(a.projectId).enabled?[]:['PROJECT_DISABLED']];
+ return {status_first:one?'PROMOTION_STATUS_ENABLE':'PROMOTION_STATUS_DISABLE',...one?{}:{status_second:second}}
+}
+function pull(a,trigger,fail=false){
+ const get={method:'GET /open_api/v3.0/promotion/list/',query:{advertiser_id:Number(a.account),filtering:{ids:[Number(a.id)]}}};
+ if(fail){
+  a.note='查询超时，保留上次成功同步的状态。请重试或快进至下次定时任务。';recordAd(a,'同步失败 · 超时',{...get,error:'模拟超时，未写入新状态'});return
+ }
+ const response={promotion_id:Number(a.id),project_id:Number(a.projectId),opt_status:a.enabled?'ENABLE':'DISABLE',...statusesOf(a)};
+ a.snapshot=response;a.note='';a.source=trigger;
+ const reasons=response.status_second||[];
+ a.status=['AUDIT_DENY','REAUDIT','AUDIT'].find(x=>reasons.includes(x))||(a.verified===a.rev?'PASS':'NEED');
+ recordAd(a,trigger+' · '+states[a.status],{...get,response:{code:0,data:{list:[response]}}});a.sync=time();
+ if(a.status==='AUDIT_DENY'&&!a.reason){
+  a.reason=a.decision.reason;a.suggestion=a.decision.suggestion;a.reasonType=a.decision.type;
+  const r={reject_reason:[a.reason],suggestion:[a.suggestion]},m=a.reasonType==='素材';
+  recordAd(a,'已同步'+a.reasonType+'拒因',{method:'GET /open_api/v3.0/promotion/reject_reason/get/',query:{advertiser_id:Number(a.account),promotion_ids:[Number(a.id)]},response:{code:0,data:{list:[{promotion_id:Number(a.id),promotion_reject:m?[]:[r],material_reject:m?[r]:[]}]}}});
+ }
+}
+function sendEvent(a,fail){
+ const id='msg-demo-'+String(++S.sent).padStart(4,'0'),ts=Date.UTC(2026,5,10,0,0,0)+1000*S.clock;
+ const body={service_label:serviceLabel,message_id:id,subscribe_task_id:6301,advertiser_ids:[Number(a.account)],publish_time:ts,timestamp:ts+1000,nonce:90000+S.sent,data:JSON.stringify({event:'PROMOTION_STATUS_CHANGE',user_id:Number(a.account),content:{...statusesOf(a),promotion_ids:[Number(a.id)]}})};
+ S.messages.unshift({id,ad:a.id,rev:a.rev});a.msg=id;
+ recordAd(a,'收到巨量状态通知',{method:'POST '+endpoint,body,decoded:JSON.parse(body.data),check:'模拟验签、核对账户与单元、按 message_id 去重后入队'});
+ pull(a,'收到通知后同步',fail)
+}
+function decideAd(a,pass){
+ if(!a||!['AUDIT','REAUDIT'].includes(a.media))return;
+ const mat=$('verdict').value==='material',mode=$('delivery').value;
+ a.media=pass?'PASS':'AUDIT_DENY';
+ a.decision={at:time(),rev:a.rev,code:'R-'+a.id.slice(-4)+'-'+a.rev,type:pass?'':mat?'素材':'单元',reason:pass?'':mat?'素材中包含与活动无关的引导信息':'落地页报名条件与广告文案不一致',suggestion:pass?'':mat?'请更换不含站外引流信息的素材。':'在广告标题中注明限年满 18 周岁报名，并与落地页保持一致。'};
+ a.channel=S.subscribed?mode:'lost';S.clock+=5;
+ if(a.channel!=='lost')sendEvent(a,a.channel==='timeout');
+ render()
+}
+function jumpTime(){
+ let count=0;S.clock+=S.interval*60;log('定时同步审核结果','间隔 '+S.interval+' 分钟 · 待同步 '+S.ads.filter(a=>pending(a)||a.note).length+' 条广告');
+ S.ads.forEach(a=>{if(pending(a)||a.note){pull(a,'定时任务');count++}});
+ render();toast(`模拟前进 ${S.interval} 分钟，补查 ${count} 条广告`)
+}
+function externalShell(site,url,back,body,extra=''){
+ return `<div class="xworld ${extra}"><div class="xtop"><div class="xdots"><i></i><i></i><i></i></div><div class="xurl">${esc(url)}</div>${link(back,back==='ext-console'?'← 返回审核台':'← 返回品创dsp','sm')}</div>
+ <div class="xnav between"><div class="row"><span class="xmark">◢</span><b>${site}</b></div>${tag('外部页面模拟 · 离线','warn')}</div><div class="xmain">${body}</div></div>`
+}
+function mediaConsole(){
+ const a=getAd(),c=a.decision, p=getProject(a.projectId),m=getAsset(a.assetId);
+ const outcome=c?`<div class="note ${a.media==='PASS'?'good':'bad'}"><b>${states[a.media]}</b>　审核记录 ${esc(c.code)} · ${c.at} · v${a.rev}${c.reason?`<p>${esc(c.type)}拒因　${esc(c.reason)}</p><p>修改建议　${esc(c.suggestion)}</p>`:''}</div>
+ <p class="muted">${a.channel==='lost'?'本次未送达通知。回品创dsp 后，可点“快进定时补查”或“立即同步”。':a.channel==='timeout'?'状态消息已送达，模拟品创dsp 查询超时。返回后重试。':'状态通知已发出，品创dsp 已完成同步。'}</p>
+ <div class="row">${a.status==='NEED'?button('verify','登记本版审核通过，返回品创dsp','primary'):link('review','返回品创dsp 查看审核结果 '+icon('next',16),'primary')}</div>`
+ :`<div class="note warn">你正在模拟巨量审核人员。选择审核结果与通知方式，再切回投手视角查看品创dsp 收到的内容。</div>
+ <div class="rfield"><label>拒审时使用的原因<select id="verdict"><option value="ad">单元 · 报名条件不一致</option><option value="material">素材 · 含站外引导信息</option></select></label>
+ <label>通知与同步<select id="delivery" ${S.subscribed?'':'disabled'}>${S.subscribed?'<option value="normal">正常通知并同步</option><option value="lost">模拟漏通知</option><option value="timeout">通知已送达，同步超时</option>':'<option value="lost">未开通通知 · 定时查询</option>'}</select></label></div>
+ <div class="row">${button('approve','模拟审核通过','primary')}${button('deny','模拟审核不通过','danger')}</div>`;
+ return externalShell('巨量引擎　/　广告审核','https://ad.oceanengine.example.invalid/audit/'+a.id,'review',`<div class="stack"><div class="between"><h1>单元审核记录</h1>${tag('当前版本 v'+a.rev)}</div><div class="stack card pad">
+ <div class="xcreative"><img src="${esc(poster(m))}" alt=""><div class="stack"><div><h2>${esc(a.name)}</h2><p class="muted">单元 ${a.id}　·　${esc(p.name)}</p></div>
+ <div><h3>${esc(a.title)}</h3><p class="small muted">${esc(m.name)}　·　${esc(a.form.A04)}</p></div>
+ <div>${button('landing','检查落地页 '+icon('out',14),'sm')}</div></div></div>
+ ${outcome}</div><div class="muted small">这是离线教学使用的虚构审核台。真实投手无法决定媒体审核结果。</div></div>`)
+}
+function landing(){
+ const l=S.landing,route=l.url?.endsWith('route'),intro=l.url?.endsWith('intro');
+ return externalShell('山野户外　/　活动预览',l.url,l.from,`<section class="landcard card"><div class="landart" style="background-image:linear-gradient(0deg,#0c254d96,transparent 68%),url(&quot;${picture}&quot;)"><h1>${esc(l.title)}</h1><p>山谷路线　·　周末一日徒步</p></div>
+ <div class="pad stack"><h2>${route?'行程安排':intro?'关于我们':'走进山野，体验周末轻徒步'}</h2>
+ <p>${route?'08:30 集合出发，沿湖岸步道登上山脊，16:00 返回集合点。':'和领队一起穿过松林，在湖边休息，再去山脊看远处的雪山。'}</p>
+ ${info([['全程距离','8 公里'],['参与条件','限年满 18 周岁报名']])}
+ ${intro?'':l.done?`<div class="note good"><b>预览报名完成 · 不计入转化</b><p>没有提交个人信息。你现在可以返回${l.from==='ext-console'?'审核台':'品创dsp'}。</p></div>`:`<div class="note">这是报名预览，使用虚构联系人。试填不计入转化，也不会提交给外部系统。</div>
+ <label>体验场次<select id="trip"><option>周六上午 · 湖畔集合</option><option>周日上午 · 湖畔集合</option></select></label>
+ <div class="muted">体验用户　林小野　138****0000</div>${button('signup','预览报名结果','accent')}`}
+ ${link(l.from,l.from==='ext-console'?'返回审核台':'返回品创dsp')}</div></section>`,'land')
+}
+function spin(a){return button('sync','立即同步','sm')+' '+button('poll','快进 '+S.interval+' 分钟补查','sm')}
+function review(){
+ const a=getAd(),p=getProject(a.projectId),m=getAsset(a.assetId);
+ let desc,act,style='',alt='打开巨量后台';
+ if(a.decision&&a.channel==='lost'&&pending(a)){desc='通知未送达，品创dsp 仍保留上次审核状态。点击下方“立即同步”，或快进到定时任务执行。';style='warn';act=button('poll','快进 '+S.interval+' 分钟补查','primary')}
+ else if(a.note){desc=a.note;style='warn';act=button('sync','重试同步','primary')}
+ else if(pending(a)){desc='广告已提交，项目和单元开关分别控制投放。打开模拟巨量后台，选择通过或拒审，再回来看同步结果。';act=button('console','去巨量模拟审核 '+icon('out',16),'primary')}
+ else if(a.status==='AUDIT_DENY'){desc=`<b>${esc(a.reasonType)}拒因</b>　${esc(a.reason)}<br><b>修改建议</b>　${esc(a.suggestion)}`;style='bad';act=link('ad-edit','修改广告并重新送审','primary')}
+ else if(a.status==='NEED'){desc='当前记录只显示暂停，尚不能确认审核已通过。请前往巨量后台核实并登记本次审核结果。';style='warn';act=button('console','核实本次审核记录 '+icon('out',16),'primary')}
+ else{style='good';desc=`审核通过已核实 · ${esc(a.decision.code)} · v${a.rev}。${live(a)?'已模拟开启投放，不产生真实消耗。':'开关仍处于暂停状态，开启前请确认预算和创意。'}`;act=button('power',live(a)?'暂停广告':'确认开启投放',live(a)?'':'primary',a.id)}
+ const history=a.history.map(x=>`<div class="track"><time>${esc(x.time)}</time><b>v${x.rev}</b><span>${esc(x.title)}</span>${S.logs.some(l=>l.id===x.logId)?button('trace','详情','sm ghost',x.logId):''}</div>`).join('');
+ return `<div class="stack"><div class="card pad stack">
+ <div class="between"><div class="flexname" style="max-width:100%"><img class="photoThumb" src="${esc(poster(m))}" alt=""><div><h2>${esc(a.name)}　${tag('v'+a.rev,'gray')}</h2><p class="muted small">${esc(p.name)} · 广告编号 ${a.id}</p></div></div>
+ ${S.ads.length>1?`<select id="reviewPick" aria-label="切换广告" style="width:auto;max-width:100%">${S.ads.map(x=>`<option value="${x.id}" ${x===a?'selected':''}>${esc(x.name)} · ${x.id.slice(-4)}</option>`).join('')}</select>`:link('ads','全部广告','sm')}</div>
+ ${info([['审核结果',stateLabel(a)],['投放状态',liveLabel(a)],['项目 / 单元开关',(p.enabled?'开启':'暂停')+' / '+(a.enabled?'开启':'暂停')],['最近成功同步',esc(a.source)+' · '+esc(a.sync)]])}
+ <div class="between note ${style}" style="gap:14px"><div style="flex:1 1 320px">${desc}</div>${act}</div>
+ <div class="between"><div class="row">${a.decision&&a.channel==='lost'&&pending(a)?button("sync","立即同步","sm"):spin(a)}${!pending(a)||a.note||a.decision?button('console',alt+' '+icon('out',14),'sm'):''}</div><div class="row">${button('landing','预览落地页 '+icon('out',14),'sm ghost')}${live(a)&&p.form.P08==='THIRDPARTY'?button('journey-visit','体验点击归因','sm primary','ad-'+a.id):''}${a.launched?link('report','查看投放报表','sm ghost'):''}${link('setup',S.subscribed?'已开启审核通知':'仅定时查询','sm ghost')}</div></div>
+ </div>
+ <div class="dcols"><div class="card pad"><div class="between"><h2>操作与同步记录</h2>${tag('最新在上','gray')}</div><div class="trackList">${history}</div></div>
+ <div class="stack"><div class="card pad stack"><div class="between"><h2>投放检查</h2>${a.note?tag('需重试','warn'):tag('查询成功','good')}</div>
+ <div class="detailK"><small>当前投放状态</small><strong>${live(a)?'模拟投放中':'未投放'}</strong></div>
+ <div class="detailK"><small>${live(a)?'落地页类型':'未投放原因'}</small><strong>${live(a)?(p.form.P08==='THIRDPARTY'?'自建落地页':'橙子建站'):[a.status==='PASS'?'':states[a.status],p.enabled?'':'项目暂停',a.enabled?'':'广告暂停'].filter(Boolean).join(' · ')}</strong></div>
+ <div class="small muted">${live(a)?(p.form.P08==='THIRDPARTY'?'选择“体验点击归因”，模拟用户从广告进入报名页。直接预览不会计入转化。':'直接预览落地页不会计入转化。'):a.status==='PASS'?'审核通过后仍需由投手确认开启投放。':'审核结果和投放开关分别记录。暂停中的广告不会产生消耗。'}</div>
+ ${S.messages.some(e=>e.ad===a.id)?button('replay','模拟重复收到同一条通知','sm'):''}</div>
+ </div></div>
+ </div>`
+}
+function openPower(a){
+ const p=getProject(a.projectId);
+ if(live(a)){a.enabled=false;recordAd(a,'投手暂停广告',{operation:'DISABLE'});pull(a,'暂停后同步');render();toast('广告已暂停');return}
+ if(a.status!=='PASS'||a.verified!==a.rev)return toast('请先核实本次审核通过记录');
+ popup('确认模拟开启投放',`<div class="note warn">将开启${p.enabled?'广告单元':'项目和当前广告单元'}。所有操作只在此原型中生效，不产生实际费用。</div>${info([['广告',esc(a.name)],['审核记录',esc(a.decision.code)],['项目日预算',money(p.budget)],['目标成本',p.form.P13==='CUSTOM'?money(a.form.A05):'最大转化'],['单元日预算',p.form.P17==='OFF'?money(a.form.A07):'由项目分配'],['广告版本','v'+a.rev]])}<p>${esc(a.title)}</p><div class="muted small">该原型演示开关与状态的联动，未模拟媒体真实排期、流量或扣费。</div>`,button('live','确认模拟开启','primary',a.id))
+}
+
+const Report=(()=>{
+ const launched=()=>S.ads.filter(a=>a.launched===true&&a.account===S.acct?.id);
+ const current=()=>launched().find(a=>a.id===S.adId)||launched()[0];
+ const count=n=>n.toLocaleString('zh-CN');
+ const cash=n=>money(n/100);
+ const key=a=>a.account+'_'+a.id;
+ function batch(a){
+   S.reportBatches??={};
+   if(!S.reportBatches[key(a)]){
+     const ceiling=Math.min(getProject(a.projectId)?.budget||1000,a.payload?.budget||50000,1000);
+     const extra=Number(a.id.slice(-2))%7;
+     const media=[42,51,46].map((k,i)=>{
+       const cost=Math.round(ceiling*(k+extra+.36));
+       const show=Math.floor(cost*.48),click=Math.floor(show*(.017+.003*i));
+       return {day:i+1,cost,show,click,convert:Math.floor(click/53)};
+     });
+     S.reportBatches[key(a)]={media,local:{1:{...media[0]},3:{...media[2]}},runs:0};
+   }
+   return S.reportBatches[key(a)];
+ }
+ const sums=rows=>rows.reduce((v,x)=>({cost:v.cost+x.cost,show:v.show+x.show,click:v.click+x.click,convert:v.convert+x.convert}),{cost:0,show:0,click:0,convert:0});
+ const header=a=>`<div><h2>${esc(a.name)}</h2><p class="muted small">投放账户 ${esc(a.account)}　·　广告 ID ${esc(a.id)}</p></div>`;
+ const cells=x=>`<td>${cash(x.cost)}</td><td>${count(x.show)}</td><td>${count(x.click)}</td><td>${count(x.convert)}</td>`;
+ function table(b,remote){
+   const sum=sums(remote?b.media:Object.values(b.local));
+   return `<section class="card"><div class="headline between"><h3>${remote?'媒体日明细':'DSP 日明细'}</h3><span class="muted small">模拟投放首 3 日 · 北京时间 · 转化按表单提交统计</span></div>
+   <div class="hscroll"><table><thead><tr><th>统计日</th><th>消耗（元）</th><th>曝光</th><th>点击</th><th>转化</th>${remote?'':'<th>媒体消耗</th><th>核对结果</th>'}</tr></thead><tbody>
+   ${b.media.map(r=>{
+     const x=remote?r:b.local[r.day];
+     return `<tr><td>第 ${r.day} 日</td>${x?cells(x):'<td>—</td>'.repeat(4)}${remote?'':`<td>${cash(r.cost)}</td><td>${x?tag('一致','good'):tag('整日缺失','warn')}</td>`}</tr>`
+   }).join('')}
+   <tr><td><b>合计</b></td>${cells(sum)}${remote?'':`<td>${cash(sums(b.media).cost)}</td><td>${Object.keys(b.local).length} / 3 日</td>`}</tr></tbody></table></div></section>`;
+ }
+ function page(){
+   const a=current();
+   if(!a)return blocked('暂无已开启过的广告','ads','前往广告列表');
+   const b=batch(a),x=sums(Object.values(b.local)),m=sums(b.media),missing=m.cost-x.cost;
+   return `<div class="stack">
+   <section class="card pad stack"><div class="between">${header(a)}${button('report-media','查看巨量报表 '+icon('out',15))}</div>
+   ${launched().length>1?`<div class="row">${launched().map(row=>button('report-select',esc(row.name),row===a?'sm primary':'sm',row.id)).join('')}</div>`:''}
+   ${info([['DSP 消耗',cash(x.cost)],['曝光',count(x.show)],['点击',count(x.click)],['表单提交',count(x.convert)]])}</section>
+   <div class="note ${missing?'warn':'good'} between"><div><b>${missing?'DSP 少记 '+cash(missing):'3 日数据已对齐 · 差额 '+cash(0)}</b>
+   <p>${missing?`第 2 日同步中断，少记 ${count(m.show-x.show)} 次曝光、${count(m.click-x.click)} 次点击、${m.convert-x.convert} 次转化。`:`已重拉 ${b.runs} 次。上次新增 ${b.runs===1?1:0} 条，保留 3 条日报。`}</p></div>
+   ${button('report-sync',missing?'重拉缺失数据':'再次重拉验证',missing?'primary':'',a.id)}</div>
+   ${table(b,false)}
+   <p class="small muted">重拉按账户、广告和统计日覆盖同一条记录。缺失日不按零消耗处理。数据为本地模拟，不产生真实费用。</p></div>`;
+ }
+ function external(){
+   const a=current();
+   const content=a?`<div class="stack"><div class="card pad between">${header(a)}${tag('媒体原始报表 · 模拟')}</div>${table(batch(a),true)}</div>`:'<div class="note">暂无可查看的报表</div>';
+   return externalShell('巨量引擎　/　报表','https://ad.oceanengine.example.invalid/report','report',content);
+ }
+ function click(act,el){
+   const a=current();if(!a)return;
+   if(act==='report-media'){go('ext-report');return}
+   if(act==='report-select'){
+     const ad=launched().find(x=>x.id===el.dataset.id);if(!ad)return;
+     S.adId=ad.id;S.projectId=ad.projectId;S.assetId=ad.assetId;render();return;
+   }
+   if(act==='report-sync'&&el.dataset.id===a.id){
+     const b=batch(a),before=sums(Object.values(b.local)),n=Object.keys(b.local).length;
+     for(const row of b.media)b.local[row.day]={...row};
+     b.runs++;
+     const added=Object.keys(b.local).length-n;
+     log('日报重拉 · '+a.name,{投放账户:a.account,广告ID:a.id,重拉次数:b.runs,新增日报:added,补齐消耗元:(sums(Object.values(b.local)).cost-before.cost)/100});
+     render();toast(added?'已补齐第 2 日数据':'重复拉取未新增记录，合计保持不变');
+   }
+ }
+ return {page,click,external};
+})();
+
+const Flow=(()=>{
+const date='2026-06-13',fields=['消耗','曝光','点击','转化'];
+const example={account:'1800000000000101',id:'1800000000000301',name:'山谷路线 · 徒步体验营',sample:true};
+const ads=()=>S.ads.filter(a=>a.launched&&a.account===S.acct?.id);
+const key=a=>[a.sample?'sample':'bound',a.account,a.id,date].join('_');
+const current=()=>ads().find(a=>a.id===S.adId)||ads()[0]||example;
+const fmt=(n,i)=>i===0?money(n/100):n.toLocaleString('zh-CN');
+function batch(a){
+ S.syncDemo??={};
+ return S.syncDemo[key(a)]??={step:0,source:null,stage:null,db:null,events:[],reads:0,spi:false,failed:false}
+}
+function values(a,k){
+ const top=a.sample?320:Math.min(320,Number(getProject(a.projectId)?.budget||320),Number(a.form?.A07&&getProject(a.projectId)?.form.P17==='OFF'?a.form.A07:320)||320);
+ return [Math.round(top*(k===1?75:100)),k===1?12000:16000,k===1?240:320,k===1?3:k===2?4:5]
+}
+function event(a,s,clock,title,description){
+ const snap=v=>v&&v.slice();
+ s.events.unshift({clock,title,description,media:snap(s.source),local:snap(s.db),recorded:true});
+ s.selected=0;if(s.events.length>22)s.events.pop();
+ log('报表演练 · '+title,{范围:a.sample?'独立样例':'已投放广告',广告:a.id,统计日:date,模拟时间:clock,详情:description})
+}
+function config(a,s){
+ s.step=1;
+ event(a,s,'10:00','确认报表范围','按广告单元查看每天的消耗、曝光、点击和转化。本次以提交报名表单为转化目标。')
+}
+function spi(a,s,skip){
+ s.source=values(a,1);s.step=2;s.spi=!skip;
+ if(skip){event(a,s,'10:15','模拟漏通知','巨量已有投放数据，DSP 还没有收到变更通知。等到下一次定时补查，才能在这里看到最新结果。');return}
+ event(a,s,'10:15','收到报表变更通知','巨量提醒这条广告的数据有变化。具体花了多少钱、带来多少次报名，还要查询当天的报表。')
+}
+function fetchRow(a,s,clock,reason){
+ s.reads++;
+ if(s.failNext){
+  s.failed=true;s.failNext=false;event(a,s,clock,'报表查询超时',s.db?'暂未查到最新数据，仍展示上次成功同步的结果。可以重试查询。':'暂未查到当天的报表。空白表示等待同步，无法据此判断是否产生消耗。');return false
+ }
+ s.failed=false;
+ s.stage=s.source.slice();
+ event(a,s,clock,reason+' · 查询报表','已查到这条广告当天的累计消耗 '+fmt(s.stage[0],0)+'，以及 '+s.stage[3]+' 次表单转化。核对后将更新投手报表。');
+ return true
+}
+function commit(a,s,clock){
+ const before=s.db,now=s.stage;if(!now)return;
+ const same=before&&before.every((n,i)=>n===now[i]);
+ s.db=now.slice();s.stage=null;s.last=clock;
+ const name=same?'重复查询，数值不变':before?'更新原有日报':'新增单元日报';
+ s.delta={name,before,after:s.db};
+ event(a,s,clock,name,same?'再次查询的结果与上次一致，消耗和转化都没有重复计算。':before?'当天的累计值已更新，转化成本按最新的消耗和转化数重新计算。':'已将巨量的当日累计数据同步至投手报表。可查看点击率、点击成本和转化成本。')
+}
+function ratio(d){
+ if(!d)return '等待首次同步后计算点击率与转化成本';
+ return `点击率 ${d[1]?((d[2]/d[1])*100).toFixed(2)+'%':'—'}　·　点击成本 ${d[2]?money(d[0]/100/d[2]):'—'}　·　转化成本 ${d[3]?money(d[0]/100/d[3]):'—'}`
+}
+function metrics(d,old=null){
+ return `<div class="rf-metrics">${fields.map((t,i)=>`<div><small>${t}${i?'（次）':'（元）'}</small><strong>${d?fmt(d[i],i):'—'}</strong>${old&&d&&d[i]!==old[i]?`<span>多 ${fmt(d[i]-old[i],i)}</span>`:''}</div>`).join('')}</div>`
+}
+function eventView(s){
+ const entries=s.events.filter(o=>o.recorded);
+ const e=entries[s.selected||0]||entries[0];
+ if(!e)return `<div class="card pad stack"><h2>同步时间线</h2><p class="muted">开始演练后，可在这里回看通知、查询和日报更新情况。</p></div>`;
+ return `<section class="card"><div class="headline between"><h2>同步时间线</h2><span class="muted small">点击任一节点，回看当时的报表 · 模拟时间</span></div>
+ <div class="rf-events"><div>${entries.map((o,i)=>button('flow-log',`<time>${esc(o.clock)}</time>${esc(o.title)}`,e===o?'picked':'',i)).join('')}</div>
+ <div class="rf-history"><div class="row"><h3>${esc(e.title)}</h3>${tag(esc(e.clock),'gray')}</div><p>${esc(e.description)}</p>
+ ${e.media?`<div class="rf-comparison"><div><b>当时数据</b><b>巨量引擎</b><b>品创dsp</b></div>${fields.map((label,i)=>`<div><span>${label}</span><span>${fmt(e.media[i],i)}</span><span class="${e.local&&e.local[i]===e.media[i]?'':'rf-diff'}">${e.local?fmt(e.local[i],i):'待同步'}</span></div>`).join('')}</div>`:'<div class="note">等待查看媒体报表。首次同步完成后可以比较双方的累计数据。</div>'}</div></div></section>`
+}
+
+const guide=[
+ ['确认投放账户和统计范围','查看每条广告当天的消耗、曝光、点击和转化。本次以提交报名表单为转化目标。','查看报表配置'],
+ ['切换到媒体端，看看广告跑出了多少数据','打开模拟巨量报表，分别试试正常通知和漏通知。回到 DSP 后观察两边的数据差。','去巨量看数据 ↗'],
+ ['通知到了，数字还没到','巨量提醒这条广告的数据有变化。查询当天的累计消耗和转化，再与投手报表核对。','查询自定义报表'],
+ ['数据已查到，等待同步至 DSP','请核对账户、广告单元和统计日。确认后，投手报表会显示本次查询结果。','写入 DSP 报表'],
+ ['第一次同步完成，广告还在继续消耗','快进一段时间，模拟巨量继续投放。这次故意让变更通知没有送达。','模拟继续投放'],
+ ['巨量有新数据，DSP 仍显示上次的结果','模拟每 15 分钟运行一次的定时补查。重新查询同一天的数据，观察 DSP 的消耗如何变化。','执行定时补查'],
+ ['定时补查已完成','接下来模拟媒体次日补记一条属于原统计日的表单转化，观察消耗和转化成本。','模拟迟到转化'],
+ ['次日发现原统计日多了一次转化','报表日期沿用媒体返回的统计日。重新查原来的日期，不能把这次补记直接算到今天。','回补原统计日'],
+ ['两边数据已一致','再次查询相同报表，确认消耗和转化不会重复计算。可在时间线回看每次同步结果。','重复拉取验证']
+];
+function page(){
+ const a=current(),s=batch(a),k=s.step;
+ const [head,sub,act]=s.failed?['报表查询超时','暂时无法更新报表，已有数据保持原样。重试即可继续查询同一天的数据。','重试查询']:k===2&&!s.spi?['没有收到通知，按计划补查','即使未收到通知，DSP 也会按计划核对已授权账户的投放数据。','执行首次补查']:guide[k];
+ const p=k===0?0:k===1?1:k<4?2:k<6?3:4,delta=s.delta;
+ return `<div class="stack rf"><section class="card pad stack">
+ <div class="between"><div><div class="row"><h2>${esc(a.name)}</h2>${tag(a.sample?'独立示例 · 已模拟投放':'当前广告','gray')}</div><p class="muted small">账户 ${a.account}　·　广告单元 ${a.id}　·　统计日 ${date}（北京时间）</p></div>
+ <div class="row">${ads().length>1?`<select aria-label="切换广告" id="flowSelect" style="max-width:200px">${ads().map(x=>`<option value="${x.id}" ${x.id===a.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}
+ ${button('flow-reset','重新演练','sm')}${a.sample?link('home','从授权开始','sm ghost'):link('report','历史日报对账','sm ghost')}</div></div>
+ <div class="rf-stages">${['确认范围','变化通知','查询与同步','定时补查','转化回补'].map((t,i)=>`<div class="${i===p?'now':i<p?'past':''}"><b>${i<p||k===8?'✓':i+1}</b>${t}</div>`).join('')}</div>
+ <div class="rf-cta"><div aria-live="polite"><h2>${head}</h2><p>${sub}</p></div>
+ <div class="rf-action">${button('flow-next',act,'primary')}${[2,5,7,8].includes(k)&&!s.failed?button('flow-fail','模拟查询超时','sm ghost'):''}</div></div></section>
+ <section class="rf-pair">
+ <div class="card pad stack"><div class="between"><h2>巨量引擎 · 媒体报表</h2>${k>=2?button('flow-external','查看巨量报表 ↗','ghost sm'):tag('模拟媒体','gray')}</div>${metrics(s.source,s.db)}<p class="muted small">${k<2?'等待查看媒体报表。':k===2?(s.spi?'已收到通知，等待查询最新数据。':'尚未收到通知，等待定时补查。'):k===3?'数据已查到，待同步至投手报表。':k>=7?'次日补记，沿用原报表日期。':k>=5?'同一统计日的最新累计值。':'已查询到首批数据。'}</p></div>
+ <div class="card pad stack"><div class="between"><h2>品创dsp · 投手报表</h2>${s.failed?tag('查询失败','bad'):s.last?tag('上次成功 '+s.last,'good'):tag('尚未同步','warn')}</div>${metrics(s.db)}<p class="small muted">${ratio(s.db)}</p></div></section>
+ ${k===3?`<div class="note">已查到单元 ${a.id} 当天消耗 ${fmt(s.stage[0],0)}，带来 ${s.stage[3]} 次表单转化。核对后，点击“写入 DSP 报表”。</div>`:''}
+ ${delta?`<div class="note good"><b>${delta.name}</b>　${delta.before?`消耗 ${fmt(delta.before[0],0)} → ${fmt(delta.after[0],0)}　·　转化 ${delta.before[3]} → ${delta.after[3]}`:`已同步 ${fmt(delta.after[0],0)}，${delta.after[3]} 次转化`}　·　同一统计日仅计一次</div>`:''}
+ <div class="small muted">本例将媒体认定的表单提交计为转化。客户管理系统中的报名可能来自多个渠道，两边的数量不一定相等。</div>
+ ${eventView(s)}</div>`
+}
+function external(){
+ const a=current(),s=batch(a),first=s.step===1,src=s.source||values(a,1);
+ return externalShell('巨量引擎　/　自定义报表','https://ad.oceanengine.example.invalid/reports/custom/'+a.account,'sync',`<div class="stack rf"><div class="between"><h1>营销基础数据</h1>${tag('单元日报 · 模拟数据')}</div>
+ <div class="card pad stack"><div><h2>${esc(a.name)}</h2><p class="small muted">账户 ${a.account}　·　单元 ${a.id}　·　${date}</p></div>
+ ${metrics(src)}<p class="muted">${ratio(src)}</p>
+ <div class="note">巨量统计有效展示和点击。本例中，用户点击广告后在报名页提交表单，媒体按所选口径归因并计入转化。此处为聚合数据，无用户联系方式。</div>
+ ${first?`<div class="row">${button('flow-notify','发送变更通知并返回 DSP','primary')}${button('flow-miss','模拟漏通知，返回 DSP')}</div><p class="small muted">演练中可选择是否收到通知。实际投放时由媒体自动发送。</p>`:link('sync','返回 DSP','primary')}
+ </div></div>`)
+}
+function click(act,el){
+ const a=current(),s=batch(a),k=s.step;
+ if(act==='flow-reset'){delete S.syncDemo[key(a)];render();return}
+ if(act==='flow-log'){s.selected=Number(el.dataset.id);const y=window.scrollY;render();window.scrollTo(0,y);return}
+ if(act==='flow-notify'||act==='flow-miss'){if(k===1)spi(a,s,act==='flow-miss');go('sync');return}
+ if(act==='flow-external')return go('ext-sync');
+ if(act==='flow-fail')s.failNext=true;
+ if(k===0)config(a,s);
+ if(k===1)return go('ext-sync');
+ if(k===2&&fetchRow(a,s,s.spi?'10:15':'10:30',s.spi?'通知触发':'定时补查'))s.step=3;
+ if(k===3){commit(a,s,s.spi?'10:15':'10:30');s.step=4}
+ if(k===4){s.source=values(a,2);s.step=5;event(a,s,'10:43','媒体累计值变化','广告继续投放，巨量的消耗和转化都有增加。此次没有收到通知，投手报表仍为上次同步值。')}
+ if(k===5&&fetchRow(a,s,'10:45','定时补查')){commit(a,s,'10:45');s.step=6}
+ if(k===6){s.source=values(a,3);s.step=7;event(a,s,'次日 08:00','原统计日补记转化','巨量把新确认的一次表单转化计回原统计日，当天消耗保持不变。')}
+ if([7,8].includes(k)&&fetchRow(a,s,k===7?'次日 08:05':'次日 08:10',k===7?'回补原统计日':'重复拉取')){commit(a,s,k===7?'次日 08:05':'次日 08:10');s.step=8}
+ render()
+}
+function daily(){
+ const a=current(),s=batch(a);
+ if(!s.db)return `<div class="card pad between" style="margin-bottom:16px"><div><h2>单元日报 · ${date}</h2><p class="muted small">${esc(a.name)}　·　尚未同步当天数据</p></div>${link('sync','进入报表同步','primary')}</div>`;
+ return `<section class="rf card pad stack" style="margin-bottom:16px"><div class="between"><div><h2>单元日报 · ${date}　${tag(a.sample?'独立样例':'同步演练')}</h2><p class="small muted">${esc(a.name)} · 账户 ${a.account} · 单元 ${a.id}</p></div>${link('sync','查看同步过程','primary')}</div>
+ ${metrics(s.db)}<div class="between"><p class="muted">${ratio(s.db)}</p>${tag(s.failed?'保留上次成功值':'最近同步 '+s.last,s.failed?'warn':'good')}</div>
+ <p class="small muted">演练统计日单独展示，未计入投放首 3 日的对账合计。</p></section>`
+}
+return {page,click,external,daily}
+
+})();
+
+const Journey=(()=>{
+
+ const examples=[
+  {key:'alpine',name:'广告 A · 山谷徒步',title:'穿过松林，去看雪山',url:'https://brand.example.invalid/signup',group:'A'},
+  {key:'lake',name:'广告 B · 湖畔露营',title:'从湖边出发，过一个户外周末',url:'https://brand.example.invalid/signup',group:'B'}
+ ];
+ const choices=()=>[...S.ads.filter(a=>live(a)&&getProject(a.projectId)?.form.P08==='THIRDPARTY').map(a=>({key:'ad-'+a.id,name:a.name,title:a.title,url:a.url,group:'自建',account:a.account,asset:a.assetId,id:a.id})),...examples];
+ const init=()=>S.attr??={clicks:[],leads:[],received:[],matched:[],synced:[],current:null,seq:0};
+ const clickOf=id=>init().clicks.find(x=>x.ref===id);
+ const leadOf=q=>init().leads.find(x=>x.id===q?.lead);
+ const shot=c=>poster(getAsset(c.asset||'-'));
+ const enter=k=>go('ext-path-'+k);
+ const btn=(act,name,style='primary',id='')=>button('journey-'+act,name,style,id);
+ const ref=r=>r?`<b class="ja-no">${esc(r)}</b>`:tag('未保留','warn');
+ function record(title,display){log(title,{display})}
+ function track(k){
+  return `<div class="ja-path">${['点击广告','提交表单','客户回传','巨量归因','同步报表'].map((t,i)=>`<div class="${i<k?'done':i===k?'focus':''}"><i>${i<k?'✓':i+1}</i><span>${t}</span></div>`).join('')}</div>`
+ }
+ function count(list,key){return list.filter(x=>x.key===key).length}
+ function stats(j,compact=false){
+  const rows=new Map(choices().map(x=>[x.key,x]));
+  j.clicks.forEach(c=>rows.set(c.key,c));
+  return `<section class="card"><div class="between headline"><div><h2>表单转化 · 广告明细</h2><p class="muted small">仅展示归因演练中的新增转化，不计入历史日报。</p></div>
+  ${compact?link('attrib','查看归因过程','sm'):j.matched.length!==j.synced.length?btn('refresh','同步巨量报表'):btn('refresh','重新同步','sm')}</div>
+  <div class="ja-table">${Array.from(rows.values()).map(c=>`<div class="ja-count"><span><b>${esc(c.name)}</b><small>${c.id?'广告单元 '+esc(c.id):'示例广告'}</small></span>
+   ${compact?'':`<div><small>巨量有效转化</small><strong>${count(j.matched,c.key)}</strong></div>`}
+   <div><small>品创dsp 转化</small><strong>${count(j.synced,c.key)}</strong></div></div>`).join('')}</div>
+  <div class="ja-foot">${j.syncedAt?'最近同步 '+j.syncedAt:'尚未同步'}　·　按广告汇总，不包含报名人信息</div></section>`
+ }
+ function next(q){
+  const l=leadOf(q),c=clickOf(q.ref);
+  const d={
+   form:['用户视角','继续填写客户表单','本次点击已记录。只有提交成功，客户后台才会产生一条线索。','继续填写','site',1],
+   submitted:['客户视角','报名成功，客户收到一条线索','打开客户的线索后台，查看报名记录和本次点击的关联。','查看客户后台','client',2],
+   failed:['客户视角','回传失败，报名记录已保存','使用同一条线索重试，无需让用户重新报名。','重试回传','client',2],
+   received:['巨量视角','巨量已接收，等待核对归属','媒体要再匹配原点击，判断目标是否一致、是否重复，以及是否符合有效转化规则。','去巨量核对','media',3],
+   matched:['投手视角','巨量已将这次转化计入「'+c.name+'」','客户已回传，媒体已归因。再同步一次报表，看看哪条广告的转化数变化。','同步巨量报表','refresh',4],
+   complete:['投手视角','「'+c.name+'」新增 1 次转化','客户保存的点击编号和巨量原始点击一致。品创dsp 从巨量报表读取该广告的汇总数字。','再体验一次','again',5],
+   lost:['异常演练','报名成功，来源无法确认','跳转时点击编号丢失，客户仍有这条线索。本例没有其他匹配依据，因此两条广告都不增加转化。','重新点击广告','again',2]
+  }[q.step];
+  return `<section class="card pad stack">${track(d[5])}
+    <div class="ja-banner"><div><span>${d[0]}</span><h2>${esc(d[1])}</h2><p>${d[2]}</p></div>${btn(d[4],d[3])}</div>
+    <div class="ja-match"><div><small>巨量 · 原始点击</small><h3>${esc(c.name)}</h3>${ref(c.ref)}</div>
+    <div><small>客户 · ${l?'报名单 '+l.id:'到达落地页'}</small><h3>${l?'提交成功':'等待报名'}</h3>${ref(l?l.ref:q.bound)}</div>
+    <div><small>巨量 · 表单转化</small><h3>${['matched','complete'].includes(q.step)?'已归因':q.step==='lost'?'未归因':q.step==='received'?'已接收，待匹配':'未收到事件'}</h3>${['matched','complete'].includes(q.step)?ref(l.ref):'<span class="muted small">按原点击匹配</span>'}</div></div>
+   <div class="between"><span class="muted small">这里并列模拟三方记录，实际投手报表只展示统计结果。</span><div class="row">${l?btn('client','客户线索后台 ↗','sm ghost'):''}${['received','matched','complete'].includes(q.step)?btn('media','巨量事件管理 ↗','sm ghost'):''}${q.step==='complete'?link('report','查看投放报表','sm'):''}${q.step==='form'?btn('again','放弃本次填写','sm ghost'):''}</div></div></section>`
+ }
+ function page(){
+  const j=init(),q=j.current,list=choices();
+  return `<div class="stack ja">${q?next(q):`<section class="card pad stack">
+   ${track(0)}
+   <div class="between"><div><h2>同一张报名表，哪条广告会获得转化？</h2><p class="muted small">任选一条广告，模拟用户点击。示例 A 和 B 都会打开山野户外的同一个报名页。</p></div>${btn('settings','查看事件设置 ↗','sm')}</div>
+   <div class="ja-cards">${list.map(c=>`<article class="ja-creative ${c.group==='B'?'ja-lake':''}"><div class="ja-art" style="background-image:url(&quot;${shot(c)}&quot;)"></div>
+    <div class="ja-over"><div class="between"><span>${esc(c.name)}</span><small>${c.id?'我的广告':'信息流广告 · 模拟'}</small></div><div><h2>${esc(c.title)}</h2><p>山野户外　·　周末徒步体验营</p>${btn('visit','立即报名 '+icon('next',15),'primary',c.key)}</div></div></article>`).join('')}</div>
+   <div class="between"><label><input type="checkbox" id="ja-drop">模拟跳转时丢失点击编号</label><span class="muted small">已开启投放的自建页广告也会在这里显示。</span></div></section>`}
+   ${stats(j)}
+   <section class="card pad stack"><div class="between"><h2>本次演练</h2>${j.clicks.length?btn('clear','重置归因演练','sm ghost'):tag('投放前准备','gray')}</div>
+    ${info([['广告点击',j.clicks.length+' 次'],['客户报名',j.leads.length+' 条'],['巨量收到',j.received.length+' 条'],['有效转化',j.matched.length+' 次']])}
+    <div class="note">客户在巨量事件管理里配置自建落地页、表单提交目标和回传方式，联调通过后再投放。此处用缩短的点击编号演示，真实标识由巨量生成，访客无需填写。</div>
+    <div class="row">${link('auth','从账户授权开始','sm ghost')}${link('project-new','创建自己的项目','sm ghost')}${link('sync','了解报表同步','sm ghost')}</div></section></div>`
+ }
+
+
+ function site(q){
+  const c=clickOf(q.ref),l=leadOf(q);
+  return externalShell('山野户外　/　活动报名',c.url,'attrib',`<div class="ja ja-site stack">
+    <div class="card ja-entry"><div class="ja-hero" style="background-image:linear-gradient(180deg,#0e284900 0%,#102b46d9 100%),url(&quot;${picture}&quot;)"><span>山野户外　/　徒步计划</span><h1>周末徒步体验营</h1><p>湖畔集合　·　全程 8 公里　·　限年满 18 周岁报名</p></div>
+    <div class="pad stack">${l?`<div class="note good"><h2>报名成功</h2><p>报名单 ${l.id}　·　${esc(l.slot)}　·　${esc(l.party)}</p></div><p>用户的操作到这里就结束了。现在切换到客户的线索后台，看看报名单保存了什么。</p>${btn('client','查看客户后台 ↗','accent')}`:
+    `<h2>预约体验名额</h2><label>报名人（虚构身份）<select id="ja-name"><option>小禾 · 138****0001</option><option>小川 · 139****0002</option><option>小周 · 137****0003</option></select></label>
+    <div class="rfield"><label>场次<select id="ja-slot"><option>周六上午</option><option>周日上午</option></select></label><label>报名人数<select id="ja-size"><option>1 人</option><option>2 人</option><option>3 人</option></select></label></div>
+    <p class="muted small">仅限模拟报名，无需填写真实个人信息。</p>${btn('submit','提交报名表','accent')}`}</div></div>
+    <div class="card pad stack"><div class="between"><h2>点击来源</h2>${tag('演练旁注','gray')}</div>
+    <div><small>巨量记录的广告</small><h3>${esc(c.name)}</h3></div>
+    <div><small>巨量为这次点击分配</small><div>${ref(c.ref)}</div></div>
+    <div><small>客户页面实际收到</small><div>${ref(q.bound)}</div></div>
+    <div class="note ${q.bound?'':'warn'}">${q.bound?'点击编号由巨量随跳转链接带入，客户页面自动保留，用户不用输入。提交时，网站把编号与本次报名一起保存。':'中途跳转没有带上原点击编号。报名仍能提交，但这次无法用编号匹配广告。'}</div><p class="small muted">旁注仅用于讲解。真实用户通常只看到报名页。</p></div>
+   </div>`,'land')
+ }
+ function client(q,l){
+ const received=init().received.some(x=>x.lead===l.id);
+ return externalShell('山野户外　/　客户线索后台','https://crm.example.invalid/leads/'+l.id,'attrib',`<div class="ja stack">
+ <div class="between"><h1>新报名线索</h1>${tag('客户后台 · 模拟')}</div>
+ <section class="card pad stack"><div class="between"><h2>周末徒步体验营 · ${l.id}</h2>${tag('表单已保存','good')}</div>
+ ${info([['报名人',esc(l.name)],['场次',esc(l.slot)],['报名人数',esc(l.party)],['提交时间',esc(l.time)]])}
+ <div class="ja-strip"><div><small>客户线索编号</small><b>${l.id}</b></div><span>关联</span><div><small>本次广告点击</small>${ref(l.ref)}</div></div>
+ <p class="muted">客户保留完整报名信息。本例回传表单提交事件、对应的点击标识和发生时间，不把姓名、电话或整张报名表交给巨量。</p>
+ <div class="note ${!l.ref||q.step==='failed'?'warn':received?'good':''}">${!l.ref?'缺少点击编号。本例暂停回传，保留线索并检查落地页跳转。':q.step==='failed'?'模拟发送失败，客户已保留原线索。点击重试，沿用同一次提交。':received?'巨量已接收这条事件。相同报名单重复发起回传时，客户后台会拦截。':'表单已提交，等待客户服务器回传。真实业务可在保存成功后自动发送。'}</div>
+ <div class="row">${!l.ref?link('attrib','查看未归因结果','primary'):received?btn('media','去巨量核对归因 ↗')+btn('repeat','模拟重复回传',''):btn('send',q.step==='failed'?'重试回传':'回传表单提交')+btn('fail','模拟发送失败','')}${q.repeated?tag('重复已拦截 · 仍为一条','good'):''}</div></section>
+ <div class="muted small">本例由客户网站服务端直接回传给巨量。品创dsp 随后同步媒体统计。</div></div>`)
+ }
+ function settings(){
+  return externalShell('巨量引擎　/　事件管理','https://event-manager.example.invalid/sites','attrib',`<div class="ja stack"><h1>转化事件设置</h1><section class="card pad stack"><div class="between"><h2>山野户外 · 报名页</h2>${tag('模拟联调通过','good')}</div>
+  ${info([['资产类型','自建落地页'],['转化目标','表单提交'],['回传方式','客户服务器回传'],['生效条件','报名保存成功']])}
+  <div class="note">投放前在巨量登记自建页和转化目标。客户开发人员确认跳转后仍能读取点击编号，并用测试表单验证回传。联调记录不计入正式投放效果。</div>${link('attrib','返回广告选择','primary')}</section></div>`)
+ }
+ function media(q,l){
+  const j=init(),e=j.received.find(x=>x.lead===l.id),c=clickOf(e.ref),ok=j.matched.some(x=>x.lead===l.id);
+  return externalShell('巨量引擎　/　事件管理','https://event-manager.example.invalid/forms','attrib',`<div class="ja stack"><div class="between"><h1>表单提交 · 归因核对</h1>${tag(ok?'已计为有效转化':'已接收 · 待归因',ok?'good':'warn')}</div>
+  <section class="card pad stack">
+   <div class="ja-strip"><div><small>客户回传的点击编号</small>${ref(e.ref)}</div><span>${ok?'匹配成功':'待核对'}</span><div><small>巨量保存的点击编号</small>${ok?ref(c.ref):'等待匹配'}</div></div>
+   ${info([['回传事件','表单提交'],['事件发生时间',esc(e.at)],['活动优化目标','表单提交'],['对应广告',ok?esc(c.name):'待匹配']])}
+   <div class="note ${ok?'good':''}">${ok?`已找到原始点击。目标一致，本例假设符合归因条件，且未重复。仅「${esc(c.name)}」增加 1 次有效转化。`:'巨量收到的是一次表单提交。接下来按点击编号找到原始广告，再检查目标、去重与转化有效性。'}</div>
+   ${ok?link('attrib','返回品创dsp 看结果','primary'):btn('match','匹配点击并判断归因')}</section><p class="muted small">这是便于理解的模拟过程。真实归因由媒体自动处理，投手无需手动指定来源。</p></div>`)
+ }
+ function external(){
+  const q=init().current,l=leadOf(q);
+  if(S.page==='ext-path-settings')return settings();
+  if(!q)return '';
+  if(S.page==='ext-path-site')return site(q);
+  if(S.page==='ext-path-client'&&l)return client(q,l);
+  if(S.page==='ext-path-media'&&l&&init().received.some(x=>x.lead===l.id))return media(q,l);
+  return ''
+ }
+
+
+ function click(act,el){
+  const j=init(),q=j.current,l=leadOf(q),op=act.slice(8);
+  if(op==='visit'){
+   if(q&&!['complete','lost'].includes(q.step)){go('attrib');return toast('请先完成本次演练，或重置归因演练')}
+   const c=choices().find(x=>x.key===el.dataset.id);if(!c)return;
+   const token=String(7300+(++j.seq));
+   j.clicks.push({...c,ref:token});
+   const arrival=new URL(c.url);
+   if(!$('ja-drop')?.checked)arrival.searchParams.set('clickid',token);
+   j.current={step:'form',ref:token,bound:arrival.searchParams.get('clickid')};
+   record('用户点击广告',c.name+' · 点击编号 '+token);
+   return enter('site')
+  }
+  if(op==='clear')return popup('重置归因演练','<p>仅清空本次演练的点击、报名和转化统计。已创建的项目、广告和其他报表将保留。</p>',btn('reset','确认重置','danger'));
+  if(op==='reset'){delete S.attr;modal.close();return go('attrib')}
+  if(op==='settings')return enter('settings');
+  if(op==='refresh'){
+   j.synced=j.matched.map(x=>({key:x.key}));
+   if(q?.step==='matched')q.step='complete';
+   j.syncedAt=time(S.clock+1);record('同步表单转化','当前共 '+j.synced.length+' 次有效转化，按原广告更新。');render();return toast('已同步，累计 '+j.synced.length+' 次有效转化')
+  }
+  if(!q)return go('attrib');
+  if(op==='again'){j.current=null;return go('attrib')}
+  if(['site','client','media'].includes(op))return enter(op);
+  if(op==='submit'&&!l&&q.step==='form'){
+   const entry={id:'BM'+(2100+j.leads.length+1),ref:q.bound,name:$('ja-name').value,slot:$('ja-slot').value,party:$('ja-size').value,time:time(S.clock+1)};
+   j.leads.push(entry);q.lead=entry.id;q.step=q.bound?'submitted':'lost';record('客户保存报名线索',entry.id+(entry.ref?' · 关联点击 '+entry.ref:' · 缺少点击编号'));
+   render();window.scrollTo(0,0);return
+  }
+  if(!l?.ref)return;
+  if(op==='fail'&&!j.received.some(x=>x.lead===l.id)){q.step='failed';record('模拟回传失败','报名已保存，可安全重试。')}
+  if(['send','repeat'].includes(op)){
+   if(j.received.some(x=>x.lead===l.id)){
+    q.repeated=true;record('已阻止重复回传','相同报名单仅回传一次。')
+   }else{
+    j.received.push({lead:l.id,ref:l.ref,at:l.time});q.step='received';
+    record('巨量收到表单提交','点击编号 '+l.ref+'，等待归因。')
+   }
+  }
+  if(op==='match'&&q.step==='received'){
+   const msg=j.received.find(x=>x.lead===l.id),source=clickOf(msg?.ref);
+   if(source&&!j.matched.some(x=>x.lead===l.id)){
+    j.matched.push({key:source.key,lead:l.id});q.step='matched';
+    record('巨量确认转化归属',source.name+' · 新增一次有效转化。')
+   }
+  }
+  render()
+ }
+ function report(){return S.attr?.clicks?.length?`<div class="ja" style="margin-bottom:16px">${stats(init(),true)}</div>`:''}
+ return {page,click,external,report}
+
+})();
+
+const Hub=(()=>{
+
+const site='https://brand.example.invalid/signup';
+const channels={
+ oe:{name:'巨量引擎',scene:'抖音信息流',account:'尾号 0101',asset:'徒步报名页',event:'表单提交',number:'渠道 26',slot:'山谷路线',cta:'点击巨量广告',headline:'翻过山脊，遇见雪山'},
+ tx:{name:'腾讯广告',scene:'微信朋友圈',account:'尾号 0826',asset:'山野户外网页数据源',event:'预约报名',number:'渠道 57',slot:'湖畔小径',cta:'点击腾讯广告',headline:'沿湖出发，周末去徒步'}
+};
+const client='山野户外',fresh=()=>({seq:0,grants:{oe:true,tx:true},visits:[],inbox:[],receipt:[],confirmed:[],synced:{oe:0,tx:0},cur:null});
+const data=()=>S.dist??=fresh(),btn=(action,title,style='primary',id='')=>button('hub-'+action,title,style,id);
+const other=k=>k==='oe'?'tx':'oe', get=(h,no)=>h.visits.find(v=>v.no===no&&v.client===client);
+const note=(label,text)=>log('统一回传 · '+label,{display:text}),count=(list,k)=>list.filter(x=>x.key===k).length;
+const track=(k)=>`<div class="ja-path">${['点击广告','登记与报名','品创识别','媒体接收','报表核对'].map((t,i)=>`<div class="${i<k?'done':i===k?'focus':''}"><i>${i<k?'✓':i+1}</i><span>${t}</span></div>`).join('')}</div>`;
+function chip(k){return `<span class="mh-chip ${k}"><i></i>${channels[k].name}</span>`}
+function total(h,brief=false){
+ const ns=h.receipt.length,wait=h.confirmed.length-h.synced.oe-h.synced.tx;
+ return `<div class="card mh-stats"><div class="headline between"><div><h2>统一回传 · 媒体对账</h2><p class="small muted">仅统计本次演练的报名事件，与历史日报分开。</p></div>${brief?link('hub','查看统一回传','sm'):tag(wait?`${wait} 次转化待同步`:`共送达 ${ns} 条` ,wait?'warn':'gray')}</div>
+ <div class="mh-trow mh-cols"><span>媒体</span>${brief?'':'<span>已送达</span><span>已归因</span>'}<span>品创转化</span></div>
+ ${['oe','tx'].map(k=>`<div class="mh-trow">${chip(k)}${brief?'':`<b>${count(h.receipt,k)}</b><b>${count(h.confirmed,k)}</b>`}<b>${h.synced[k]}</b></div>`).join('')}</div>`
+}
+function config(){
+ const h=data();
+ popup('山野户外 · 接入配置',`<div class="note">同一个客户网址有两个投放入口。渠道 26 和渠道 57 由品创提前设置，媒体在用户点击时追加本次点击编号。客户网站要把两项信息交给品创，品创才能登记到访。</div>
+ ${Object.entries(channels).map(([k,x])=>`<div class="card pad stack"><div class="between">${chip(k)}${tag(h.grants[k]?'授权有效':'授权暂停',h.grants[k]?'good':'warn')}</div>${info([['来源登记',x.number+' · '+x.scene],['广告账户',client+' · '+x.account],['接收资产',x.asset],['报名对应事件',x.event]])}<div>${btn('access',h.grants[k]?'模拟暂停授权':'模拟恢复授权','sm',k)}</div></div>`).join('')}
+ <p class="small muted">本演练使用两套独立的模拟授权。生产环境需分别获准上报，并将客户、账户、数据源和事件绑定。客户只接入品创，停止同一事件的直接回传。</p><div>${button('dismiss','完成','primary')}</div>`)
+}
+function checklist(){
+ const q=data().cur,a=q?.tabs?.[q.tab],off=q?.mode==='off';
+ const steps=[
+  ['投放前', '给每个投放入口做登记','品创为两条广告分别生成带渠道标记的客户网址。运营把它们填入对应广告。品创保存渠道、客户、媒体账户和转化目标的对应关系。',true],
+  ['打开页面','从客户网址读出两项信息','客户网站的开发人员要在首次收到访问时，读取渠道标记和媒体附加的点击编号。若网站会跳转或清理地址，先保存这两项，避免丢失。',a&&!off],
+  ['登记到访','客户后台主动联系品创','客户服务器用事先配置的接入凭证证明客户身份，另行发送渠道标记、点击编号、到访时间和本页的访问流水号。凭证只放在后台。',a?.request],
+  ['保存回执','把品创返回的编号和这张表单关联','品创在同一次登记中返回到访编号。客户后台按页面保存，提交表单时能找回这次访问。重复登记沿用原编号，两个页面分别保存。',a?.bound],
+  ['报名成功','再通知品创一次','客户后台先保存报名单，再把报名单号、事件、发生时间和到访编号交给品创。未拿到编号时保留报名，暂缓回传，不能根据手机号猜来源。',q?.ticket?.visit]
+ ];
+ popup('客户网站需要做什么',`<div class="note">本例采用客户服务器对接。客户开发人员完成一次接入，以后每次访问自动运行，访客只填写报名表。</div>
+ <div class="in-check">${steps.map(([when,title,copy,ok],i)=>`<section><i>${i+1}</i><div><div class="between"><h3>${title}</h3>${tag(ok?'已完成':when,ok?'good':'gray')}</div><p>${copy}</p></div></section>`).join('')}</div>
+ <div class="note warn">仅开通广告账户授权，品创仍看不到客户网站收到的访问。纯静态页面可由前端先把来源交给客户后台，再由后台完成登记。</div>
+ <div class="between"><span class="muted small">演练采用模拟凭证，省略真实接入信息。</span>${button('dismiss','继续演练','primary')}</div>`)
+}
+function start(h){
+ return `<section class="card pad stack">${track(0)}
+ <div class="between"><div><h2>广告直达客户网站，品创怎么知道？</h2><p class="small muted">选一条广告，观察访客和后台各自做了什么。</p></div><div class="row">${btn('checklist','客户网站接入清单','sm')}${btn('config','查看接入配置','sm')}</div></div>
+ <div class="in-map"><div><b>访客打开网页</b><span>媒体广告</span><i>→</i><span>山野户外报名页</span></div><div><b>后台登记到访</b><span>客户网站</span><i>⇄</i><span>品创dsp</span></div></div>
+ <div class="between"><div class="row"><label for="hubMode">演练场景</label><select id="hubMode" style="width:auto;max-width:100%"><option value="ok">已接入品创 · 正常报名</option><option value="off">客户网站未接入品创</option><option value="both">同一人先后点两个渠道</option><option value="lost">报名时缺少到访编号</option><option value="mix">渠道登记与点击来源冲突</option></select></div><span class="small muted">先试正常报名，再选「客户网站未接入品创」做对照。</span></div>
+ <div class="ja-cards">${Object.entries(channels).map(([k,x])=>`<article class="ja-creative ${k==='tx'?'ja-lake':''}"><div class="ja-art" style="background-image:url(&quot;${picture}&quot;)"></div>
+ <div class="ja-over"><div class="between">${chip(k)}<small>${x.scene} · ${x.number}</small></div><div><h2>${x.headline}</h2><p>山野户外　·　周末徒步体验营</p>${btn('visit',x.cta+' '+icon('next',15),'primary',k)}</div></div></article>`).join('')}</div>
+ </section>`
+}
+function arm(q,h){
+ const t=q.ticket;
+ if(!t)return null;
+ const v=get(h,t.visit);
+ if(!v||!v.click||t.client!==v.client)return {blocked:'品创没有找到与此报名单对应的有效到访记录。仅凭电话、报名页地址或最近的广告点击，不能确定应该回传给谁。'};
+ const key=Object.keys(channels).find(k=>channels[k].number===v.channel);
+ if(!key||key!==v.kind||!v.valid)return {blocked:'投放入口登记的渠道与页面收到的媒体点击信息不一致。请查清跳转和采集过程，不把此条线索发给任一媒体。'};
+ const x=channels[key];
+ if(v.account!==x.account||v.asset!==x.asset||t.event!=='报名成功')return {blocked:'账户或事件归属不一致，已停止发送。'};
+ return {key,x,v,authorized:h.grants[key]}
+}
+function detail(q,h){
+ const d=arm(q,h),v=get(h,q.active),sent=['sent','matched','done'].includes(q.step);
+ const k=({site:1,crm:1,found:2,failed:2,sent:3,matched:4,done:5})[q.step];
+ let title='',desc='',action='',tone='';
+ if(q.step==='site'){
+ const a=currentTab(q,h),n=a?phase(a):0;
+ title=['品创还没收到这次到访','已收到登记，等待核对','品创已生成到访编号 '+(a?.issued||''),'客户网站已收到到访编号 '+(a?.bound||'')][n];
+ desc=q.mode==='off'?'客户网站未接入品创。访客能正常报名，品创收不到到访或报名信息。':['访客打开的是客户网站。客户后台还没有联系品创。','客户后台已把来源信息交给品创，尚未分配到访编号。','等待品创把编号返回客户后台，保存在这张表单上。','访客还没提交报名，不会产生转化。'][n];action=btn('site','继续客户网站演练 ↗')
+ }
+ else if(q.step==='crm'){title='品创尚未收到报名事件';desc=q.mode==='off'?'本次演练的客户网站未接入，报名只在客户后台保存。':'到客户后台核对报名单关联的是哪一次到访，再将事件交给品创。';action=btn('crm','查看客户后台 ↗')}
+ else if(d?.blocked){title='来源待核实 · 两家都不发';desc=d.blocked;tone='amber';action=btn('again','重新体验')}
+ else if(!sent&&!d.authorized){title='识别到'+d.x.name+'，但授权已暂停';desc='保留原线索，等待恢复同一账户的权限。另一家媒体不会收到。';action=btn('config','检查接入配置');tone='amber'}
+ else if(q.step==='found'||q.step==='failed'){title=q.step==='failed'?'暂未送达，保留原事件':'只回传给'+d.x.name;desc='报名单 '+q.ticket.id+' 携带到访编号 '+d.v.no+'，对应'+d.x.name+'的'+d.x.scene+'。'+channels[other(d.key)].name+'不会收到这条线索。';action=btn('send',(q.step==='failed'?'重试 · ':'')+'回传给'+d.x.name)}
+ else if(q.step==='sent'){title=d.x.name+'已接收，等待归因';desc='品创已经确认事件送达。由媒体根据原始点击、事件目标和有效性规则判断能否计入转化。';action=btn('media','查看媒体结果 ↗')}
+ else if(q.step==='matched'){title=d.x.name+'确认新增 1 次转化';desc='巨量与腾讯各自统计自己的转化。请同步媒体报表，再和品创对账。';action=btn('sync','同步媒体报表')}
+ else{title=d.x.name+'新增 1 次转化，另一家不变';desc='本次只送达一个媒体。可以再用相同的报名人，从另一个入口提交新报名。';action=btn('again','换个渠道试试')}
+ return `<section class="card pad stack">${track(k)}
+ <div class="ja-banner ${tone}"><div><span>山野户外　/　${q.ticket?'品创处理结果':'客户自建页'}</span><h2>${title}</h2><p>${desc}</p></div>${action}</div>
+ ${q.ticket?`<div class="mh-route"><div><small>客户交给品创</small><h3>报名单 ${q.ticket.id}</h3><p>到访编号　${q.ticket.visit||'缺失'}</p><span>未指定媒体</span></div>
+ <i>→</i><div><small>品创查到的到访记录</small><h3>${d?.x?d.x.name+' · '+d.x.scene:'未通过来源核对'}</h3><p>${d?.v?'到访编号　'+d.v.no:'已保留客户报名单'}</p><span>${d?.v?'媒体点击编号　'+d.v.click:'等待排查'}</span></div>
+ <i>→</i><div><small>回传目的地</small><h3>${d?.x?d.x.name+' · '+d.x.account:'暂不发送'}</h3><p>${d?.x?d.x.asset:'尚未确认来源'}</p><span>${d?.x?'对应事件　'+d.x.event:'未产生媒体转化'}</span></div></div>`:''}
+ ${q.multi&&q.lead?`<div class="note">同一人先后访问两个渠道。本例以实际提交表单的那次到访为准，${v?channels[v.kind].name:'对应媒体'}的页面产生了报名。其他到访不会自动获得这次转化。</div>`:''}
+ <div class="between"><div class="row">${btn('checklist','客户网站接入清单','sm ghost')}${btn('config','接入配置','sm ghost')}${q.ticket?btn('crm','客户后台 ↗','sm ghost'):''}${!sent&&d?.authorized?btn('fail','模拟发送失败','sm ghost'):''}${sent?btn('dupe','重复提交同一报名','sm'):''}${q.step==='done'?link('report','查看投放报表','sm'):''}</div>${!sent&&!d?.blocked?btn('again',q.ticket||q.lead?'结束本次演练':'换个场景','sm ghost'):''}</div>
+ ${q.dup?'<div class="note good">品创已识别相同客户、相同报名单和相同事件，拦截了重复提交。没有再次发送。</div>':''}</section>`
+}
+
+
+function page(){
+ const h=data(),q=h.cur;
+ return `<div class="ja mh stack">${q&&!q.tabs&&q.step!=='site'?'<div class="note between"><span>新增演练 · 看客户后台如何获取并保存到访编号</span>'+btn('again','开始新一轮','sm')+'</div>':''}${q?detail(q,h):start(h)}
+ ${total(h)}
+ <div class="card pad stack"><div class="between"><h2>到访记录</h2>${q||h.visits.length||h.inbox.length?btn('clear','清空本次演练','sm ghost'):tag('独立演练 · 模拟授权','gray')}</div>
+ ${h.visits.length?h.visits.slice().reverse().map(v=>{
+  const l=h.inbox.find(x=>x.visit===v.no),received=h.receipt.find(x=>x.id===l?.id),ok=h.confirmed.some(x=>x.id===l?.id);
+  return `<div class="mh-history"><div>${chip(v.kind)}<small>投放入口　${v.channel}</small></div><div><small>媒体点击编号</small>${v.click}</div><div><small>品创到访编号</small>${v.no}</div><div><small>客户报名单</small>${l?.id||'尚未关联'}</div>
+  ${ok?tag('已归因','good'):received?tag('媒体已接收'):!v.valid?tag('来源冲突','warn'):l?tag('品创已收到'):tag('只有到访','gray')}</div>`
+ }).join(''):'<p class="muted">暂无到访。客户后台发起登记、品创核对并分配编号后，记录才会出现在这里。</p>'}
+ ${h.inbox.filter(l=>!l.visit).map(l=>`<div class="note warn">报名单 ${l.id} 缺少到访编号，待核实。未向媒体发送。</div>`).join('')}
+ <div class="note">客户只需对接一次。访客到达时，客户网站把随链接带入的来源信息交给品创登记，保留品创返回的到访编号。报名成功时，再把该编号和报名事件一起交给品创。</div>
+ <div class="between"><span class="muted small">本例只向匹配成功的原媒体回传，权限失效或来源不明就暂停。</span>${link('attrib','对比客户直连巨量','sm ghost')}</div></div></div>`
+}
+function addressCard(q,a){
+ const x=channels[a.kind],source=Object.values(channels).find(c=>c.number===a.channel);
+ popup('客户收到的网址里有什么？',`<div class="note">浏览器地址栏只展示客户主网址。为方便阅读，随网址一起带来的信息在这里分项显示。</div>
+ <div class="in-check">
+ <section><i>1</i><div><h3>客户提供报名页</h3><p>${site}</p><p>这张报名表一直由山野户外的网站提供。</p></div></section>
+ <section><i>2</i><div><h3>投放前，品创设置入口　${a.channel}</h3><p>运营使用带有该标记的报名页地址创建广告。品创登记了它对应${source.name}、账户${source.account}、广告「${source.slot}」。同一条广告可以带来多次点击。</p></div></section>
+ <section><i>3</i><div><h3>点击时，${x.name}附上编号　${a.click}</h3><p>这个编号用来查找本次媒体点击。浏览器直接访问客户网址，山野户外的服务器因此能读到上面两项信息。</p></div></section>
+ <section><i>4</i><div><h3>客户网站为这张表单单独留一条记录</h3><p>${q.mode==='off'?'本次没有接入，客户网站未向品创登记。':`本例中，客户网站给打开的表单分配内部编号「${a.page}」。客户后台用它关联登记的回复，提交报名时再找到这张表单。`}</p></div></section>
+ </div>
+ <div class="note ${q.mode==='mix'?'warn':''}">${q.mode==='mix'?'入口和媒体不一致，品创会拦截回传。':`最初的广告网址不包含品创到访编号。${a.issued?'到访编号 '+a.issued+' 是品创收到登记后才生成的。':'只有客户后台主动向品创登记后，品创才会分配编号。'}`}</div>
+ <div>${button('dismiss','返回报名页','primary')}</div>`)
+}
+function currentTab(q,h){
+ if(!q.tabs){
+  const records=(q.options||[q.active]).map(no=>get(h,no)).filter(Boolean);
+  if(!records.length)return null;
+  q.tabs=records.map((v,i)=>({page:'历史表单 '+(i+1),kind:v.kind,channel:v.channel,click:v.click,request:{...v},issued:v.no,bound:v.no}));
+  q.tab=Math.max(0,records.findIndex(v=>v.no===q.active));q.bound=q.tabs[q.tab].bound
+ }
+ return q.tabs[q.tab]
+}
+function phase(a){return a.bound?3:a.issued?2:a.request?1:0}
+function explain(q,a,h){
+ const k=phase(a),x=channels[a.kind],off=q.mode==='off',v=get(h,a.issued);
+ const rows=[
+  ['客户网站收到访问',`访客点开${x.scene}广告。${x.name}把点击编号附在客户网址上，客户网站收到打开报名页的请求。`],
+  ['品创收到登记',`客户后台单独联系品创，提交${a.channel}、点击编号 ${a.click} 和到访时间。品创通过事先配置的凭证识别客户。`],
+  ['品创生成到访编号',v?.valid===false?'渠道与点击来源不符。品创保留异常记录，暂停媒体回传。':`品创核对山野户外的投放入口，保存${x.name}、账户${x.account}和点击编号 ${a.click} 的对应关系。`],
+  ['客户后台保存回执',`品创在刚才那次登记的回复中返回 ${a.bound||''}。客户后台把它存到${a.page}，访客无需填写编号。`]
+ ];
+ const titles=['客户网站先拿到点击编号','客户后台 → 品创dsp','品创已登记，客户还没拿到编号','品创dsp → 客户后台'];
+ const ctas=[['request','客户后台向品创登记'],['issue','品创核对并生成到访编号'],['bind','返回编号并绑定这张表单']];
+ const next=k<3?btn(...ctas[k]):'';
+ const warn=q.mode==='mix'||q.mode==='lost';
+ return `<aside class="card in-panel">
+ <div class="between"><span class="in-label">后台演练　${off?'未接入':(k+1)+' / 4'}</span>${btn('checklist','客户网站接入清单','sm ghost')}</div>
+ <h2>${off?'品创没有收到本次访问':titles[k]}</h2>
+ <div class="in-pair"><div><small>客户网址带来的信息</small><b>${a.channel} · 点击 ${a.click}</b></div><div><small>这张表单保存的到访编号</small><b class="${a.bound?'in-green':''}">${a.bound||'暂无'}</b></div></div>
+ ${off?`<div class="note warn">${x.name}将点击编号 ${a.click} 附在链接上。客户网站没有接入品创，没人把这次到访告诉品创。</div><p>你仍然能提交报名。可以去客户后台核对，这笔报名只留在山野户外。</p><div>${btn('again','换成已接入的网站试试','sm')}</div>`:
+ `<ol class="in-timeline">${rows.map(([t,desc],i)=>`<li class="${i===k?'now':i<k?'past':''}"><i>${i<k?'✓':i+1}</i><div><h3>${t}${i===2&&a.issued?` <strong>${a.issued}</strong>`:''}</h3>${i===k?`<p>${desc}</p>`:''}</div></li>`).join('')}</ol>
+ <div aria-live="polite" class="in-status">${[
+  '品创还不知道这次点击，尚未生成到访编号。',
+  `品创已收到点击编号 ${a.click}，还没有分配到访编号。`,
+  `品创已保存　点击 ${a.click} → 到访 ${a.issued}。等待把编号返回客户后台。`,
+  `已关联　${a.page} → 到访 ${a.bound} → 点击 ${a.click}。`
+ ][k]}</div>
+ ${next}
+ ${k===3&&warn?`<div class="note warn">${q.mode==='lost'?'故障演练 · 提交时客户系统将漏存到访编号。':'故障演练 · 到访来源冲突，这条记录只用于排查。'}</div>`:''}
+ ${k===3&&!q.lead&&q.multi?(q.tabs.length===1?btn('second','再点击一条'+channels[other(a.kind)].name+'广告 ↗'):`<div><h3>选择在哪个页面提交</h3><div class="row in-switch">${q.tabs.map((t,i)=>btn('switch',`第 ${i+1} 页 · ${channels[t.kind].name} ${t.bound}`,i===q.tab?'primary sm':'sm',String(i))).join('')}</div><p class="small muted">试试切回第一页。两张表单各自保存自己的编号。</p></div>`):''}
+ <p class="small muted">${k<3?'这些按钮只用于演练。实际由两台服务器自动完成，访客始终停留在客户网站。':q.lead?'客户已保存报名。下一步查看客户后台。':'现在可以提交报名。到访只代表打开页面，还没有产生转化。'}</p>`}
+ </aside>`
+}
+function landing(q,h){
+ const a=currentTab(q,h);if(!a)return '';
+ const l=q.lead,x=channels[a.kind],off=q.mode==='off',ready=off||!!a.bound;
+ const wait=!ready||q.multi&&q.tabs.length===1;
+ const pick=(id,vals,chosen)=>`<select id="mh-${id}">${vals.map(t=>`<option${t===chosen?' selected':''}>${t}</option>`).join('')}</select>`;
+ return externalShell('山野户外　/　活动报名',site,'hub',`<div class="ja mh in-demo">
+ <div class="in-intro between"><div class="row">${chip(a.kind)}<i>→</i><b>山野户外报名页</b>${btn('address','网址里有什么？','sm')}</div><span>访客直达客户网站，后台通信不会改变浏览器地址。</span></div>
+ <div class="in-grid">
+ <div class="card ja-entry"><div class="ja-hero" style="background-image:linear-gradient(180deg,#102b4610,#102b46ce),url(&quot;${picture}&quot;)"><span>山野户外　/　徒步计划</span><h1>周末徒步体验营</h1><p>湖岸集合　·　8 公里轻徒步　·　限年满 18 周岁报名</p></div>
+ <div class="pad stack">${l?`<div class="note good"><h2>已收到报名</h2>报名单 ${l.id}　·　${esc(l.slot)}</div><p>报名已保存在山野户外。到客户后台看看报名单关联了哪些信息。</p>${btn('crm','查看客户后台 ↗','accent')}`:
+ `<div class="between"><h2>选一个体验场次</h2>${tag('访客视角','good')}</div>
+ <label>报名人（虚构身份）${pick('name',q.multi?['小禾 · 138****0001']:['小禾 · 138****0001','小川 · 139****0002'],a.name)}</label>
+ <label>报名时间${pick('slot',['周六上午 · 湖畔集合','周日上午 · 山谷集合'],a.slot)}</label>
+ ${wait?button('hub-submit','提交报名表','accent','','disabled'):btn('submit','提交报名表','accent')}
+ <p class="small muted">${wait?'演练暂停在提交前，请先完成后台演练。真实访客只需填写表单。':'本页仅演示流程，不收集真实联系方式。'}</p>`}</div></div>
+ ${explain(q,a,h)}</div></div>`,'land in-world'+(ready&&(!q.multi||q.tabs.length===2)?' in-ready':''))
+}
+function crm(q){
+ const l=q.lead,off=q.mode==='off',a=q.tabs?.[q.tab];
+ return externalShell('山野户外　/　客户线索后台','https://crm.example.invalid/leads/'+l.id,'hub',`<div class="stack mh">
+ <div class="between"><h1>周末徒步体验营</h1>${tag(off?'未接入品创':'仅对接品创dsp',off?'warn':'')}</div>
+ <section class="card pad stack"><div class="between"><h2>客户报名记录</h2>${tag('已保存','good')}</div>
+ ${info([['报名人',esc(l.name)],['报名场次',esc(l.slot)],['提交时间',esc(l.at)],['客户报名单',l.id]])}
+ ${off?`<div class="note warn"><h3>报名成功，品创没有记录</h3>打开页面时客户没有向品创登记，报名后也没有通知品创。没有到访编号，品创无法关联这条线索。两家媒体都不会收到这次回传。</div>${btn('again','重新体验已接入的客户网站')}`:
+ `<div class="note ${l.visit?'good':'warn'}">${l.visit?`第一次联系品创 · 登记到访<br>客户后台从${a?.page||'报名页'}找回了到访编号 <b>${l.visit}</b>。`:'此报名单没有保存到访编号。接下来模拟品创如何处理缺号的报名。'}</div>
+ <div class="mh-ticket"><h3>第二次联系品创 · 通知报名成功</h3>${info([['报名单号',l.id],['品创到访编号',l.visit||tag('缺失','warn')],['业务事件',l.event],['发生时间',esc(l.at)]])}</div>
+ <p class="muted">客户无需选择媒体，也不用再交一次点击编号。品创用到访编号找回第一次登记的来源。本例不传姓名或手机号。</p>
+ ${!q.ticket?btn('upload','提交给品创dsp'):link('hub','已提交 · 返回品创dsp','primary')}`}
+ </section><p class="small muted">演练中的客户后台与报名页同属山野户外。真实业务中，客户系统可在报名保存成功后自动发送。</p></div>`)
+}
+function media(q,h){
+ const receipt=h.receipt.find(r=>r.id===q.ticket.id),x=channels[receipt.key],done=h.confirmed.some(z=>z.id===receipt.id);
+ return externalShell(x.name+'　/　转化记录',receipt.key==='tx'?'腾讯广告 · 网页数据源':'巨量引擎 · 事件管理','hub',`<div class="stack mh">
+ <div class="between"><h1>媒体转化核对</h1>${chip(receipt.key)}</div>
+ <section class="card pad stack"><div class="between"><h2>${client}　·　${x.account}</h2>${tag(done?'已归因':'事件已接收',done?'good':'warn')}</div>
+ ${info([['接收资产',esc(x.asset)],['媒体事件',receipt.event],['媒体点击编号',receipt.click],['归属广告',done?x.slot:'等待核对']])}
+ <div class="note ${done?'good':''}">${done?'已匹配该媒体保存的原始点击。本例假设转化满足核对条件，计入 1 次转化。':'媒体用自己的点击记录和事件配置判断转化是否有效。收到事件后，还要经过匹配、去重等检查。'}</div>
+ ${done?btn('back','返回品创dsp'):btn('match','模拟媒体核对归因')}</section><p class="small muted">实际归因由媒体自动完成，投手不能手动指定来源。</p></div>`)
+}
+function external(){
+ const h=data(),q=h.cur;if(!q)return '';
+ if(S.page==='ext-hub-site')return landing(q,h);
+ if(S.page==='ext-hub-crm'&&q.lead)return crm(q);
+ if(S.page==='ext-hub-media'&&q.ticket&&h.receipt.some(r=>r.id===q.ticket.id))return media(q,h);
+ return ''
+}
+function arrivalFields(key,channel,click){
+ const dest=new URL(site);
+ dest.searchParams.set('entry',channel);
+ dest.searchParams.set(key==='tx'?'gdt_vid':'clickid',click);
+ const incoming=new URL(dest.href).searchParams;
+ const kind=incoming.has('gdt_vid')?'tx':'oe';
+ return {kind,channel:incoming.get('entry'),click:incoming.get(kind==='tx'?'gdt_vid':'clickid')};
+}
+function newTab(h,q,key){
+ const x=channels[q.mode==='mix'?other(key):key];
+ h.arrivalSeq=Math.max(h.arrivalSeq||0,h.seq)+1;
+ const n=h.arrivalSeq;
+ q.tab=q.tabs.length;
+ const fields=arrivalFields(key,x.number,String(41700+13*n));
+ q.tabs.push({page:'表单 '+(3100+n),at:time(),...fields});
+ q.active=null;q.bound=null
+}
+function record(h,r){
+ let v=h.visits.find(t=>t.client===r.client&&t.page===r.page);
+ if(v)return v;
+ const key=Object.keys(channels).find(k=>channels[k].number===r.channel),x=channels[key];
+ if(!x||!r.click||r.client!==client)return null;
+ v={no:String(8600+(++h.seq)),click:r.click,kind:r.kind,channel:r.channel,client:r.client,account:x.account,asset:x.asset,valid:r.kind===key,at:r.at,page:r.page};
+ h.visits.push(v);
+ note('登记广告到访',v.valid?x.name+' · 点击 '+v.click+' 对应到访 '+v.no:'到访 '+v.no+' · 来源冲突，暂停回传');return v
+}
+function perform(h,q,op,id){
+ const a=currentTab(q,h);
+ if(!a||q.lead)return;
+ if($('mh-name')){a.name=$('mh-name').value;a.slot=$('mh-slot').value}
+ if(op==='submit'){
+  if(!(q.mode==='off'||a.bound)||q.multi&&q.tabs.length===1||!$('mh-name'))return;
+  h.orderSeq=Math.max(h.orderSeq||0,h.inbox.length)+1;
+  q.lead={id:'BM'+(5000+h.orderSeq),visit:q.mode==='lost'?'':a.bound||'',name:a.name,slot:a.slot,event:'报名成功',at:time()};
+  q.step='crm'
+ }else if(q.mode==='off')return;
+ else if(op==='request'&&!a.request){
+  a.request={client,channel:a.channel,kind:a.kind,click:a.click,at:a.at,page:a.page};
+  note('收到到访登记',client+' · '+a.channel+' · 点击编号 '+a.click)
+ }else if(op==='issue'&&phase(a)===1){
+  const v=record(h,a.request);if(!v)return toast('信息不完整，暂停登记');
+  a.issued=q.active=v.no;
+ }else if(op==='bind'&&phase(a)===2){
+  const v=get(h,a.issued);
+  if(!v||v.page!==a.page||v.click!==a.click)return toast('页面不匹配，不能绑定到访编号');
+  a.bound=q.bound=v.no;
+  note('返回到访编号',client+' · '+v.page+' 收到到访编号 '+v.no)
+ }else if(op==='second'&&q.multi&&q.tabs.length===1&&a.bound){
+  newTab(h,q,other(a.kind))
+ }else if(op==='switch'&&q.multi&&q.tabs[Number(id)]?.bound){
+  q.tab=Number(id);q.active=q.bound=q.tabs[q.tab].bound
+ }else return;
+ render();
+ if(op==='submit'||op==='second'||op==='switch')window.scrollTo(0,0);
+ else if(window.innerWidth<=790){
+  const panel=document.querySelector('.in-panel');
+  if(panel)panel.scrollIntoView({block:'start'})
+ }
+}
+function click(act,el){
+ const op=act.slice(4),id=el.dataset.id,h=data(),q=h.cur;
+ if(op==='visit'&&channels[id]&&$('hubMode')){
+  const mode=$('hubMode').value;
+  h.cur={mode,multi:mode==='both',step:'site',tabs:[]};
+  newTab(h,h.cur,id);
+  return go('ext-hub-site')
+ }
+ if(op==='checklist')return checklist();
+ if(op==='address'&&q)return addressCard(q,currentTab(q,h));
+ if(op==='config')return config();
+ if(op==='access'){h.grants[id]=!h.grants[id];note('变更模拟授权',channels[id].name+(h.grants[id]?' · 已恢复':' · 已暂停'));render();return config()}
+ if(op==='clear')return popup('清空统一回传演练？','<p>清空本次演练的到访、报名和回传记录。投放账户和已有广告不受影响。</p>',btn('reset','确认清空','danger'));
+ if(op==='reset'){delete S.dist;modal.close();return go('hub')}
+ if(!q)return;
+ if(['switch','second','submit','request','issue','bind'].includes(op))return perform(h,q,op,id);
+ if(op==='back')return go('hub');
+ if(['crm','site','media'].includes(op))return go('ext-hub-'+op);
+ if(op==='again'){h.cur=null;return go('hub')}
+ if(op==='upload'&&q.mode!=='off'&&q.lead&&!q.ticket){
+  const {id,visit,event,at}=q.lead;
+  q.ticket={client,id,visit,event,at};h.inbox.push(q.ticket);q.step='found';const d=arm(q,h);note('客户上传报名事件',d.blocked?'来源待核实':id+' · 识别到'+d.x.name);return go('hub')
+ }
+ if(!q.ticket)return;
+ const d=arm(q,h),t=q.ticket;
+ if(!d.x)return;
+ const sent=h.receipt.find(r=>r.id===t.id&&r.client===client&&r.business===t.event);
+ if(op==='send'||op==='dupe'||op==='fail'){
+  if(sent){q.dup=true;note('重复事件已拦截',t.id+' · 未再次发送')}
+  else if(!d.authorized)return toast('请先恢复授权');
+  else if(op==='fail'){q.step='failed';note('模拟回传失败',t.id+' · 未送达')}
+  else{
+   h.receipt.push({id:t.id,client,business:t.event,at:t.at,key:d.key,account:d.v.account,asset:d.v.asset,event:d.x.event,click:d.v.click});
+   q.step='sent';note('送达'+d.x.name,t.id+' · '+d.x.event)
+  }
+ }
+ if(op==='match'&&sent&&q.step==='sent'){
+  const v=h.visits.find(x=>x.kind===sent.key&&x.click===sent.click&&x.account===sent.account&&x.asset===sent.asset&&x.client===sent.client&&x.valid);
+  if(!v)return toast('未匹配到有效点击');
+  h.confirmed.push({id:sent.id,key:v.kind});q.step='matched';note('媒体确认转化',d.x.name+' · 计入本次转化')
+ }
+ if(op==='sync'&&['matched','done'].includes(q.step)){for(const key in channels)h.synced[key]=count(h.confirmed,key);q.step='done';note('同步媒体报表','更新本次演练累计转化');}
+ render()
+}
+const report=()=>S.dist?.inbox?.length?`<div class="mh" style="margin-bottom:16px">${total(S.dist,true)}</div>`:'';
+return {page,click,external,report}
+
+})();
+const screens={hub:['统一回传','山野户外只对接品创dsp，由品创识别每次报名来自哪家媒体。'],attrib:['转化归因','客户直接回传给巨量。若客户只对接品创，请选择「统一回传」。'],sync:['报表同步','在巨量和品创dsp 两侧查看投放数据的变化。'],
+ home:['投放工作台',''],reconcile:['核对广告回执','先确认媒体有没有建成这条广告。'],report:['投放报表','查看模拟投放数据，核对媒体与 DSP 的统计差异。'],auth:['账户授权','为山野户外绑定巨量引擎投放账户。'],assets:['素材库','上传本机素材或导入媒体已有素材，获取当前账户的素材 ID。'],
+ projects:['项目管理','设置投放目标、项目预算和排期，在项目下创建广告。'],'project-new':['创建项目','山野户外　/　巨量引擎　/　销售线索 · 手动投放'],'project-ok':['项目已创建',''],
+ ads:['广告管理','查看每条广告的投放开关与审核状态。'],'ad-new':['创建广告','沿用项目设置，选择已同步的素材，确认创意与落地页。'],'ad-edit':['修改广告','修改原广告并重新送审，历史拒因和版本记录会保留。'],
+ review:['审核与同步','在巨量引擎模拟审核，在品创dsp 查看同步后的审核结果。'],logs:['操作日志','按操作时间倒序展示最近 250 条记录。时间为模拟时钟。'],setup:['同步设置','选择接收广告审核通知的方式，并设置自动检查频率。变更仅在本次演示中生效。']
+};
+function nextMove(){
+ if(!S.acct)return ['auth','绑定巨量引擎账户','先让客户完成授权，选定广告账户后，就能上传素材、创建项目和广告，查看审核结果。',S.auth.stage?'继续授权':'开始授权'];
+ if(!ready().length)return ['assets','准备第一份广告素材','上传图片或视频，也可以使用演示素材。同步至巨量后，即可在广告中使用。','前往素材库'];
+ if(!S.projects.length)return ['project-new','创建投放项目','素材已就绪。选择投放方式，设置预算、版位和排期。','创建项目'];
+ if(S.receipt)return ['reconcile','有一条创建回执待核实','先核对巨量引擎的创建记录，避免重复提交广告。','查回执'];
+ if(!S.ads.length)return ['ad-new','创建广告并送审','选定项目和素材、填写标题，预览落地页后提交审核。','创建广告'];
+ const a=getAd()||S.ads[0];
+ if(a.status==='AUDIT_DENY')return ['ad-edit','修改广告并重新送审',a.reason,'修改被拒广告'];
+ if(live(a))return ['ads','广告已模拟开启投放',a.name+' · 本次审核已核实，可随时暂停或继续新建广告。','查看投放状态'];
+ return ['review',a.status==='PASS'?'核对预算，准备开启投放':'查看最新审核结果',a.name+' · '+states[a.status]+'。进入审核台可切换媒体视角，并查看每次状态变更。','进入审核台'];
+}
+function home(){
+ const next=nextMove(),a=getAd(),num=ready().length;
+ const flow=[['auth','账户授权',S.acct?'已绑定 · '+S.acct.id.slice(-4):'连接巨量引擎',!!S.acct],['assets','素材上传',S.assets.length?`${num} / ${S.assets.length} 已同步`:'入库并同步媒体',!!num],['projects','创建项目',S.projects.length?`${S.projects.length} 个项目`:'预算与投放目标',!!S.projects.length],['ads','创建广告',S.ads.length?S.ads.length+' 条广告':'配置创意并送审',!!S.ads.length],['review','审核同步',a?states[a.status]:'通知与主动回查',a?.status==='PASS']];
+ const recent=S.logs.slice(0,4);
+ return `<div class="stack">
+ <div class="splash"><div class="backdrop" style="background-image:url(&quot;${picture}&quot;)"></div><div class="heroText"><div class="over">山野户外　/　巨量引擎 · 线索推广</div><h2>${esc(next[1])}</h2><p>${esc(next[2])}</p><div class="row">${link(next[0],next[3]+icon('next',16),'primary')}${button('guide','操作指南')}</div></div><span class="caption">山谷路线　·　创意样例</span></div>
+ <section class="card pad stack"><div class="between"><h2>投放流程</h2><div class="small muted">已完成 ${flow.filter(x=>x[3]).length} / 5</div></div>
+ <div class="way">${flow.map(([key,note,detail,done],i)=>`<button class="${done?'done':flow.findIndex(x=>!x[3])===i?'selected':''}" data-go="${i===2&&!done?'project-new':i===3&&!done?'ad-new':key}"><span class="between"><span class="box">${icon(key,19)}</span><span class="num">${done?icon('ok',15):'0'+(i+1)}</span></span><b>${note}</b><span class="minor">${detail}</span></button>`).join('')}</div></section>
+ <div class="dcols"><div class="card pad"><div class="between"><h2>${recent.length?'最近操作':'本次投放'}</h2>${recent.length?link('logs','全部日志','ghost sm'):tag('模拟客户','gray')}</div>
+ ${recent.length?recent.map(x=>`<button class="itemline" style="text-align:left;width:100%" data-act="trace" data-id="${x.id}"><span class="time">${esc(x.time)}</span><div>${esc(x.title)}</div>${icon('next',15)}</button>`).join(''):`<div class="itemline"><div class="quickico">${icon('building')}</div><div><b>山野户外</b><p class="small muted">周末徒步体验营 · 收集报名线索</p></div></div>
+ <div class="itemline"><div class="quickico">${icon('ads')}</div><div><b>短视频 / 图片广告</b><p class="small muted">创意、落地页和表单均可在本机预览</p></div></div><div class="itemline"><div class="quickico">${icon('review')}</div><div><b>关闭状态创建</b><p class="small muted">核实审核记录后，由投手确认开启</p></div></div>`}</div>
+ <div class="card pad"><div class="between"><h2>媒体连接</h2>${link('setup','同步设置','sm ghost')}</div>
+ <div class="itemline"><span class="quickico">${icon('auth')}</span><div><b>巨量引擎</b><p class="small muted">${S.acct?esc(S.acct.id):'待客户确认授权'}</p></div>${tag(S.acct?'已绑定':'未绑定',S.acct?'good':'gray')}</div>
+ <div class="itemline"><span class="quickico">${icon('clock')}</span><div><b>审核结果同步</b><p class="small muted">${S.subscribed?'状态推送 + ':''}每 ${esc(S.interval)} 分钟定时检查</p></div>${tag('模拟','gray')}</div>
+ <div class="itemline"><span class="quickico">${icon('logs')}</span><div><b>${memOnly?'当前会话':'本机自动保存'}</b><p class="small muted">全程离线，模拟外站可返回</p></div></div></div></div>
+ <section class="card pad between"><div><h2>转化归因</h2><p class="muted">模拟两条广告共用同一张报名表，查看每份提交归到哪条广告。</p></div>${link('attrib','体验转化归因','primary')}</section>
+ </div>`
+}
+
+function bizProjectBrief(p){
+ const f=p.form||{},slot=n=>String(Math.floor(+n/2)).padStart(2,'0')+(+n%2?':30':':00');
+ const weekdays={all:'每天',work:'周一至周五',rest:'周六、周日'};
+ const plan=f.P19==='full'?'每天全天':f.start!=null&&f.end!=null?`${weekdays[f.P19]||'每天'} ${slot(f.start)}–${slot(f.end)}`:'按项目排期';
+ const self=f.P08==='THIRDPARTY';
+ return `<section class="card pad stack"><div class="between"><h2>投放安排</h2>${tag('销售线索')}</div>
+ ${info([['投放载体',self?'自建落地页':'橙子落地页'],['转化目标','表单提交'],['竞价方式',f.P13==='CUSTOM'?'稳定成本':'最大转化'],['预算分配',f.P17==='ON'?'项目统一分配':'广告独立设置']])}
+ ${info([['投放版位',f.P11==='MANUAL'?'抖音短视频':'通投智选'],['投放时段',esc(plan)],['地域',esc(f.region||'不限')],['年龄',esc(f.age||'不限')]])}
+ ${self?'<div class="note">该项目使用自建落地页。发布广告后，可在「转化归因」查看报名线索来自哪条广告。</div>':''}</section>`;
+}
+function projectOk(){
+ const p=getProject();
+ return `<div class="stack"><div class="card receipt stack"><h2>${icon('ok')} 项目已保存至模拟巨量账户</h2><p>项目 ID 已关联当前账户。创建广告时会自动带入这个项目。</p>
+ ${info([['项目名称',esc(p.name)],['项目 ID',p.id],['日预算',money(p.budget)],['项目开关',tag('已暂停','gray')]])}
+ <div class="row">${ready().length?link('ad-new','继续创建广告 '+icon('next',16),'primary'):link('assets','去准备素材','primary')}${link('projects','查看项目列表')}</div></div>
+ ${bizProjectBrief(p)}</div>`
+}
+function listing(isP){
+ const rows=isP?S.projects:S.ads,t=isP?'项目':'广告';
+ if(!rows.length)return blocked('尚未创建'+t,isP?'project-new':'ad-new','创建'+t,isP?'projects':'ads');
+ const line=x=>isP?`<td><b>${esc(x.name)}</b><div class="muted small">${x.id}</div></td><td>${x.form.P13==='CUSTOM'?'稳定成本':'最大转化'}<div class="muted small">${x.form.P08==='ORANGE'?'橙子落地页':'自建落地页'}</div></td><td>${money(x.budget)}</td><td>${S.ads.filter(a=>a.projectId===x.id).length}</td><td>${tag(x.enabled?'已开启':'已暂停',x.enabled?'good':'gray')}</td><td><div class="rightBtns">${button('addTo','创建广告','primary sm',x.id)}${button('projectInfo','详情','sm',x.id)}${x.enabled?button('stopProject','暂停','sm',x.id):''}</div></td>`:
+ `<td><div class="flexname"><img class="photoThumb" src="${esc(poster(getAsset(x.assetId)))}" alt=""><div><b>${esc(x.name)}</b> · v${x.rev}<div class="muted small">${x.id}</div></div></div></td><td>${esc(getProject(x.projectId)?.name)}</td><td>${stateLabel(x)}</td><td>${liveLabel(x)}</td><td>${x.sync} ${x.note?tag('异常','warn'):''}</td><td><div class="rightBtns">${button('inspect','审核详情','primary sm',x.id)}${x.status==='PASS'?button('power',live(x)?'暂停':'开启','sm',x.id):x.status==='AUDIT_DENY'?button('revise','修改','sm',x.id):''}${button('console','巨量后台 '+icon('out',12),'sm',x.id)}</div></td>`;
+ return `<section class="card"><div class="headline between"><h2>全部${t}　${rows.length}</h2><input type="search" id="filterList" placeholder="搜索名称或 ID" aria-label="搜索" style="max-width:240px"></div><div class="hscroll"><table><thead><tr>${(isP?['项目名称 / ID','出价方式','日预算','广告数','项目开关','操作']:['广告 / ID','所属项目','审核结果','投放状态','同步时间','操作']).map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr data-find="${esc(x.name+' '+x.id)}">${line(x)}</tr>`).join('')}</tbody></table></div><div class="pad muted" id="noResult" hidden>没有匹配记录，试试其他名称或 ID。</div></section>`
+}
+function setup(){
+ return `<div class="stack"><div class="card pad stack"><div class="between"><h2>巨量引擎 · 广告审核通知</h2>${tag(S.subscribed?'已启用（模拟）':'未启用',S.subscribed?'good':'gray')}</div><div class="stack">
+ ${info([['媒体账户',esc(S.acct?.id||'待绑定')],['接收平台','品创dsp'],['运营人员','zy'],['定时检查','每 '+esc(S.interval)+' 分钟']])}
+ <div class="note">${S.subscribed?'收到巨量引擎的审核通知后，系统会自动核对广告状态与拒审原因。相同通知只处理一次。':'审核通知已暂停。系统将按下方设置定时检查，也可在审核中心手动刷新。'}</div>
+ <div>${button('portal','管理巨量审核通知 '+icon('out',14),'primary')}</div></div></div>
+ <div class="card pad stack"><h2>定时补查</h2><div class="row"><label for="period">检查待审与同步异常广告</label><select id="period" style="width:160px">${[1,5,10,30].map(v=>`<option value="${v}" ${S.interval===v?'selected':''}>每 ${v} 分钟</option>`).join('')}</select>${button('poll','快进一次补查')}</div><p class="small muted">点击快进即可模拟下一次检查。检查频率不影响媒体审核速度。</p></div></div>`
+}
+
+function portal(){
+ return externalShell('巨量引擎　/　账户设置','消息管理　/　广告审核通知','setup',`<div class="card pad stack"><div class="between"><h1>广告审核通知</h1>${tag(S.subscribed?'通知已开启':'通知已暂停',S.subscribed?'good':'gray')}</div>
+ ${info([['接收平台','品创dsp'],['运营人员','zy'],['投放账户',esc(S.acct?.name||'待绑定')],['通知内容','广告审核状态变化']])}
+ <div class="note">开启后，巨量引擎会在审核状态发生变化时通知品创dsp。平台随后会核对审核结果，并在广告详情中显示最新状态和拒审原因。</div>
+ <p>暂停通知不影响广告审核和投放。返回同步设置后仍可定时检查，或在审核中心手动刷新。</p>
+ <div class="row">${button('toggleSub',S.subscribed?'暂停订阅':'开通订阅','primary')}${link('setup','返回同步设置')}</div></div>`)
+}
+
+function renderPage(){
+ if(!S.acct&&!['hub','attrib','sync','report','home','auth','setup','logs'].includes(S.page))return blocked('请先绑定巨量广告账户','auth','去授权');
+ if(['ad-new','ad-edit','project-ok'].includes(S.page)&&!S.projects.length)return blocked('广告需要归属一个项目','project-new','创建项目','projects');
+ if(['ad-new','ad-edit'].includes(S.page)&&!ready().length)return blocked('还没有可用的媒体素材','assets','上传或导入素材');
+ if(['review','ad-edit'].includes(S.page)&&!getAd())return blocked('还没有广告可供审核','ad-new','创建广告','ads');
+ switch(S.page){
+ case 'hub':return Hub.page();case 'home':return home();case 'sync':return Flow.page();case 'attrib':return Journey.page();case 'report':return Hub.report()+Journey.report()+Flow.daily()+(S.ads.some(a=>a.launched)?Report.page():'');
+ case 'auth':return Auth.page();
+ case 'assets':return Assets.page();
+ case 'reconcile':{
+  const q=S.receipt;
+  if(!q)return blocked('回执已处理','ads','前往广告列表');
+  return `<div class="stack"><section class="card pad stack"><h2>${esc(q.data.name)}</h2>
+  <div class="note warn">创建请求已发出，但没有收到回执。已暂停重复提交，请先核对该账户下的媒体操作记录。</div>
+  ${info([['本地任务',q.ref],['账户',S.acct.id],['项目',q.data.projectId],['素材',esc(getAsset(q.data.assetId).name)]])}
+  ${q.match?`<div class="note good">查到一条匹配记录。模拟后台已核对操作流水、账户、项目、素材和提交内容。<br>巨量单元 ID　${q.id}</div><div>${button('claim','关联该单元并同步状态','primary')}</div>`:`<div>${button('findReceipt','查找媒体操作记录','primary')}</div>`}</section></div>`
+ }
+ case 'project-new':case 'ad-new':case 'ad-edit':return Editor.page();
+ case 'project-ok':return projectOk();
+ case 'projects':case 'ads':return listing(S.page==='projects');
+ case 'review':return review();
+ case 'setup':return setup();
+ case 'logs':return S.logs.length?`<div class="stack">${S.logs.map(l=>bizLog(l)).join('')}</div>`:blocked('发起授权后，这里会记录第一条操作','auth','开始授权')
+ }
+}
+function render(){
+ const page=S.page;
+ let ext='';
+ if(page==='ext-auth'&&S.auth.stage&&!S.acct)ext=Auth.external();
+ if(page==='ext-assets'&&S.acct)ext=Assets.external();
+ if(page==='ext-console'&&getAd())ext=mediaConsole();
+ if(page==='ext-landing'&&S.landing)ext=landing();
+ if(page==='ext-report'&&S.acct)ext=Report.external();
+ if(page.startsWith('ext-hub-')){ext=Hub.external();if(!ext)return go('hub',true)}if(page==='ext-sync')ext=Flow.external();if(page.startsWith('ext-path-')){ext=Journey.external();if(!ext)return go('attrib',true)}if(page==='ext-portal')ext=portal();
+ if(ext){document.title='模拟外站 · 品创dsp';root.innerHTML=ext;save();return}
+ if(!Object.hasOwn(screens,page)){go('home',true);return}
+ const active=page==='reconcile'||page.startsWith('ad-')?'ads':page.startsWith('project-')?'projects':page;
+ const nav=(key,label,amount)=>`<button data-go="${key}" class="navitem ${key===active?'on':''}">${icon(key)} ${label}${amount?`<small>${amount}</small>`:''}</button>`;
+ const [title,sub]=screens[page];document.title=title+' · 品创dsp';
+ const headActions={hub:link('home','投放工作台'),attrib:link('hub','体验品创统一回传','primary'),report:link('sync','报表同步实操','primary'),home:link('hub','体验统一回传','primary')+' '+link('logs',icon('logs',15)+' 操作日志'),projects:link('project-new','＋ 创建项目','primary'),ads:link('ad-new','＋ 创建广告','primary'),review:S.ads.length?link('ad-new','＋ 创建广告',''):''};
+ const content=renderPage();save();
+ root.innerHTML=`<aside id="rail"><button class="brand row" data-go="home">${brand}品创dsp</button>
+ ${nav('home','投放工作台')}
+ <div class="railgroup">投放管理</div>
+ ${nav('auth','账户授权')}${nav('assets','素材库',S.assets.length)}${nav('projects','项目管理',S.projects.length)}${nav('ads','广告管理',S.ads.length)}${nav('review','审核与同步',S.ads.filter(pending).length)}${nav('attrib','转化归因')}${nav('hub','统一回传')}${nav('sync','报表同步')}${nav('report','投放报表')}
+ <div class="railgroup">系统管理</div>
+ ${nav('logs','操作日志')}${nav('setup','同步设置')}
+ <div class="railbase"><button class="navitem" data-act="reset">${icon('reset',16)} 重置演示</button><div>品创dsp　v2.1<br>离线原型 · 不会真实投放</div></div></aside>
+ <div class="veil" data-act="menu"></div>
+ <div id="frame"><header class="shell-top between"><div class="row"><button class="mobileOnly" data-act="menu" aria-label="打开导航">${icon('menu',21)}</button><button data-go="home" class="row org">${icon('building')} 山野户外</button><span class="space muted">${page==='hub'?'跨媒体投放':'巨量引擎'}　/　${title}</span></div>
+ <div class="row"><button class="row" data-go="auth"><span class="signal ${S.acct?'':'off'}"></span>${(page==='hub'||['attrib','sync','report'].includes(page)&&!S.acct)?'独立样例':S.acct?'已绑定 · '+S.acct.id.slice(-4):'待绑定账户'}</button><button class="space" data-act="guide">使用帮助</button><div class="user">Z</div><span class="userName">zy</span></div></header>
+ <main id="workspace"><div class="between worktitle"><div><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div>${headActions[page]||''}</div>
+ ${memOnly?'<div class="note warn" style="margin-bottom:12px">浏览器未允许本地保存或存储已满。请在当前页面内完成演练，刷新可能丢失本次更改。</div>':''}
+ ${S.receipt&&['ads','review'].includes(S.page)?'<div class="note warn between" style="margin-bottom:16px">有一条广告创建回执待核实。'+link('reconcile','继续找回广告','sm')+'</div>':''}${content}<div class="between footnote"><span>离线模拟 · 所有外站均在本文件内打开</span><span>${memOnly?'仅本次会话':'本机保存'}　·　${time()}</span></div>
+ </main></div>`
+}
+function action(act,el){
+ clearTimeout(timer);$('toast').hidden=true;
+ const id=el.dataset.id,a=getAd(id||S.adId),p=getProject(id||S.projectId);
+ if(act.startsWith('hub-'))return Hub.click(act,el);if(act.startsWith('flow-'))return Flow.click(act,el);if(act.startsWith('journey-'))return Journey.click(act,el);if(act.startsWith('report-'))return Report.click(act,el);
+ if(act.startsWith('auth-'))return Auth.click(act,el);
+ if(act.startsWith('assets-'))return Assets.click(act,el);
+ if(act.startsWith('editor-'))return Editor.click(act,el);
+ switch(act){
+ case 'findReceipt':S.receipt.match=true;log('已查到匹配的媒体创建记录',{trace:S.receipt.ref,promotion_id:S.receipt.id});render();break;
+ case 'claim':if(S.receipt?.match)submittedAd(S.receipt.data);break;
+ case 'menu':document.body.classList.toggle('navOpen');break;
+ case 'dismiss':modal.close();break;
+ case 'reset':popup('重置本机演示？','<p>这会清除此原型里的模拟授权、素材、表单、广告和审核记录。原始文件和真实账户不会受到影响。</p>',button('clear','确认重置','danger'));break;
+ case 'clear':S=blank();try{localStorage.removeItem(uid)}catch{}go('home',true);toast('已重置演示');break;
+ case 'guide':popup('从授权到审核，走完一条广告',`<div class="stack">
+ <p><b>1　账户授权</b><br>生成授权邀请，点击客户打开链接，模拟登录并同意后切回运营视角，选一个广告账户绑定。</p>
+ <p><b>2　素材上传</b><br>用示例视频或从本机选文件，入库后同步到巨量。也能从模拟巨量素材库导入。</p>
+ <p><b>3　创建项目和广告</b><br>选用已同步素材，设置项目预算。项目创建成功后继续建广告，点开落地页确认效果，再提交审核。</p>
+ <p><b>4　体验通知与补查</b><br>去巨量模拟审核，先试拒审，再修改原广告送审。也可以设置漏通知或超时，在 DSP 点击快进补查。</p>
+ <p><b>5　开启与暂停</b><br>模拟通过后，在巨量审核记录页核实本版结论，回到 DSP 确认预算并模拟开启。广告列表可暂停。</p><p><b>6　转化归因</b><br>在转化归因页点击一条广告，提交报名表。进入客户后台回传，切到巨量核对原始点击，再回到品创dsp 同步报表。</p><p><b>7　统一回传</b><br>从广告直达客户网站。客户后台先把投放入口和媒体点击编号交给品创登记，保存返回的到访编号。报名成功后，客户后台再带上该编号通知品创。可切换到未接入场景做对照。</p>
+ <div class="note">原型只在当前浏览器模拟两端。邀请链接和外站网址不提供真实的跨设备访问。刷新后本机视频只保留封面和基础信息。</div></div>`,link(nextMove()[0],nextMove()[3],'primary'));break;
+ case 'addTo':S.projectId=id;go('ad-new');break;
+ case 'projectInfo':popup(p.name,`${info([['项目 ID',p.id],['日预算',money(p.budget)],['开关',p.enabled?'开启':'暂停'],['媒体账户',p.account]])}${bizProjectBrief(p)}`,button('addTo','在此项目创建广告','primary',id));break;
+ case 'stopProject':popup('暂停项目',`<p>将暂停「${esc(p.name)}」及其下正在投放的广告。恢复时请逐条确认。</p>`,button('stopConfirmed','确认暂停','primary',id));break;
+ case 'stopConfirmed':p.enabled=false;S.ads.filter(x=>x.projectId===p.id).forEach(x=>{x.enabled=false;pull(x,'项目暂停后回查')});log('投手暂停项目与所属广告',{project_id:p.id});modal.close();render();break;
+ case 'inspect':case 'revise':case 'console':
+  S.adId=a.id;S.projectId=a.projectId;S.assetId=a.assetId;go(act==='console'?'ext-console':act==='revise'?'ad-edit':'review');break;
+ case 'portal':go('ext-portal');break;
+ case 'toggleSub':S.subscribed=!S.subscribed;log(S.subscribed?'校验地址并开通状态订阅':'暂停状态订阅',{url:endpoint,service_label:serviceLabel,event:S.subscribed?'verify_webhook':undefined});go('setup');toast('同步设置已更新');break;
+ case 'deny':case 'approve':decideAd(a,act==='approve');break;
+ case 'verify':
+  if(a.media!=='PASS'||a.decision?.rev!==a.rev||a.status!=='NEED')return;
+  a.verified=a.rev;a.status='PASS';recordAd(a,'投手核实本版审核通过',{operator:'zy',source:'模拟巨量审核记录',receipt:a.decision.code});go('review');break;
+ case 'landing':visitLanding(a.form.A14||a.title,a.url);break;
+ case 'signup':S.landing.done=true;log('模拟落地页表单提交',{url:S.landing.url,session:$('trip').value,preview:true});render();break;
+ case 'sync':pull(a,a.note?'失败重试':'手动同步');render();toast('已获取当前单元状态');break;
+ case 'poll':jumpTime();break;
+ case 'power':openPower(a);break;
+ case 'live':
+  if(a.status!=='PASS'||a.verified!==a.rev)return;
+  getProject(a.projectId).enabled=true;a.enabled=true;a.launched=true;recordAd(a,'确认开启项目与广告',{project_id:a.projectId,operation:'ENABLE',budget:getProject(a.projectId).budget});pull(a,'开启后回查');modal.close();render();toast('已模拟开启投放');break;
+ case 'replay':{
+  const old=S.messages.filter(x=>x.ad===a.id).at(-1);
+  if(old){recordAd(a,'重复消息已忽略',{message_id:old.id,revision:old.rev,duplicate:true,current:a.status,writes:0});render();toast('消息已处理，当前版本与审核结果未改变')}break}
+ case 'trace':{
+  const x=S.logs.find(l=>l.id===+id);if(x)popup(x.title,`<div class="muted small">模拟时间 ${x.time}　·　操作编号 #${x.id}</div>${bizSummary(x)}`);break}
+ }
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-go],[data-act]');
+ if(!el||el.disabled)return;
+ if(el.dataset.go)go(el.dataset.go);else action(el.dataset.act,el)
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='filterList'){
+  let n=0;document.querySelectorAll('[data-find]').forEach(x=>{x.hidden=!x.dataset.find.toLowerCase().includes(e.target.value.trim().toLowerCase());if(!x.hidden)n++});$('noResult').hidden=n>0
+ }
+ Editor.input(e.target)
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='reviewPick'||e.target.id==='flowSelect'){const a=getAd(e.target.value);S.adId=a.id;S.projectId=a.projectId;S.assetId=a.assetId;render();return}
+ if(e.target.id==='period'){S.interval=Number(e.target.value);log('调整补查间隔',{minutes:S.interval});render();return}
+ Editor.change(e.target);Assets.change(e.target)
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('navOpen')});
+window.addEventListener('popstate',()=>{
+ const next=location.hash.slice(1);
+ if(next&&S.page!==next)go(next,true);
+});
+go(location.hash.slice(1)||'hub',true);
+</script></body></html>
