@@ -8,9 +8,9 @@ import { resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { Writable } from 'node:stream';
 import { promisify } from 'node:util';
-import { fresh, apply } from './model.mjs';
+import { fresh, apply, v4Init, visible4 } from './model.mjs';
 
-const roles = ['operator', 'reviewer', 'viewer'];
+const roles = ['admin','operator','reviewer','finance','viewer'];
 const validName = /^[\p{L}\p{N}_.@-]{1,64}$/u;
 const sessionSeconds = 8 * 3600;
 const derive = promisify(scrypt);
@@ -30,6 +30,9 @@ function database(dir = process.env.DSP_DATA_DIR || resolve(homedir(), '.pinchua
     CREATE TABLE IF NOT EXISTS users (
       name TEXT PRIMARY KEY, role TEXT NOT NULL CHECK(role IN ('operator','reviewer','viewer')),
       salt BLOB NOT NULL, verifier BLOB NOT NULL, disabled INTEGER NOT NULL DEFAULT 0
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS memberships (
+      name TEXT PRIMARY KEY REFERENCES users(name), role TEXT NOT NULL, wide INTEGER NOT NULL DEFAULT 0
     ) STRICT;
     CREATE TABLE IF NOT EXISTS sessions (
       digest BLOB PRIMARY KEY, name TEXT NOT NULL REFERENCES users(name), expires INTEGER NOT NULL
@@ -98,11 +101,11 @@ async function readPassword() {
   });
 }
 
-async function manage(command, name, role) {
+async function manage(command, name, role, access) {
   if (!validName.test(name)) throw new Error('账号名限 1–64 个字母、数字或 . _ @ -。');
   let salt, verifier;
   if (command === 'user') {
-    if (!roles.includes(role)) throw new Error('角色请填写 operator、reviewer 或 viewer。');
+    if (!roles.includes(role)) throw new Error('角色请填写 admin、operator、reviewer、finance 或 viewer。');
     const password = (await readPassword()).normalize('NFC');
     const length = [...password].length;
     if (length < 15 || length > 256 || !password.trim() || /[\r\n\0]/.test(password)) {
@@ -118,7 +121,14 @@ async function manage(command, name, role) {
       if (command === 'user') {
         db.prepare(`INSERT INTO users(name,role,salt,verifier) VALUES (?,?,?,?)
           ON CONFLICT(name) DO UPDATE SET role=excluded.role, salt=excluded.salt,
-          verifier=excluded.verifier, disabled=0`).run(name, role, salt, verifier);
+          verifier=excluded.verifier, disabled=0`).run(name, ['admin','finance'].includes(role)?'operator':role, salt, verifier);
+        db.prepare('INSERT OR REPLACE INTO memberships(name,role,wide) VALUES (?,?,?)').run(name,role,access==='--all'?1:0);
+        const row=db.prepare('SELECT data FROM workspace WHERE id=1').get();
+        const d=JSON.parse(row.data);
+        if(d.staff?.some(m=>m.name===name)){
+          d.staff=d.staff.filter(m=>m.name!==name);
+          db.prepare('UPDATE workspace SET data=?, version=version+1 WHERE id=1').run(JSON.stringify(d));
+        }
       } else {
         if (!old) throw new Error('账号不存在。');
         db.prepare('UPDATE users SET disabled=1 WHERE name=?').run(name);
@@ -189,9 +199,17 @@ async function teamPage() {
   return html;
 }
 
-function state(db, user) {
+function state(db, user, forWrite=false) {
   const { version, data } = db.prepare('SELECT version,data FROM workspace WHERE id=1').get();
-  return { user, version, data: JSON.parse(data) };
+  const d=v4Init(JSON.parse(data));
+  const access=db.prepare('SELECT role,wide FROM memberships WHERE name=?').get(user.name);
+  const admin=access?.role==='admin', person=d.staff.find(m=>m.name===user.name);
+  if(!admin&&person&&!person.enabled)throw new RequestError(401,'此成员已停用。');
+  const effective={name:user.name,role:admin?'admin':person?.role||access?.role||user.role};
+  if(!admin&&!access?.wide)effective.scoped=true;
+  if(forWrite)return {user:effective,version,data:d};
+  if(admin)d.directory=db.prepare('SELECT u.name,coalesce(m.role,u.role) AS role,coalesce(m.wide,0) AS wide,u.disabled FROM users u LEFT JOIN memberships m ON u.name=m.name').all();
+  return {user:effective,version,data:visible4(d,effective)};
 }
 
 function currentUser(db, digest) {
@@ -206,10 +224,16 @@ function submit(db, digest, body) {
     if (!Number.isSafeInteger(body.version) || body.version < 0 || !isObject(body.action)) {
       throw new RequestError(400, '请提供数据版本和操作内容。');
     }
-    const next = state(db, user);
+    const next = state(db, user,true);
     if (body.version !== next.version) throw new RequestError(409, '数据已更新，请刷新后核对再提交。');
     try {
-      apply(next.data, body.action, user, new Date().toISOString());
+      if(body.action.type==='member'){
+        if(next.user.role!=='admin')throw new Error('请使用管理员账号。');
+        const name=body.action.name;
+        if(typeof name!=='string'||name!==name.trim()||!db.prepare('SELECT name FROM users WHERE name=? AND disabled=0').get(name)||db.prepare("SELECT name FROM memberships WHERE name=? AND role='admin'").get(name))throw new Error('仅可调整已开通的非管理员账号。');
+      }
+      apply(next.data, body.action, next.user, new Date().toISOString());
+      if(body.action.type==='member')db.prepare('DELETE FROM sessions WHERE name=?').run(body.action.name);
     } catch (error) {
       if (error.constructor !== Error) throw error;
       const status = Number.isInteger(error.status) && error.status >= 400 && error.status < 500 ? error.status : 400;
@@ -217,7 +241,7 @@ function submit(db, digest, body) {
     }
     next.version++;
     db.prepare('UPDATE workspace SET version=?,data=? WHERE id=1').run(next.version, JSON.stringify(next.data));
-    return next;
+    return state(db,user);
   });
 }
 
@@ -328,14 +352,14 @@ export function createTeamServer({ dataDir, origin = process.env.DSP_ORIGIN } = 
 }
 
 async function main([command = 'serve', ...args]) {
-  if ((command === 'user' && args.length === 2) || (command === 'disable' && args.length === 1)) {
+  if ((command === 'user' && (args.length === 2||args.length===3&&args[2]==='--all')) || (command === 'disable' && args.length === 1)) {
     return manage(command, ...args);
   }
   if (['users', 'events'].includes(command) && !args.length) {
     const db = database();
     try {
       console.table(db.prepare(command === 'users'
-        ? 'SELECT name,role,disabled FROM users ORDER BY name'
+        ? 'SELECT u.name,coalesce(m.role,u.role) AS role,coalesce(m.wide,0) AS wide,u.disabled FROM users u LEFT JOIN memberships m ON m.name=u.name ORDER BY u.name'
         : 'SELECT at,event,name,role FROM access_log ORDER BY id DESC LIMIT 100').all());
     } finally { db.close(); }
     return;

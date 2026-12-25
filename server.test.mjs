@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { createTeamServer } from './server.mjs';
-import { fresh } from './model.mjs';
+import { fresh,v4Init } from './model.mjs';
 
 const secret = () => randomBytes(24).toString('base64url');
 const account = {
@@ -44,7 +44,7 @@ async function fixture(t, publicOrigin = '') {
   }
   function user(name, role) {
     const password = secret();
-    cli(['user', name, role], password);
+    cli(['user', name, role, '--all'], password);
     return { name, password };
   }
   function call(path, body, cookie, headers = {}) {
@@ -115,11 +115,11 @@ test('拒绝匿名、跨站、非 JSON 和超限请求，限制登录失败频�
   assert.equal((await call('/api/login', '{')).code, 400);
   assert.equal((await call('/api/login', { password: 'x'.repeat(8192) })).code, 413);
   cli(['user', 'zy', 'operator'], 'short', 1);
-  cli(['user', 'zy', 'admin'], secret(), 1);
+  cli(['user', 'zy', 'invalid-role'], secret(), 1);
   const credentials = user('zy', 'operator');
   assert.equal((await call('/api/login', { name: 'zy', password: secret() })).code, 401);
   const { value, cookie, setCookie } = await login(credentials);
-  assert.deepEqual(value, { user: { name: 'zy', role: 'operator' }, version: 0, data: fresh() });
+  assert.deepEqual(value, { user: { name: 'zy', role: 'operator' }, version: 0, data: v4Init(fresh()) });
   assert.match(setCookie, /^pcdsp=[A-Za-z0-9_-]{43}; Path=\/; HttpOnly; SameSite=Strict; Max-Age=28800$/);
   assert.equal((await call('/api/action', { version: 0, action: account }, cookie,
     { origin: 'https://example.invalid' })).code, 403);
@@ -201,3 +201,23 @@ test('反代模式校验公开域名、签发 Secure Cookie 并检查服务端�
   assert.equal((await state(session.cookie)).code, 401);
   assert.throws(() => createTeamServer({ dataDir: dir, origin: 'http://example.invalid' }), /HTTPS/);
 });
+
+test('新成员默认不可见，管理员分配账户后旧会话失效，跨账户读写隔离',async t=>{
+ const {user,login,change,cli,state}=await fixture(t);
+ const admin=await login(user('主管','admin'));
+ const staff={name:'运营甲',password:secret()};cli(['user',staff.name,'operator'],staff.password);
+ const before=await login(staff);const a1=await change(admin.cookie,0,account);
+ const a2=await change(admin.cookie,1,{...account,code:'222',name:'对照账户',client:'其他客户'});
+ assert.equal(a1.code,200);assert.equal(a2.code,200);
+ const [visible,other]=a2.value.data.accounts;
+ assert.deepEqual((await state(before.cookie)).value.data.accounts,[]);
+ const perm={type:'member',role:'operator',name:staff.name,unit:'运营部',ids:[visible.id],clients:[],all:false,enabled:true};
+ const granted=await change(admin.cookie,2,perm);assert.equal(granted.code,200);
+ assert.equal((await state(before.cookie)).code,401);
+ const after=await login(staff);assert.deepEqual(after.value.data.accounts.map(x=>x.id),[visible.id]);assert.equal(after.value.data.customers.length,1);
+ const changeGroup=account=>change(after.cookie,3,{type:'bucket',account,bucket:'获客组'});
+ assert.equal((await changeGroup(other.id)).code,403);
+ assert.equal((await changeGroup(visible.id)).code,200);
+ const freshView=(await state(after.cookie)).value.data;assert.equal(freshView.staff.length,0);assert.ok(freshView.audit.every(x=>x.account===visible.id))
+});
+
