@@ -93,6 +93,7 @@ test('团队入口仅发送一次性脚本许可，不向浏览器公开服务�
     const html = response.value;
     assert.ok(html.includes('<meta name="pc-mode" content="team">'));
     assert.ok(html.includes("connect-src 'self'"));
+    assert.ok(html.includes("frame-src 'self'"));
     assert.ok(!html.includes("script-src 'unsafe-inline'"));
     const nonce = html.match(/<script nonce="([^"]+)">/)?.[1];
     assert.ok(nonce && html.includes("script-src 'nonce-" + nonce + "'"));
