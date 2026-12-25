@@ -2,8 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="pc-mode" content="local">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; img-src data: blob:; media-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'; img-src data: blob:; media-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>品创dsp · 投放工作台</title>
 <style>
 :root{font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.62;color:#182940;background:#f3f6fb;--blue:#245cf4;--ink:#142841;--muted:#63768e;--line:#dfe6f0;--green:#008468;--nav:202px;--shadow:0 4px 12px #233e6906}
@@ -371,6 +372,360 @@ label.ua-who{cursor:pointer;font-size:14px}
 .in-ready .in-grid:has([data-act=hub-crm]) .in-panel{order:1}
 }
 @media(max-width:430px){.in-map>div{gap:5px;font-size:11px;padding:10px 8px}.in-map b{padding-right:5px}.in-panel{padding:14px}.in-map i{font-size:14px}}
+.pc-app{--nav:200px;--line:#e3e8f1;--muted:#728199;min-height:100vh;background:#f4f6fa;color:#182941;font-variant-numeric:tabular-nums}
+.pc-app #rail{padding:0 13px 16px;background:#101e36;color:#c4cfe5}
+.pc-app #rail .brand{height:78px;font-size:21px;font-weight:680;gap:10px;padding-left:12px;letter-spacing:.1px}
+.pc-app #rail .brand svg{width:33px;height:33px}
+.pc-app #rail .navitem{padding:10px 14px;min-height:40px;font-size:14px;margin:2px 0;gap:12px;border-radius:7px}
+.pc-app #rail .railgroup{font-size:12px;color:#7f94b3;margin:22px 14px 6px}
+.pc-app #rail .navitem.on{background:#2a61ee}
+.pc-app #rail .navitem small{background:#ffffff13;padding:0 6px;line-height:20px;min-width:20px;text-align:center}
+.pc-app #rail .navitem svg+svg{margin-left:auto;opacity:.58}
+.pc-app #rail .railbase>div{display:flex;align-items:center;gap:6px;padding:14px 4px 1px 13px;margin-top:8px;font-size:11px}
+.pc-app #rail .railbase em{font-style:normal;margin-left:auto}.pc-app #rail .railbase i{width:6px;height:6px;border-radius:6px;background:#39d8bb}
+.pc-app .shell-top{min-height:60px;padding:0 28px;flex-wrap:nowrap}
+.pc-app .shell-top>.row{flex-wrap:nowrap;gap:15px}
+.pc-app .pc-work{font-weight:550;gap:7px;color:#1a2a41;white-space:nowrap}
+.pc-app .pc-work:hover,.pc-app .pc-user:hover,.pc-app .pc-alert:hover{color:#285cf5}
+.pc-user i,.pc-titlelogo{background:#e5eeff;color:#285ffe;border-radius:100%;display:grid;place-items:center;width:31px;height:31px;font-size:14px;font-weight:650;font-style:normal}
+.pc-user{gap:8px;border-left:1px solid #e5e9ef;padding-left:20px;flex-wrap:nowrap}
+.pc-user strong{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-user span,.pc-bread{color:#667891}.pc-crumb{color:#c2cad5}.pc-user span{font-size:12px}.pc-app .pc-controls .btn{color:#536581;font-size:13px}
+.pc-alert{position:relative;color:#4a5e79;padding:5px}.pc-alert b{background:#f1544c;border:1.5px solid #fff;border-radius:50%;width:8px;height:8px;right:4px;top:4px;position:absolute}
+.pc-app #workspace{max-width:1720px;margin:auto;padding:22px 28px 18px;gap:16px;grid-template-columns:minmax(0,1fr)}
+.pc-head h1{font-size:23px;color:#12223b}.pc-head>.row:first-child{gap:18px}.pc-stamp,.pc-foot{color:#76859c;font-size:12px}
+.pc-stamp{padding-left:16px;border-left:1px solid #d7dee8;line-height:1.15}
+.pc-app .btn:not(.sm){font-size:13px;min-height:35px;padding:7px 14px}.pc-app .card{border-radius:11px;border-color:var(--line);box-shadow:0 2px 5px #20385803}
+.pc-app h2{font-size:16px;letter-spacing:.05px}.pc-app .btn.primary{background:#285ff4;border-color:#285ff4}.pc-app .btn.primary:hover{background:#134ddf}
+.pc-app select{font-size:13px;cursor:pointer}
+.pc-filters{gap:9px}.pc-filters select,.pc-find select{width:auto;max-width:177px;height:35px;font-size:13px;line-height:1.4;color:#273b57;border-color:#d7e0ed;min-width:110px;padding:6px 26px 6px 12px}
+.pc-filters select,.pc-find select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23637893' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;background-size:14px}
+.pc-filters .row,.pc-head .row{gap:9px}.pc-time{gap:10px}.pc-app .pc-time>.btn{padding:6px 10px;border-color:#d7e0ed;font-size:13px}
+.pc-switch{display:flex;flex-wrap:wrap;align-items:center;padding:3px;background:#e9eef6;border-radius:7px;gap:1px}
+.pc-switch button{padding:4px 12px;border-radius:5px;color:#556983;font-size:13px;line-height:21px}
+.pc-switch button.active,.pc-switch button:hover{color:#245cf4}.pc-switch button.active{background:white;box-shadow:0 1px 3px #24436c19;font-weight:600}
+.pc-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.pc-kpi{padding:16px 18px 14px;display:flex;flex-direction:column;justify-content:space-between;min-height:121px;font-size:13px;color:#516480;min-width:0;container-type:inline-size}
+.pc-kpi strong{font-size:clamp(20px,13.8cqw,29px);letter-spacing:-.7px;color:#13223d;font-weight:650;line-height:1.3;margin:6px 0}
+.pc-kpi .between{gap:3px;min-height:26px}.pc-kpi small{font-size:12px;color:#73839b}.pc-kpi b{font-weight:550;margin-left:3px}.pc-kpi b.up{color:#07886b}.pc-kpi b.down{color:#e65550}
+.pc-spark{width:35%;max-width:76px;height:28px;overflow:visible}
+.pc-pair{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(292px,1fr);gap:16px}
+.pc-chart,.pc-todo{padding:18px 20px 13px;min-width:0}.pc-chart>.between{margin-bottom:12px;min-height:30px}
+.pc-task{display:flex;width:100%;align-items:center;min-height:48px;border-bottom:1px solid #edf1f6;gap:12px;padding-right:3px;font-size:13px}
+.pc-task:hover{color:#235af4;background:#f8fbff}
+.pc-task b{margin-left:auto;font-size:17px;font-weight:600}.pc-task>svg{color:#9caabd}
+.pc-task i{border-radius:8px;display:grid;place-items:center;width:31px;height:31px;flex:none}
+.pc-task .blue{background:#eaf1ff;color:#2e66ec}.pc-task .orange{background:#fff3e1;color:#dc8a13}.pc-task .red{background:#ffefee;color:#e66255}.pc-task .slate{background:#eef1ff;color:#7264e7}
+.pc-todo{display:flex;flex-direction:column}.pc-todo .pc-task{flex:1}.pc-todo small{color:#77869d;font-size:12px;margin:12px 0 5px}
+.pc-line{min-height:60px;padding:14px 20px}.pc-line h2 span{margin-left:4px;font-size:12px;background:#f2f5fb;color:#5c7190;border-radius:5px;padding:2px 6px}
+.pc-data{overflow:hidden}.pc-scroll{overflow:auto;max-width:100%;min-width:0}
+.pc-table{white-space:nowrap;min-width:100%;font-size:13px}.pc-table th,.pc-table td{padding:11px 16px;font-variant-numeric:tabular-nums}
+.pc-table td{color:#283c58}.pc-table td:first-child,.pc-table th:first-child{padding-left:20px}.pc-table th{background:#f7f9fc;color:#5c708d;font-weight:500;font-size:12px;line-height:21px}
+.pc-table tr:hover td{background-color:#f9fbff}.pc-table td:last-child,.pc-table th:last-child{text-align:right;padding-right:20px}
+.pc-cell{white-space:normal;line-height:1.55;min-width:120px;max-width:245px;overflow-wrap:anywhere}.pc-cell small{display:block;color:#7d8ca3;font-size:12px;line-height:1.5;margin-top:2px}
+.pc-cell .btn.sm{padding:0;border:0;min-height:20px;font-size:13px;color:#1d3451;font-weight:600;text-align:left}
+.pc-cell .btn.sm:hover{text-decoration:underline;color:#235af3;background:none}.pc-table .btn.sm:not(.pc-cell .btn){font-size:13px}
+.pc-media{display:inline-flex;gap:7px;align-items:center;white-space:nowrap;font-size:13px}
+.pc-media i{width:15px;height:15px;background:linear-gradient(135deg,#ffae4f,#f34631 75%);border-radius:5px 7px 5px 7px;transform:rotate(-15deg)}
+.pc-media.tx i{border-radius:50%;background:linear-gradient(140deg,#0ecda0 43%,#2071ef 49%)}
+.pc-bar{display:flex;gap:8px;align-items:center;font-size:12px;white-space:nowrap}.pc-bar>div{background:#eaf0f8;width:78px;border-radius:16px;overflow:hidden}
+.pc-bar i{display:block;background:#4077f7;height:6px;border-radius:16px}.pc-bar.red{color:#cc3937}.pc-bar.red i{background:#f16258}.pc-bar.orange{color:#bd7000}.pc-bar.orange i{background:#f5ac3c}
+.pc-pages{padding:11px 20px;color:#73849f;border-top:1px solid #e9eef6;font-size:13px;min-height:42px}.pc-pages small{font-size:12px}
+.pc-find .pc-search{border:1px solid #d7e0ed;border-radius:7px;padding:0 7px 0 11px;gap:4px;min-height:35px;flex-wrap:nowrap;color:#75869d}
+.pc-search input{font-size:13px;border:none;width:170px;padding:5px;box-shadow:none;height:33px}.pc-search:focus-within{border-color:#7697ff}.pc-audit{max-width:450px;min-width:225px;white-space:normal;text-align:left}
+.pc-sort,.pc-table th button:hover{color:#245cf4}.pc-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:20px 0}
+.pc-summary div{padding:2px 24px;border-right:1px solid #edf0f5}.pc-summary div:last-child{border:0}.pc-summary small{font-size:13px;color:#657791}.pc-summary b{display:block;font-size:22px;letter-spacing:-.45px;margin-top:4px}
+.pc-reason{margin:4px 0}.pc-empty{display:flex;flex-direction:column;gap:10px;padding:56px 25px;align-items:center;text-align:center;color:#7486a1}.pc-empty b{font-weight:500}
+.pc-form label,.pc-login label{display:grid;min-width:0;gap:5px}.pc-form2{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.pc-form textarea{height:76px;resize:vertical}
+.pc-welcome{text-align:center;padding:55px 22px}.pc-welcomeart{background:#eaf0ff;color:#2d64e9;padding:17px;display:inline-flex;border-radius:18px;margin-bottom:17px}.pc-welcome h2{font-size:21px}.pc-welcome p{margin:10px auto 23px;max-width:500px;color:#62758f}
+.pc-walk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:760px;margin:34px auto 0}
+.pc-walk button{padding:20px 14px;border-radius:9px;display:grid;justify-items:center;gap:6px;background:#f6f9fe}.pc-walk button:hover{background:#eef3fe}.pc-walk svg{color:#2d64ec}.pc-walk small{font-size:13px;color:#62748e}
+.pc-login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 30% 8%,#dce8ff,transparent 44%),linear-gradient(140deg,#f2f6fc,#eaf1fc);padding:14px}
+.pc-login section{width:min(416px,100%);box-shadow:0 16px 70px #243d7010;padding:34px}.pc-titlelogo{display:flex;width:auto;height:auto;font-size:20px;color:#142d57;background:none;border-radius:0;margin-bottom:28px}
+.pc-login p{margin:8px 0 24px;font-size:13px}.pc-login input,.pc-login .btn{height:43px}.pc-login .btn{margin-top:5px}
+
+
+@media(max-width:1210px){.pc-app{--nav:178px}.pc-app #workspace{padding:18px;gap:14px}.pc-app #rail{padding-inline:10px}.pc-kpis{gap:10px}.pc-kpi{padding:13px}.pc-kpi strong{font-size:clamp(17px,13.9cqw,25px)}.pc-pair{gap:14px}.pc-app .shell-top{padding-inline:18px}.pc-todo,.pc-chart{padding:15px}.pc-filters select{max-width:135px}.pc-table th,.pc-table td{padding:10px 12px}.pc-summary div{padding:0 15px}}
+@media(max-width:990px){.pc-filters select{min-width:99px}.pc-switch button{padding:4px 9px}.pc-summary b{font-size:18px}.pc-stamp{display:none}.pc-kpi small{font-size:11px}.pc-spark{max-width:32%}.pc-line{padding:12px 14px}}
+@media(max-width:930px){.pc-app #rail{width:200px}.pc-app .shell-top{min-height:54px}.pc-app .shell-top>.row{gap:10px}.pc-kpi{padding:12px}.pc-app #workspace{padding:16px}.pc-kpis{gap:8px}.pc-pair{grid-template-columns:minmax(0,1.9fr) minmax(245px,1fr)}}
+@media(max-width:765px){.pc-pair{grid-template-columns:minmax(0,1fr)}.pc-kpis{grid-template-columns:repeat(6,minmax(0,1fr))}.pc-kpi{grid-column:span 2;min-height:95px}.pc-kpi:nth-child(-n+2){grid-column:span 3}.pc-kpi strong{font-size:21px}.pc-kpi .between{min-height:20px}.pc-spark{height:21px}
+.pc-task{min-height:46px}.pc-app #workspace{padding:13px;gap:12px}.pc-head h1{font-size:20px}.pc-filters>.row{width:100%}.pc-filters select{flex:1;min-width:90px;max-width:100%}.pc-filters .pc-time{justify-content:space-between}.pc-todo,.pc-chart{padding:13px}.pc-switch button{font-size:12px;padding:4px 8px}.pc-app .pc-time>.btn{font-size:12px;padding:6px 8px;gap:5px}.pc-table th,.pc-table td{padding:9px 10px}.pc-app .shell-top{padding-inline:14px}.pc-summary{grid-template-columns:1fr 1fr;gap:12px;padding:14px 0}.pc-summary div:nth-child(2){border-right:0}.pc-titlelogo{margin-bottom:18px}.pc-walk{grid-template-columns:1fr}.pc-walk button{padding:12px}.pc-welcome{padding:30px 16px}.pc-search input{width:145px}.pc-bread,.pc-crumb,.pc-controls .btn span{display:none}}
+@media(max-width:570px){.pc-user span,.pc-controls .pc-alert,.pc-kpi:nth-child(n+3) .pc-spark{display:none}.pc-user{padding-left:10px;gap:5px}.pc-user strong{max-width:55px}.pc-app .shell-top>.row{gap:8px}.pc-app .pc-head .btn:not(.sm){font-size:12px;padding:6px 10px;min-height:32px;gap:4px}
+.pc-app .pc-head{gap:7px}.pc-head .row{gap:6px}.pc-kpi{font-size:12px;padding:11px}.pc-kpi strong{font-size:clamp(16px,14cqw,23px)}.pc-kpi:nth-child(n+3) strong{font-size:clamp(15px,17cqw,20px)}.pc-kpi b{margin-left:0}.pc-kpi small{font-size:11px}
+.pc-filters select{font-size:12px;padding-left:8px;min-width:85px}.pc-filters>.row{gap:6px}.pc-time .pc-switch button{padding:4px 7px}.pc-foot{gap:3px}.pc-form2{gap:11px}
+.pc-find{width:100%}.pc-find .pc-search{width:100%}.pc-search input{flex:1}.pc-app h2{font-size:15px}.pc-app .pc-summary b{font-size:17px}.pc-login section{padding:24px}.pc-chart>.between{margin-bottom:9px}.pc-chart>.between span{font-size:11px}}
+@media(max-width:374px){.pc-app #workspace{padding:10px}.pc-app .pc-head .btn svg,.pc-time>.btn svg:last-child{display:none}.pc-kpi{padding:8px}.pc-kpis{gap:6px}.pc-switch button{padding:4px 6px}.pc-time .pc-switch button{padding:4px}.pc-head h1{font-size:18px}.pc-app .pc-time>.btn{padding:5px}.pc-app .pc-head .btn:not(.sm){padding:5px 8px}.pc-form2{grid-template-columns:1fr}.pc-app .shell-top{padding-inline:10px}}
+
+.pc-table td:last-child .btn.sm{white-space:nowrap;width:max-content;max-width:none}.pc-table th:last-child,.pc-table td:last-child{min-width:70px}.pc-scroll .pc-table tr>td:nth-last-child(1) .pc-cell{text-align:left}
+@media(min-width:931px) and (max-height:810px){.pc-app #rail .brand{height:60px}.pc-app #rail .navitem{min-height:36px;padding-block:8px}.pc-app #rail .railgroup{margin-top:12px}.pc-app #rail .railbase{padding-top:15px}}
+.pc-todo .pc-task{min-height:41px}.pc-todo .pc-task i{width:28px;height:28px}.pc-todo small{margin-bottom:1px}
+@media(max-width:765px){.pc-todo .pc-task{min-height:45px}}
+.pci-root {
+  color: #16253c;
+  font-size: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pci-root > .card { grid-template-columns: minmax(0, 1fr); }
+.pci-root .btn.primary { background: #285cf5; border-color: #285cf5; }
+.pci-root .btn.primary:hover:not(:disabled) { background: #164cd8; }
+.pci-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(270px, 1fr);
+  align-items: stretch;
+  gap: 25px;
+}
+.pci-upload {
+  display: grid;
+  gap: 7px;
+  justify-items: center;
+  align-content: center;
+  padding: 22px 14px;
+  border: 1px dashed #abc3f7;
+  background: #f7faff;
+  border-radius: 10px;
+  text-align: center;
+}
+.pci-icon {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  width: 46px;
+  color: #285cf5;
+  background: #e7efff;
+  border-radius: 13px;
+  margin-bottom: 6px;
+}
+.pci-upload .row { margin-top: 10px; justify-content: center; }
+.pci-upload p, .pci-confirm p { font-size: 13px; }
+.pci-guide { align-self: center; padding: 6px 0; }
+.pci-guide ol { padding-left: 19px; color: #53667f; font-size: 13px; }
+.pci-guide li { padding-left: 3px; margin-top: 9px; }
+.pci-guide li::marker { color: #285cf5; font-weight: 600; }
+.pci-paste { display: flex; flex-direction: column; gap: 10px; }
+.pci-paste textarea { flex: auto; min-height: 125px; font-size: 13px; }
+.pci-file { flex: 1 1 148px; min-width: 0; }
+.pci-file p { margin-top: 4px; }
+.pci-map {
+  background: #f6f9fe;
+  border: 1px solid #e3eaf7;
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 13px;
+}
+.pci-map summary { color: #2355c1; }
+.pci-columns {
+  display: grid;
+  gap: 12px 15px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pci-columns label { display: grid; gap: 5px; min-width: 0; }
+.pci-columns select { text-overflow: ellipsis; font-size: 13px; }
+.pci-error {
+  color: #a53136;
+  font-size: 13px;
+  background: #fff4f3;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.pci-error ul { list-style: none; padding: 0; }
+.pci-error li { border-top: 1px solid #f8dcd9; padding-top: 9px; margin-top: 9px; }
+.pci-error b { white-space: nowrap; }
+.pci-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  color: #526580;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.pci-summary b { font-size: 17px; color: #16253c; }
+.pci-summary span:last-child { margin-left: auto; }
+.pci-confirm { color: #48617e; }
+.pci-confirm p { flex: 1 1 220px; }
+.pci-table {
+  border: 1px solid #e6edf6;
+  border-radius: 9px;
+  overflow-x: auto;
+  font-variant-numeric: tabular-nums;
+}
+.pci-table th, .pci-table td { white-space: nowrap; padding: 11px 13px; }
+.pci-table small { display: block; margin-top: 3px; font-size: 12px; color: #63768e; }
+.pci-data td:is(:nth-child(3), :nth-child(4)), .pci-history td:is(:nth-child(2), :nth-child(3)) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 130px;
+  max-width: 265px;
+}
+.pci-data :is(th, td):nth-child(n + 5), .pci-history :is(th, td):nth-child(n + 4) { text-align: right; }
+.pci-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #e6f8f1;
+  color: #087a5e;
+  font-size: 12px;
+}
+.pci-badge.pci-update { color: #985517; background: #fff3de; }
+.pci-pages { justify-content: flex-end; }
+.pci-empty { text-align: center; padding: 23px 8px; background: #f8fafd; border-radius: 8px; font-size: 13px; }
+@media (min-width: 741px) and (max-width: 1080px) {
+  .pci-table th, .pci-table td { padding-inline: 8px; }
+}
+@media (max-width: 740px) {
+  .pci-inputs { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .pci-guide { padding: 0; }
+  .pci-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pci-summary { gap: 6px 17px; }
+  .pci-summary span:last-child { margin-left: 0; }
+  .pci-confirm .btn { width: 100%; }
+  .pci-confirm p { flex: auto; }
+  .pci-confirm { flex-direction: column; align-items: flex-start; }
+  .pci-table { border: none; overflow: visible; }
+  .pci-table table, .pci-table tbody { display: block; }
+  .pci-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pci-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+    border: 1px solid #e6edf6;
+    border-radius: 8px;
+    gap: 10px;
+  }
+  .pci-table tr + tr { margin-top: 10px; }
+  .pci-table tbody tr td:nth-child(n) {
+    min-width: 0;
+    max-width: none;
+    text-align: left;
+    padding: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border: 0;
+  }
+  .pci-history tr { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pci-history td { grid-column: span 2; }
+  .pci-history td:nth-child(-n + 2) { grid-column: span 6; }
+  .pci-data td:is(:nth-child(3), :nth-child(4)) { grid-column: span 2; }
+  .pci-table td::before { display: block; content: attr(data-label); color: #63768e; font-size: 12px; }
+  .pci-pages { justify-content: center; }
+}
+@media (max-width: 430px) {
+  .pci-upload p { max-width: 206px; }
+  .pci-upload .row { gap: 7px; }
+  .pci-columns { grid-template-columns: minmax(0, 1fr); }
+}
+.pct-chart {
+  container-type: inline-size;
+  min-width: 0;
+  color: #273c58;
+  font-variant-numeric: tabular-nums;
+}
+.pct-keys { display: flex; align-items: center; gap: 10px; height: 32px }
+.pct-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  min-width: 0;
+  padding: 0 10px;
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #324661;
+  background: #fff;
+  border: 1px solid #dbe3ee;
+  border-radius: 7px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.pct-key:hover { border-color: #a6bce3 }
+.pct-key:focus-within { border-color: #678ffc; box-shadow: 0 0 0 3px #295ff513 }
+.pct-key select {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  font-size: 14px;
+}
+.pct-key::after {
+  content: "";
+  display: block;
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border: solid #71829b;
+  border-width: 0 1.5px 1.5px 0;
+  margin: -3px 2px 0 4px;
+  transform: rotate(45deg);
+}
+.pct-marker { display: block; width: 18px; height: 10px }
+.pct-plot {
+  position: relative;
+  height: 200px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: crosshair;
+  outline: none;
+}
+.pct-plot:focus-visible { outline: 2px solid #9ab7ff; outline-offset: 2px; border-radius: 5px }
+.pct-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  fill: #697e97;
+  font-family: inherit;
+  font-size: 12px;
+}
+.pct-guide[hidden], .pct-tip[hidden], .pct-plot[hidden], .pct-empty[hidden] { display: none }
+.pct-tip {
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  min-width: min(164px, 100%);
+  max-width: calc(100% - 4px);
+  padding: 9px 12px 10px;
+  border: 1px solid #dfe7f2;
+  border-radius: 9px;
+  pointer-events: none;
+  color: #263c57;
+  background: rgb(255 255 255 / 97%);
+  box-shadow: 0 6px 20px #17356617, 0 1px 4px #17356608;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.pct-tip-row { display: flex; gap: 6px; align-items: center; margin-top: 5px }
+.pct-tip-row span { color: #63768e; font-weight: 400; margin-right: auto; white-space: nowrap }
+.pct-tip-row b { padding-left: 8px; font-weight: 600; text-align: right }
+.pct-dot { flex: none; width: 7px; height: 7px; border-radius: 50% }
+.pct-empty {
+  display: grid;
+  height: 200px;
+  align-content: center;
+  justify-items: center;
+  gap: 9px;
+  color: #71839a;
+  font-size: 13px;
+}
+@container (max-width: 380px) {
+  .pct-keys { gap: 7px }
+  .pct-key { gap: 5px; padding: 0 7px; font-size: 12px; height: 32px }
+  .pct-key::after { margin-left: 2px }
+  .pct-marker { width: 15px }
+  .pct-svg { font-size: 11px }
+  .pct-tip { padding: 7px 9px; min-width: min(146px, 100%) }
+}
+@container (max-width: 290px) {
+  .pct-key { gap: 4px; padding: 0 5px }
+  .pct-key::after { margin-left: 0 }
+  .pct-marker { width: 13px }
+}
 </style></head><body><div id="app"></div><dialog id="sheet"></dialog><div id="toast" role="status" hidden></div><script>
 "use strict";
 const SCENE="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 940 560\" preserveAspectRatio=\"xMidYMid slice\">\n<defs>\n<linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\".1\" y2=\"1\"><stop stop-color=\"#6ebbe4\"/><stop offset=\".35\" stop-color=\"#b7dded\"/><stop offset=\".61\" stop-color=\"#ffe3bd\"/><stop offset=\"1\" stop-color=\"#fcbb82\"/></linearGradient>\n<linearGradient id=\"snow\" x2=\".36\" y2=\"1\"><stop stop-color=\"#fff8eb\"/><stop offset=\".5\" stop-color=\"#caddeb\"/><stop offset=\"1\" stop-color=\"#689abd\"/></linearGradient>\n<linearGradient id=\"shade\" x2=\".05\" y2=\"1\"><stop stop-color=\"#325b91\"/><stop offset=\".75\" stop-color=\"#7eb4c9\"/><stop offset=\"1\" stop-color=\"#b9d5d2\"/></linearGradient>\n<linearGradient id=\"hill\" x2=\".1\" y2=\"1\"><stop stop-color=\"#588ca7\"/><stop offset=\"1\" stop-color=\"#97cbc4\"/></linearGradient>\n<linearGradient id=\"lake\" x2=\".1\" y2=\"1\"><stop stop-color=\"#bef1e4\"/><stop offset=\"1\" stop-color=\"#238499\"/></linearGradient>\n<g id=\"tree\" fill=\"currentColor\"><path d=\"M0 0l-6 21h3l-7 13h5l-9 16h11v6h5v-6h11L5 34h5L3 21h3z\"/></g>\n<g id=\"ridge\">\n<use href=\"#tree\" transform=\"translate(0 8) scale(.72)\"/><use href=\"#tree\" transform=\"translate(12 -6) scale(1.18)\"/><use href=\"#tree\" transform=\"translate(24 6) scale(.9)\"/><use href=\"#tree\" transform=\"translate(34 12) scale(.7)\"/><use href=\"#tree\" transform=\"translate(47 -14) scale(1.3)\"/><use href=\"#tree\" transform=\"translate(59 10) scale(.82)\"/>\n</g>\n</defs>\n<path fill=\"url(#sky)\" d=\"M0 0H940V560H0z\"/>\n<circle cx=\"601\" cy=\"138\" r=\"92\" fill=\"#ffedcd\" opacity=\".26\"/><circle cx=\"601\" cy=\"138\" r=\"64\" fill=\"#fff4ca\"/>\n<path d=\"M560 144h190l-49-6-24-9-40 8h-31zM50 123h300l-73-5-39-19-35 7-22-6-49 14zM292 179h165l-40-8-36-4z\" fill=\"#fff6e8\" opacity=\".65\"/>\n<path d=\"M0 311l149-107 29 14 69-70 51 51 16-7 95 61 82-51 51 18 45-10 59 19 77-71 22 1 16-21 54 49 35-14 90 33v187H0\" fill=\"#90b4cb\"/>\n<path fill=\"url(#shade)\" d=\"M0 305L250 192l39 27 48-27 47-54 23-11 38-54 33 51 14 8 68 79 27-21 120 88 125-33 108 45v125H0\"/>\n<path d=\"M127 261l123-69 41 29 46-29 47-54 23-11 38-54-13 62-18 11-32 60 38-33-12 49-67 65 10-50-22 10 6-33-25 14-21 17-40-37-44 45z\" fill=\"url(#snow)\"/>\n<path fill=\"#fff9f0\" d=\"M341 188l43-50 23-11 38-54-13 42-27 30-8 24-15-11zM445 73l33 51 14 8 68 79-78-61-3-17-12 5z\"/>\n<path fill=\"#527da6\" d=\"M448 129l16 58 24 14 78 71-76-46 8 21-49-40 14 42-32-29 9-55zM583 194l47 60-51-28-25 4z\"/>\n<path fill=\"url(#hill)\" d=\"M0 220l114 36 92 17 84 22 120 48 65-10 112-60 86-17 94-53 45 2 128-67v285H0z\"/>\n<path fill=\"#458198\" d=\"M0 258l105 21 78 45 36-5 72 35 104 19-43 27H0zM940 222l-116 58-60 2-94 42-157 49-32 31h459z\"/>\n<path fill=\"url(#lake)\" d=\"M0 370h940v190H0z\"/>\n<path fill=\"#e8f5dc\" opacity=\".73\" d=\"M226 379h394l-239 7zM370 392h130l57 4H401zM443 407h144l-42 5zM403 446h210l-98 7zM379 482h123l-28 4z\"/>\n<path fill=\"#23617a\" d=\"M0 309l162 32 41 16 73 13 41 13 73 9-38 5H0zM940 280l-75 27-80 47-116 21-49 13 103 7h217z\"/>\n<g color=\"#23617a\"><use href=\"#ridge\" transform=\"translate(241 351) scale(.5)\"/><use href=\"#ridge\" transform=\"translate(714 322) scale(.84)\"/><use href=\"#ridge\" transform=\"translate(770 293) scale(1.4)\"/></g>\n<path fill=\"#1b5368\" d=\"M0 323l109 33 55 36 112 40 108 9 49 24 44 47 241 48H0zM940 297l-114 47-98 69-148 37-44 110h404z\"/>\n<g color=\"#1b5368\"><use href=\"#ridge\" transform=\"translate(128 297) scale(2.1)\"/><use href=\"#ridge\" transform=\"translate(225 349) scale(1.6)\"/><use href=\"#ridge\" transform=\"translate(307 400) scale(.9)\"/><use href=\"#ridge\" transform=\"translate(668 369) scale(1.15)\"/><use href=\"#ridge\" transform=\"translate(734 314) scale(2)\"/></g>\n<path fill=\"#123950\" d=\"M0 320l191 67 120 104 106 19 31 50H0zM940 314L704 441l-92 23-57 38-94 58h479z\"/>\n<g color=\"#123950\"><use href=\"#ridge\" transform=\"translate(25 192) scale(5)\"/><use href=\"#ridge\" transform=\"translate(206 314) scale(3.5)\"/><use href=\"#ridge\" transform=\"translate(623 404) scale(1.1)\"/><use href=\"#ridge\" transform=\"translate(795 159) scale(5.7)\"/></g>\n<path d=\"M287 560l43-41 130-37 36-33 62 3 30 58 81 10 42 40z\" fill=\"#d98e56\"/><path d=\"M287 560l43-41 130-37 36-33 35 2-58 45-71 11 44 4-60 9z\" fill=\"#f8c884\"/><path d=\"M446 560l57-46 28-63 27 1-14 42 20 4-29 19 98 43z\" fill=\"#905957\"/>\n<g transform=\"translate(512 396)\"><path d=\"M-6 24l-5 31h6l6-21 6 21h6L6 23z\" fill=\"#142e43\"/><path d=\"M-6 9l8-2 8 6-3 20-16-1-2-15z\" fill=\"#f6552c\"/><circle cy=\"4\" r=\"6\" fill=\"#1b3046\"/><rect x=\"-11\" y=\"11\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#ffad39\"/><path d=\"M10 17l6 8 5-4m0-4l5 40\" stroke=\"#142f44\" stroke-width=\"2.5\" fill=\"none\"/></g>\n<path d=\"M653 69q6-2 11 4 4-6 12-6m-3 16q6-1 10 3 2-5 11-5\" fill=\"none\" stroke=\"#295577\" stroke-width=\"2.2\"/>\n</svg>";
@@ -378,7 +733,7 @@ const root=document.querySelector('#app'),modal=document.querySelector('#sheet')
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid='arclight.dsp.integrated.2.1', picture='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(SCENE);
 function poster(a){return /^data:image\/(jpeg|png|webp);base64,/.test(a?.poster||'')?a.poster:picture}
-const pathIcons={hub:'M4 10h4v4H4zM16 3h5v5h-5zM16 16h5v5h-5zM8 12h4V5.5h4M12 12v6.5h4',attrib:'M2 3l7 17 3-7 8-3ZM14 14l7 7M13 4V1M17 7l3-3',sync:'M3 6h17l-4-4M21 18H4l4 4M20 6v5M4 18v-5',
+const pathIcons={desk:'M10 5L3 12l7 7M4 12h17',hub:'M4 10h4v4H4zM16 3h5v5h-5zM16 16h5v5h-5zM8 12h4V5.5h4M12 12v6.5h4',attrib:'M2 3l7 17 3-7 8-3ZM14 14l7 7M13 4V1M17 7l3-3',sync:'M3 6h17l-4-4M21 18H4l4 4M20 6v5M4 18v-5',
  report:'M4 3v17h17M8 15v-4m5 4V6m5 9V9',home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  auth:'M9 12a4 4 0 0 0 6 1l5-5a4.2 4.2 0 0 0-6-6l-3 3M15 12a4 4 0 0 0-6-1l-5 5a4.2 4.2 0 0 0 6 6l3-3',
  assets:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l6-6 5 5 3-3 4 4M15 8a1.5 1.5 0 1 1 3 0 1.5 1.5 0 1 1-3 0',
@@ -416,7 +771,7 @@ function go(page,replace=false){
  if(modal.open)modal.close();clearTimeout(timer);$('toast').hidden=true;if(!['assets','ext-assets'].includes(page))delete S.editor.returnToEdit;
  if(page==='ad-new'&&S.receipt)page='reconcile';
  if(page==='ad-edit'&&getAd()&&getAd().status!=='AUDIT_DENY'){page='review';replace=true}
- if(S.page!==page){S.from=S.page;S.page=page}
+ if(PC.team&&!PC.handles(page))page='desk';if(S.page!==page){S.from=S.page;S.page=page}
  document.body.classList.remove('navOpen');
  try{if(location.hash!=='#'+page)history[replace?'replaceState':'pushState']({page},'','#'+page)}catch{}
  render();window.scrollTo({top:0,behavior:'instant'})
@@ -1866,7 +2221,7 @@ return {page,click,external,report}
 
 })();
 const screens={hub:['统一回传','山野户外只对接品创dsp，由品创识别每次报名来自哪家媒体。'],attrib:['转化归因','客户直接回传给巨量。若客户只对接品创，请选择「统一回传」。'],sync:['报表同步','在巨量和品创dsp 两侧查看投放数据的变化。'],
- home:['投放工作台',''],reconcile:['核对广告回执','先确认媒体有没有建成这条广告。'],report:['投放报表','查看模拟投放数据，核对媒体与 DSP 的统计差异。'],auth:['账户授权','为山野户外绑定巨量引擎投放账户。'],assets:['素材库','上传本机素材或导入媒体已有素材，获取当前账户的素材 ID。'],
+ home:['投放演练',''],reconcile:['核对广告回执','先确认媒体有没有建成这条广告。'],report:['投放报表','查看模拟投放数据，核对媒体与 DSP 的统计差异。'],auth:['账户授权','为山野户外绑定巨量引擎投放账户。'],assets:['素材库','上传本机素材或导入媒体已有素材，获取当前账户的素材 ID。'],
  projects:['项目管理','设置投放目标、项目预算和排期，在项目下创建广告。'],'project-new':['创建项目','山野户外　/　巨量引擎　/　销售线索 · 手动投放'],'project-ok':['项目已创建',''],
  ads:['广告管理','查看每条广告的投放开关与审核状态。'],'ad-new':['创建广告','沿用项目设置，选择已同步的素材，确认创意与落地页。'],'ad-edit':['修改广告','修改原广告并重新送审，历史拒因和版本记录会保留。'],
  review:['审核与同步','在巨量引擎模拟审核，在品创dsp 查看同步后的审核结果。'],logs:['操作日志','按操作时间倒序展示最近 250 条记录。时间为模拟时钟。'],setup:['同步设置','选择接收广告审核通知的方式，并设置自动检查频率。变更仅在本次演示中生效。']
@@ -1966,7 +2321,1360 @@ function renderPage(){
  case 'logs':return S.logs.length?`<div class="stack">${S.logs.map(l=>bizLog(l)).join('')}</div>`:blocked('发起授权后，这里会记录第一条操作','auth','开始授权')
  }
 }
-function render(){
+const PC=(()=>{
+// Shared rules for the offline workspace and the team server.
+function fresh(){return {seq:0,accounts:[],rows:[],requests:[],imports:[],audit:[],notes:[],plans:[]}}
+function apply(data,action,user,now){
+ const fail=(msg,status=400)=>{throw Object.assign(new Error(msg),{status})};
+ if(!user||!['operator','reviewer'].includes(user.role))fail('当前角色只能查看数据',403);
+ if(!action||typeof action!=='object'||Array.isArray(action))fail('请检查提交内容');
+ const {type}=action;
+ if((['decision','planDecision'].includes(type)?'reviewer':'operator')!==user.role)fail('当前角色无权执行此操作',403);
+ const str=(v,n,label)=>{
+  if(typeof v!=='string'||!v.trim()||v.trim().length>n||/[\u0000-\u001f\u007f]/.test(v))fail(`${label}需填写 1 至 ${n} 个字符，不能含控制符`);
+  return v.trim()
+ };
+ const num=(v,max,precision,label)=>{
+  if(typeof v!=='number'||!Number.isFinite(v)||v<0||v>max||Math.round(v*precision)/precision!==v)fail(`${label}格式或取值范围不正确`);
+  return v
+ };
+ const idval=(v,label)=>{if(typeof v!=='string'||!/^[A-Za-z0-9_-]{1,40}$/.test(v))fail(label+'应为 1 至 40 位数字、字母、下划线或短横线');return v};
+ const by=user.name,at=now,today=new Date(Date.parse(now)+28800000).toISOString().slice(0,10);
+ const next=prefix=>prefix+String(++data.seq).padStart(5,'0');
+ const note=(title,target,detail,account='')=>data.audit.unshift({id:next('L'),by,at,title,target,detail,account,role:user.role});
+ const find=id=>data.accounts.find(a=>a.id===id)||fail('账户不存在，请刷新');
+ const cap=v=>num(v,1e9,100,'月预算')||fail('月预算必须大于 0');
+ const target=v=>num(v,1e8,100,'目标转化成本');
+ const name=v=>str(v,60,'账户名称'),owner=v=>str(v,64,'负责人');
+ const reserved=(a,month)=>(data.plans||[]).filter(p=>p.account===a.id&&p.start.slice(0,7)===month&&['approved','linked'].includes(p.state)).reduce((s,p)=>s+Math.round(p.amount*100),0);
+ if(type==='plan'){
+  const a=find(action.account),amount=cap(action.amount);
+  const {start,end}=action;
+  for(const dt of [start,end])if(typeof dt!=='string'||!/^\d{4}-\d\d-\d\d$/.test(dt)||dt<'2000-01-01'||!Number.isFinite(Date.parse(dt))||new Date(dt).toISOString().slice(0,10)!==dt)fail('请选择有效排期');
+  if(start>end||start.slice(0,7)!==end.slice(0,7))fail('单份计划需在同一自然月内，跨月请拆分申请');
+  if(reserved(a,start.slice(0,7))+Math.round(amount*100)>Math.round(a.cap*100))fail('当前月可分配额度不足，请先调额或降低计划预算');
+  const title=str(action.title,60,'计划名称'),goal=str(action.goal,180,'投放目标和安排');
+  const id=next('P');
+  (data.plans??=[]).unshift({id,account:a.id,title,goal,amount,start,end,state:'pending',by,at});
+  note('提交投放计划',title,id+' · '+a.name+' · '+start+' 至 '+end+' · ¥'+amount,a.id)
+ }else if(['planDecision','linkAd','cancelPlan'].includes(type)){
+  const p=(data.plans||[]).find(p=>p.id===action.id);
+  if(!p)fail('未找到该计划');
+  const a=find(p.account);
+  if(type==='planDecision'){
+   if(p.by===by)fail('申请人不能审批自己的计划',403);
+   if(p.state!=='pending'||typeof action.approve!=='boolean')fail('请核对计划状态及审批结论');
+   if(action.approve&&reserved(a,p.start.slice(0,7))+Math.round(p.amount*100)>Math.round(a.cap*100))fail('同期已批计划占用额度，当前可分配预算不足');
+   const comment=str(action.comment,200,'审批意见');
+   Object.assign(p,{comment,decidedBy:by,decidedAt:at,state:action.approve?'approved':'rejected'});
+   note(action.approve?'通过投放计划':'驳回投放计划',p.title,p.id+' · '+comment,a.id)
+  }else if(type==='cancelPlan'){
+   if(!['pending','approved'].includes(p.state)||by!==p.by)fail('限本人撤回尚未关联广告的计划',403);
+   p.state='cancelled';p.cancelledAt=at;note('撤回计划',p.title,p.id+' · '+a.name,a.id)
+  }else{
+   if(p.state!=='approved')fail('只能为已批准且待关联的计划登记广告');
+   const campaign=idval(action.campaign,'广告 ID');
+   if(data.plans.some(x=>x.account===p.account&&x.campaign===campaign&&x.start<=p.end&&p.start<=x.end))fail('此广告在排期内已经关联其他计划');
+   Object.assign(p,{campaign,linkedBy:by,linkedAt:at,state:'linked'});
+   note('关联媒体广告',p.title,p.id+' · '+a.media+' · 广告 '+campaign,a.id)
+  }
+ }else if(type==='account'){
+  const media=action.media;
+  if(!['巨量引擎','腾讯广告'].includes(media))fail('请先选择媒体');
+  const code=idval(action.code,'账户 ID');
+  if(data.accounts.some(a=>a.media===media&&a.code===code))fail('该媒体账户已存在');
+  const a={media,code,name:name(action.name),client:str(action.client,50,'客户名称'),owner:owner(action.owner),cap:cap(action.cap),target:target(action.target??0),id:next('A')};
+  data.accounts.push(a);
+  note('新增账户',a.name,`${a.client} · ${a.media} ${code} · 负责人 ${a.owner} · 月预算 ¥${a.cap} · 目标成本 ${a.target||'未设置'}`,a.id)
+ }else if(type==='edit'){
+  const a=find(action.account),fields={name:name(action.name),owner:owner(action.owner),target:target(action.target)};
+  const changes=Object.entries({name:'账户名称',owner:'负责人',target:'目标成本'}).filter(([k])=>fields[k]!==a[k]).map(([k,label])=>`${label} ${a[k]} → ${fields[k]}`);
+  if(!changes.length)fail('账户资料没有变动');
+  Object.assign(a,fields);note('编辑账户',a.name,changes.join(' · '),a.id)
+ }else if(type==='budget'){
+  const a=find(action.account),value=cap(action.cap),reason=str(action.reason,200,'申请理由');
+  if(a.cap===value)fail('新预算与当前相同');
+  if(data.requests.some(r=>r.account===a.id&&r.status==='pending'))fail('该账户有待审批的申请，请勿重复提交');
+  const id=next('B');
+  data.requests.unshift({id,account:a.id,before:a.cap,after:value,reason,status:'pending',by,at});
+  note('申请调额',a.name,`${id} · ¥${a.cap} → ¥${value} · ${reason}`,a.id)
+ }else if(type==='decision'||type==='withdraw'){
+  const r=data.requests.find(x=>x.id===action.id);
+  if(!r||r.status!=='pending')fail('该申请已处理或不存在');
+  const a=find(r.account),cancel=type==='withdraw';
+  if(cancel&&by!==r.by)fail('只可撤回本人的申请',403);
+  if(type==='decision' && r.by===user.name)fail('申请人不能审批本人的申请',403);
+  if(!cancel&&typeof action.approve!=='boolean')fail('未选择审批结论');
+  const comment=cancel?'申请人撤回':str(action.comment,200,'审批意见'),ok=!cancel&&action.approve;
+  if(ok&&r.before!==a.cap)fail('预算已变动，请撤回后重新申请',409);
+  if(ok){
+   const months=new Set((data.plans||[]).filter(p=>p.account===a.id&&p.end>=today.slice(0,7)+'-01').map(p=>p.start.slice(0,7)));
+   for(const m of months)if(reserved(a,m)>Math.round(r.after*100))fail('新额度低于 '+m+' 已审批计划的预算合计');
+   a.cap=r.after
+  }
+  Object.assign(r,{status:cancel?'withdrawn':ok?'approved':'rejected',closedBy:by,closedAt:at,comment});
+  note(cancel?'撤回调额':ok?'通过调额':'驳回调额',a.name,`${r.id} · 申请 ¥${r.before} → ¥${r.after} · ${comment}`,a.id)
+ }else if(type==='follow'){
+  const a=find(action.account),text=str(action.text,250,'跟进记录');
+  data.notes.unshift({id:next('N'),at,by,account:a.id,text});
+  note('记录跟进',a.name,text,a.id)
+ }else if(type==='import'){
+  const file=str(action.file,120,'文件名');
+  if(!Array.isArray(action.rows)||!action.rows.length||action.rows.length>1000)fail('一次可导入 1 至 1000 行');
+  const key=r=>r.account+'|'+r.campaign+'|'+r.date,existing=new Map(data.rows.map((r,i)=>[key(r),i])),seen=new Set();
+  const accounts=new Set(data.accounts.map(a=>a.id));
+  let added=0,updated=0;
+  const rows=action.rows.map((r,i)=>{
+   if(!r||!accounts.has(r.account))fail(`第 ${i+1} 行账户不存在`);
+   if(typeof r.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(r.date)||r.date<'2000-01-01'||r.date>today||!Number.isFinite(Date.parse(r.date))||new Date(r.date).toISOString().slice(0,10)!==r.date)fail(`第 ${i+1} 行日期无效`);
+   const v={account:r.account,date:r.date,campaign:idval(r.campaign,'广告 ID'),name:str(r.name,80,'广告名称'),spend:num(r.spend,1e9,100,'消耗'),impressions:num(r.impressions,1e10,1,'曝光量'),clicks:num(r.clicks,1e10,1,'点击量'),conversions:num(r.conversions,1e10,1,'转化量')};
+   if(v.clicks>v.impressions)fail(`第 ${i+1} 行点击量大于曝光量`);
+   const k=key(v);
+   if(seen.has(k))fail('同一天、账户和广告的记录重复');
+   seen.add(k);
+   if(existing.has(k))updated++;else added++;
+   return v
+  });
+  const id=next('I');
+  for(const v of rows){
+   const i=existing.get(key(v));v.batch=id;
+   if(i==null)data.rows.push(v);else data.rows[i]=v
+  }
+  data.imports.unshift({id,file,by,at,added,updated});
+  note('导入日报',file,`${id} · 新增 ${added} 条 · 更新 ${updated} 条`)
+ }else fail('不支持的操作')
+}
+
+
+const PcImport = (() => {
+  const fields = [
+    ['date', '日期', '时间|统计日期|数据日期|投放日期|报表日期|统计时间|数据时间|天|date|stat_time_day|stat_date'],
+    ['media', '媒体', '媒体平台|平台|渠道|媒体名称|投放平台|渠道名称|media|platform'],
+    ['account', '账户ID', '账号ID|账户编号|广告账户ID|广告账号ID|广告主ID|投放账户ID|媒体账户ID|媒体账号ID|账户|账号|account_id|advertiser_id'],
+    ['campaign', '广告ID', '广告编号|广告计划ID|计划ID|推广计划ID|推广ID|广告组ID|广告单元ID|ad_id|campaign_id|adgroup_id|promotion_id'],
+    ['name', '广告名称', '广告名|计划名称|广告计划名称|推广计划名称|广告组名称|广告单元名称|推广名称|ad_name|campaign_name|adgroup_name|promotion_name'],
+    ['spend', '消耗(元)', '消耗|总消耗|总消耗(元)|花费|花费(元)|总花费|总花费(元)|广告消耗|广告消耗(元)|消费|消费(元)|消耗金额|消耗金额(元)|spend|cost|stat_cost'],
+    ['impressions', '曝光量', '曝光|展现|展示|展示量|展现量|展示次数|展现次数|曝光次数|曝光数|展示数|impressions|show_cnt|impression'],
+    ['clicks', '点击量', '点击|点击数|点击次数|广告点击量|点击总量|clicks|click_cnt|click'],
+    ['conversions', '转化量', '转化|转化数|转化次数|总转化数|总转化量|转化总数|conversions|convert_cnt|conversion']
+  ];
+  const mediaNames = new Map([
+    ['巨量引擎', '巨量引擎'], ['巨量广告', '巨量引擎'], ['巨量', '巨量引擎'], ['oceanengine', '巨量引擎'],
+    ['腾讯广告', '腾讯广告'], ['腾讯', '腾讯广告'], ['广点通', '腾讯广告'], ['tencentads', '腾讯广告']
+  ]);
+  const controls = /[\u0000-\u001f\u007f-\u009f]/;
+  const idFormat = /^[A-Za-z0-9_-]{1,40}$/;
+  const maxRows = 1000;
+  const pageSize = 10;
+  let state;
+  function reset() {
+    state = { paste: null, loading: false, sending: false, error: '', source: null, index: 0, history: 0 };
+  }
+  reset();
+  const operator = ctx => ctx.user?.role === 'operator';
+  const compact = s => s.toLowerCase().replace(/[\s_()（）:：-]/g, '');
+  const headings = fields.map(([, label, aliases]) => new Set([label, ...aliases.split('|')].map(compact)));
+  function autoMap(head) {
+    const keys = head.map(compact);
+    return headings.map(aliases => {
+      const matches = keys.map((key, i) => aliases.has(key) ? i : -1).filter(i => i >= 0);
+      return matches.length > 1 ? -2 : matches[0] ?? -1;
+    });
+  }
+
+  // Keep physical line numbers, even when quoted cells contain line breaks.
+  function parse(text) {
+    text = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    const rows = [];
+    let cells = [], field = '', quoted = false, closed = false, separator = '';
+    let line = 1, start = 1;
+    for (let i = 0; i <= text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c === undefined) throw Error(`第 ${start} 行的双引号未闭合。`);
+        if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+        else if (c === '"') { quoted = false; closed = true; }
+        else { field += c; if (c === '\n') line++; }
+        continue;
+      }
+      if (!separator && (c === ',' || c === '\t')) separator = c;
+      if (c === separator || c === '\n' || c === undefined) {
+        cells.push(field);
+        if (c !== separator) {
+          if (cells.length > 1 || field.trim()) rows.push({ line: start, cells });
+          if (rows.length > maxRows + 1) throw Error('一次最多导入 1,000 条数据，请拆分后再试。');
+          cells = [];
+          start = ++line;
+        }
+        field = '';
+        closed = false;
+      } else if (closed) {
+        if (c !== ' ') throw Error(`第 ${line} 行的引号后应为分隔符或换行。`);
+      } else if (c === '"') {
+        if (field) throw Error(`第 ${line} 行的双引号位置有误，请检查单元格格式。`);
+        quoted = true;
+      } else field += c;
+    }
+    if (!rows.length || !separator) throw Error('请提供包含表头的数据，列之间用英文逗号或制表符分隔。');
+    if (rows.length < 2) throw Error('仅检测到表头，请在表头下方填写日报数据。');
+    const head = rows.shift().cells.map(cell => cell.trim());
+    return { head, rows, mapping: autoMap(head) };
+  }
+
+  function readDate(s, today) {
+    const match = /^(\d{4})([-/.])(\d{1,2})\2(\d{1,2})$/.exec(s);
+    if (!match) return '';
+    const date = [match[1], match[3].padStart(2, '0'), match[4].padStart(2, '0')].join('-');
+    if (date < '2000-01-01' || date > today) return '';
+    return new Date(Date.UTC(+match[1], +match[3] - 1, +match[4])).toISOString().slice(0, 10) === date ? date : '';
+  }
+  function amount(raw, money = false) {
+    let s = money ? raw.replace(/^[¥￥]\s*/, '') : raw;
+    if (s.includes(',') && /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
+    const rule = money ? /^\d+(\.\d{1,2})?$/ : /^\d+$/;
+    return rule.test(s) && +s <= (money ? 1e9 : 1e10) ? +s : null;
+  }
+  const key = row => JSON.stringify([row.date, row.account, row.campaign]);
+  function validate(ctx, source) {
+    const { mapping, rows, head } = source;
+    const missing = fields.filter(([id], i) => mapping[i] === -2 || (mapping[i] < 0 && id !== 'media'));
+    if (missing.length) return { problem: '请选择下列字段对应的列：' + missing.map(f => f[1]).join('、') };
+    const selected = mapping.filter(i => i >= 0);
+    if (selected.length !== new Set(selected).size) return { problem: '同一列只能使用一次，请调整重复的选项。' };
+    const byCode = new Map(), known = new Set(ctx.data.rows.map(key)), seen = new Map();
+    for (const account of ctx.data.accounts) {
+      if (!byCode.has(account.code)) byCode.set(account.code, []);
+      byCode.get(account.code).push(account);
+    }
+    const issues = [], valid = [];
+    let updated = 0, cents = 0;
+    for (const { line, cells } of rows) {
+      if (cells.length !== head.length) {
+        issues.push([line, `表头有 ${head.length} 列，本行有 ${cells.length} 列。请检查分隔符，含英文逗号的内容需用双引号包裹。`]);
+        continue;
+      }
+      const [day, platform, accountCell, adCell, name, cost, views, hits, goals] = mapping.map(i => (cells[i] ?? '').trim());
+      // The CSV exporter prefixes a single quote on IDs beginning with a minus sign.
+      const code = accountCell.replace(/^'(?=-)/, ''), campaign = adCell.replace(/^'(?=-)/, '');
+      const date = readDate(day, ctx.today);
+      const media = mediaNames.get(compact(platform));
+      const accounts = (byCode.get(code) || []).filter(a => !platform || a.media === media);
+      const errors = [];
+      if (!date) errors.push(`日期应为 2000-01-01 至 ${ctx.today} 间的有效日期`);
+      if (platform && !media) errors.push('媒体应为巨量引擎或腾讯广告');
+      else if (!idFormat.test(code)) errors.push('账户 ID 须为 1 至 40 位英文字母、数字、下划线或短横线');
+      else if (!accounts.length) errors.push('未匹配到账户，请核对媒体和账户 ID');
+      else if (accounts.length > 1) errors.push('账户 ID 对应多个账户，请补充媒体');
+      if (!idFormat.test(campaign)) errors.push('广告 ID 须为 1 至 40 位英文字母、数字、下划线或短横线');
+      if (controls.test(cells[mapping[4]]) || !name || name.length > 80) errors.push('广告名称应为 1 至 80 个字符，不能含换行等控制字符');
+      const spend = amount(cost, true), impressions = amount(views), clicks = amount(hits), conversions = amount(goals);
+      if (spend === null) errors.push('消耗应为 0 至 10 亿元，最多两位小数');
+      const invalid = ['曝光量', '点击量', '转化量'].filter((_, i) => [impressions, clicks, conversions][i] === null);
+      if (invalid.length) errors.push(invalid.join('、') + '应为 0 至 100 亿的整数');
+      if (clicks !== null && impressions !== null && clicks > impressions) errors.push('点击量不能超过曝光量');
+      const row = { date, account: accounts[0]?.id, campaign, name, spend, impressions, clicks, conversions };
+      const unique = key(row);
+      if (date && accounts.length === 1 && idFormat.test(campaign)) {
+        if (seen.has(unique)) errors.push(`与第 ${seen.get(unique)} 行的日期、账户和广告 ID 重复`);
+        else seen.set(unique, line);
+      }
+      if (errors.length) issues.push([line, errors.join('；')]);
+      else {
+        const update = known.has(unique);
+        if (update) updated++;
+        cents += Math.round(spend * 100);
+        valid.push({ row, update, account: accounts[0] });
+      }
+    }
+    return { issues, valid, updated, cents };
+  }
+
+  function button(act, label, styles = '', disabled = false) {
+    return `<button type="button" class="btn ${styles}" data-act="imp-${act}"${disabled ? ' disabled' : ''}>${label}</button>`;
+  }
+  const icon = (path, size = 17) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="${path}"/></svg>`;
+  const downloadIcon = icon('M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5');
+  const uploadIcon = icon('M12 16V3M7 8l5-5 5 5M4 14v6h16v-6', 26);
+  function intake(ctx) {
+    const { paste, loading, error } = state;
+    const { esc, data } = ctx;
+    const noAccount = !data.accounts.length;
+    const template = button('template', downloadIcon + '下载模板', 'sm', noAccount || loading);
+    const methods = paste === null ? `
+      <div class="pci-upload">
+        <span class="pci-icon">${uploadIcon}</span>
+        <h3>选择媒体导出的日报</h3>
+        <p class="muted">支持 UTF-8 编码的 CSV 文件，每次最多 1,000 条</p>
+        <div class="row">${button('pick', '选择 CSV 文件', 'primary')}${button('paste', '粘贴数据')}</div>
+      </div>` : `
+      <div class="pci-paste">
+        <label for="pci-text">复制表格数据时请包含表头，可用制表符或英文逗号分隔。</label>
+        <textarea id="pci-text" rows="6" spellcheck="false" placeholder="在这里粘贴表头和日报数据">${esc(paste)}</textarea>
+        <div class="row">${button('check', '校验并预览', 'primary')}${button('cancel', '取消')}</div>
+      </div>`;
+    return `<section class="card pad stack">
+      <div class="between"><h2>导入投放日报</h2>${template}</div>
+      ${noAccount ? `<div class="note warn between">请先添加媒体账户，再导入日报。${button('accounts', '前往客户与账户', 'sm')}</div>` :
+        loading ? '<p class="pci-upload" role="status">正在读取文件…</p>' : `
+        <div class="pci-inputs">
+          ${methods}
+          <div class="pci-guide">
+            <h3>填写规则</h3>
+            <ol>
+              <li>模板已填入现有账户，请删除本次不用的账户行。${data.accounts.length > maxRows ? '超过 1,000 条请分批导入。' : ''}</li>
+              <li>将账户 ID 和广告 ID 设为文本，保留前导零和长数字。</li>
+              <li>消耗按元填写，最多两位小数。曝光、点击和转化填非负整数。</li>
+              <li>日期、账户和广告 ID 相同的记录将更新。单次导入内不能重复。</li>
+            </ol>
+          </div>
+        </div>`}
+      ${error ? `<p class="pci-error" role="alert">${esc(error)}</p>` : ''}
+    </section>`;
+  }
+  function mappingPanel(ctx, source, problem) {
+    const columns = source.head.map((head, i) => `${i + 1} · ${ctx.esc(head || '无列名')}`);
+    const picks = fields.map(([key, label], i) => {
+      const selected = source.mapping[i];
+      return `<label>${label}${key === 'media' ? '（可选）' : ''}
+        <select data-pci-column="${i}"${state.sending ? ' disabled' : ''}>
+          ${selected === -2 ? '<option value="-2" selected disabled>匹配到多列，请选择</option>' : ''}
+          <option value="-1"${selected === -1 ? ' selected' : ''}>${key === 'media' ? '按账户 ID 识别' : '请选择'}</option>
+          ${columns.map((text, n) => `<option value="${n}"${selected === n ? ' selected' : ''}>${text}</option>`).join('')}
+        </select></label>`;
+    });
+    return `<details class="pci-map"${problem || source.open ? ' open' : ''}>
+      <summary>核对字段匹配</summary>
+      <div class="pci-columns">${picks.join('')}</div>
+    </details>${problem ? `<p class="note warn" role="alert">${problem}</p>` : ''}`;
+  }
+  function paginator(which, length) {
+    if (length <= pageSize) return '';
+    const n = state[which], pages = Math.ceil(length / pageSize);
+    return `<div class="row pci-pages">${button(which + '-prev', '上一页', 'sm', !n)}
+      <span class="small muted">第 ${n + 1} / ${pages} 页</span>
+      ${button(which + '-next', '下一页', 'sm', n + 1 >= pages)}</div>`;
+  }
+  const visible = (list, n) => list.slice(n * pageSize, (n + 1) * pageSize);
+  function table(labels, rows, style) {
+    return `<div class="pci-table ${style}"><table><thead><tr>${labels.map(s => `<th scope="col">${s}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(row => `<tr>${row.map((cell, i) => `<td data-label="${labels[i]}">${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  function results(ctx, result) {
+    const { problem, issues, valid, updated, cents } = result;
+    const { esc } = ctx;
+    if (problem) return '';
+    if (issues.length) return `
+      <div class="pci-error" role="alert">
+        <div class="between"><strong>${issues.length} 行有误，修正后才能整批导入</strong>
+          ${button('errors', downloadIcon + '下载错误清单', 'sm')}</div>
+        <ul>${visible(issues, state.index).map(([line, message]) => `<li><b>第 ${line} 行</b>　${esc(message)}</li>`).join('')}</ul>
+      </div>${paginator('index', issues.length)}`;
+    const money = n => n.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `
+      <div class="pci-summary" role="status">
+        <span>共 <b>${valid.length}</b> 条</span>
+        <span>新增 <b>${valid.length - updated}</b> 条</span>
+        <span>更新 <b>${updated}</b> 条</span>
+        <span>消耗合计 <b>¥${money(cents / 100)}</b></span>
+      </div>
+      <div class="between pci-confirm">
+        <p>${updated ? `确认后将覆盖 ${updated} 条已有日报的广告名称和指标。数据不会累加。` : '确认后可在投放分析查看数据。'}</p>
+        ${button('submit', state.sending ? '正在导入…' : '确认导入', 'primary', state.sending)}
+      </div>
+      ${table(['操作', '日期', '媒体账户', '广告', '消耗（元）', '曝光量', '点击量', '转化量'], visible(valid, state.index).map(({ row, update, account }) => [
+        `<span class="pci-badge ${update ? 'pci-update' : ''}">${update ? '更新' : '新增'}</span>`, esc(row.date),
+        `${esc(account.name)}<small>${esc(account.media)} · ${esc(account.code)}</small>`,
+        `${esc(row.name)}<small>${esc(row.campaign)}</small>`, money(row.spend),
+        ...[row.impressions, row.clicks, row.conversions].map(n => n.toLocaleString('zh-CN'))
+      ]), 'pci-data')}
+      ${paginator('index', valid.length)}`;
+  }
+  function preview(ctx) {
+    const { source, sending } = state;
+    const result = validate(ctx, source);
+    return `<section class="card pad stack">
+      <div class="between">
+        <div class="pci-file"><h2>校验与预览</h2><p class="small muted">${ctx.esc(source.file)} · ${source.rows.length} 条数据</p></div>
+        <div class="row">
+          ${state.paste !== null ? button('edit', '修改数据', 'sm', sending) : button('pick', '更换文件', 'sm', sending)}
+          ${button('cancel', '取消导入', 'sm', sending)}
+        </div>
+      </div>
+      ${mappingPanel(ctx, source, result.problem)}
+      ${results(ctx, result)}
+    </section>`;
+  }
+  function history(ctx) {
+    const { esc } = ctx, records = ctx.data.imports;
+    const timestamp = s => new Date(s).toLocaleString('zh-CN', {
+      timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+    }).replaceAll('/', '-');
+    return `<section class="card pad stack">
+      <div class="between"><h2>导入记录</h2><span class="muted small">共 ${records.length} 次</span></div>
+      ${records.length ? table(['导入时间', '文件名称', '操作人', '新增条数', '更新条数'], visible(records, state.history).map(item => [
+        esc(timestamp(item.at)), esc(item.file), esc(item.by), esc(String(item.added)), esc(String(item.updated))
+      ]), 'pci-history') : '<p class="muted pci-empty">暂无导入记录</p>'}
+      ${paginator('history', records.length)}
+    </section>`;
+  }
+  function page(ctx) {
+    return `<div class="pci-root stack">
+      ${operator(ctx) ? `<input type="file" id="pci-file" accept=".csv,text/csv" hidden>${state.source ? preview(ctx) : intake(ctx)}` :
+        '<p class="note">当前账号可查看导入记录。导入日报请联系运营人员。</p>'}
+      ${history(ctx)}
+    </div>`;
+  }
+
+  function load(ctx, file, text) {
+    state.source = null;
+    state.loading = false;
+    state.index = 0;
+    state.error = '';
+    try { state.source = { file, ...parse(text) }; }
+    catch (err) { state.error = err.message; }
+    ctx.render();
+  }
+  async function change(ctx, el) {
+    if (!operator(ctx) || state.sending || state.loading || !ctx.data.accounts.length) return;
+    if (el.id === 'pci-text') { state.paste = el.value; return; }
+    if (el.dataset.pciColumn !== undefined && state.source) {
+      state.source.mapping[+el.dataset.pciColumn] = +el.value;
+      state.source.open = true;
+      state.index = 0;
+      ctx.render();
+      return;
+    }
+    if (el.id !== 'pci-file' || !el.files?.length) return;
+    const file = el.files[0], current = state;
+    state.source = state.paste = null;
+    state.error = '';
+    if (!/\.csv$/i.test(file.name)) state.error = '请选择 CSV 文件。如使用电子表格，请另存为 CSV UTF-8 格式。';
+    else if (file.name.length > 120 || controls.test(file.name)) state.error = '请将文件名缩短到 120 个字符以内，并去掉换行或制表符。';
+    if (state.error) { ctx.render(); return; }
+    state.loading = true;
+    ctx.render();
+    let text;
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer()); }
+    catch {
+      if (current !== state) return;
+      state.loading = false;
+      state.error = '文件读取失败，请检查文件是否可用，并另存为 UTF-8 编码的 CSV 文件。';
+      ctx.render();
+      return;
+    }
+    if (current === state) load(ctx, file.name, text);
+  }
+  async function click(ctx, act) {
+    if (state.loading || state.sending) return;
+    if (act === 'imp-history-prev' || act === 'imp-history-next') {
+      const next = state.history + (act.endsWith('next') ? 1 : -1);
+      if (next >= 0 && next * pageSize < ctx.data.imports.length) {
+        const area = document.getElementById('pci-text');
+        if (area) state.paste = area.value;
+        state.history = next;
+        ctx.render();
+      }
+      return;
+    }
+    if (!operator(ctx)) return;
+    if (act === 'imp-accounts') { ctx.go('accounts'); return; }
+    if (!ctx.data.accounts.length) return;
+    if (act === 'imp-template') {
+      ctx.download('品创投放日报模板.csv', [fields.map(f => f[1]), ...ctx.data.accounts.map(a => [
+        ctx.today, a.media, a.code, '', '', '', '', '', ''
+      ])]);
+      return;
+    }
+    if (act === 'imp-pick') { document.getElementById('pci-file')?.click(); return; }
+    if (act === 'imp-cancel') { reset(); ctx.render(); return; }
+    if (act === 'imp-paste' || act === 'imp-edit') {
+      state.paste ??= '';
+      state.error = '';
+      state.source = null;
+      ctx.render();
+      document.getElementById('pci-text')?.focus();
+      return;
+    }
+    if (act === 'imp-check') {
+      state.paste = document.getElementById('pci-text')?.value || '';
+      load(ctx, '粘贴数据.csv', state.paste);
+      return;
+    }
+    if (!state.source) return;
+    const { valid, issues, problem } = validate(ctx, state.source);
+    if (problem) return;
+    if (act === 'imp-index-prev' || act === 'imp-index-next') {
+      const next = state.index + (act.endsWith('next') ? 1 : -1);
+      if (next >= 0 && next * pageSize < (issues.length || valid.length)) {
+        state.index = next;
+        ctx.render();
+      }
+    }
+    if (act === 'imp-errors' && issues.length) ctx.download('日报导入错误清单.csv', [['原始行号', '错误说明'], ...issues]);
+    if (act !== 'imp-submit' || issues.length || !valid.length) return;
+    const current = state;
+    state.sending = true;
+    ctx.render();
+    let success = false;
+    try { success = await ctx.send({ type: 'import', file: state.source.file, rows: valid.map(v => v.row) }); }
+    catch { if (current === state) ctx.toast('导入请求失败，请检查网络后重试。'); }
+    if (current !== state) return;
+    state.sending = false;
+    if (success) {
+      reset();
+      ctx.go('insights');
+      ctx.toast(`已导入 ${valid.length} 条日报`);
+    } else ctx.render();
+  }
+  return { page, click, change, reset };
+})();
+const PcTrend = (() => {
+  const metrics = {
+    spend:       { name: '消耗', money: true },
+    impressions: { name: '曝光' },
+    clicks:      { name: '点击' },
+    conversions: { name: '转化' },
+    cpa:         { name: '单次转化成本', money: true },
+    ctr:         { name: '点击率', percent: true }
+  };
+  const colors = ['#295ff5', '#10ab91'];
+  const lastChoice = ['spend', 'conversions'];
+  const money = new Intl.NumberFormat('zh-CN', { style: 'currency', currency: 'CNY' });
+  const count = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 0 });
+  const format = (metric, v) => {
+    if (v == null) return '—';
+    if (metric.money) return money.format(v);
+    if (metric.percent) return v > 0 && v < .01 ? '&lt;0.01%' : v.toFixed(2) + '%';
+    return count.format(v);
+  };
+  const label = key => metrics[key].name + (metrics[key].money ? ' (元)' : '');
+  const nonnegative = v => Number.isFinite(+v) && +v > 0 ? +v : 0;
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  let serial = 0;
+
+  function view(days = []) {
+    // Store the filtered data with its own view so repeated renders never share a stale series.
+    const rows = days.filter(d => d && /^\d{4}-\d{2}-\d{2}$/.test(d.date)).map(d => ({
+      date: String(d.date), spend: nonnegative(d.spend), impressions: nonnegative(d.impressions),
+      clicks: nonnegative(d.clicks), conversions: nonnegative(d.conversions)
+    }));
+    const keys = lastChoice.map((key, axis) => `
+      <label class="pct-key">
+        <svg class="pct-marker" viewBox="0 0 18 10" fill="white" stroke="${colors[axis]}" stroke-width="2" aria-hidden="true">
+          <path d="M0 5h18"/><circle cx="9" cy="5" r="3"/>
+        </svg>
+        <span aria-hidden="true">${label(key)}</span>
+        <select aria-label="${axis ? '右' : '左'}轴指标">
+          ${Object.keys(metrics).map(k => `<option value="${k}"${k === key ? ' selected' : ''}>${label(k)}</option>`).join('')}
+        </select>
+      </label>`).join('');
+    return `<div class="pct-chart" data-pct-days='${JSON.stringify(rows)}'>
+      <div class="pct-keys">${keys}</div>
+      <div class="pct-plot" role="slider" tabindex="0" aria-label="按日期查看投放指标" aria-valuemin="1" hidden>
+        <svg class="pct-svg" aria-hidden="true"></svg>
+        <div class="pct-tip" aria-hidden="true" hidden></div>
+      </div>
+      <div class="pct-empty" role="status" hidden>
+        <svg width="60" height="44" viewBox="0 0 60 44" fill="none" aria-hidden="true">
+          <rect x="6" y="3" width="48" height="35" rx="6" fill="#f4f7fc" stroke="#d9e3f2"/>
+          <path d="M14 29h32M14 20h32M14 11h32" stroke="#d4e0f4" stroke-dasharray="3 3"/>
+          <circle cx="40" cy="25" r="9" stroke="#92add7" stroke-width="2.5" fill="#eaf2ff"/>
+          <path d="M47 32l8 8M37 25h6" stroke="#92add7" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span></span>
+      </div>
+    </div>`;
+  }
+
+  // Both scales have four intervals and a shared zero. Count axes only use whole ticks.
+  function scale(values, metric) {
+    const peak = Math.max(0, ...values);
+    const floor = metric.money ? .01 : metric.percent ? 0 : 1;
+    const raw = peak ? Math.max(floor, peak / 4) : 1;
+    const unit = 10 ** Math.floor(Math.log10(raw));
+    const multiple = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]
+      .find(n => n * unit >= raw * (1 - 1e-10));
+    let step = (multiple || 10) * unit;
+    if (floor) step = Math.ceil(step / floor - 1e-9) * floor;
+    const top = step * 4;
+    const factor = top >= 1e8 ? 1e8 : top >= 1e4 ? 1e4 : 1;
+    const suffix = (factor === 1e8 ? '亿' : factor === 1e4 ? '万' : '') + (metric.percent ? '%' : '');
+    const ticks = Array.from({length: 5}, (_, i) => {
+      const v = +(i * step / factor).toPrecision(6);
+      return v.toLocaleString('zh-CN', { maximumFractionDigits: 12 }) + (v || metric.percent ? suffix : '');
+    });
+    const width = Math.max(...ticks.map(s => s.replace(/[万亿%]/g, '00').length));
+    return {top, ticks, padding: Math.max(23, width * 7 + 10)};
+  }
+
+  // Shape-preserving interpolation. Local extrema stay on the original daily samples.
+  function line(points) {
+    const slopes = points.slice(1).map((p,i) => p.y - points[i].y);
+    const tangents = points.map((p,i) => {
+      const a = slopes[i-1], b = slopes[i];
+      if (i === 0) return b;
+      if (i === slopes.length) return a;
+      return a * b <= 0 ? 0 : 2 * a * b / (a + b);
+    });
+    return points.map(({x,y},i) => {
+      if (!i) return `M${x},${y}`;
+      const prev = points[i-1], gap = (x - prev.x) / 3;
+      if (gap < 3) return `L${x},${y}`;
+      return `C${prev.x + gap},${prev.y + tangents[i-1]/3} ${x - gap},${y - tangents[i]/3} ${x},${y}`;
+    }).join('');
+  }
+
+  function setup(root) {
+    const rows = JSON.parse(root.dataset.pctDays);
+    delete root.dataset.pctDays;
+    const hasData = rows.some(d => d.spend || d.clicks || d.conversions || d.impressions);
+    for (const d of rows) {
+      d.cpa = d.conversions ? d.spend / d.conversions : null;
+      d.ctr = d.impressions ? d.clicks * 100 / d.impressions : null;
+    }
+    const plot = root.querySelector('.pct-plot');
+    const svg = plot.querySelector('.pct-svg');
+    const tip = plot.querySelector('.pct-tip');
+    const empty = root.querySelector('.pct-empty');
+    const keys = [...root.querySelectorAll('.pct-key select')];
+    const selected = keys.map(el => el.value);
+    const gradient = 'pct-area-' + (++serial);
+    const last = rows.length - 1;
+    const top = 18, bottom = 172;
+    let width, left, right, series, guide, position = 0;
+
+    function hide() {
+      tip.hidden = true;
+      if (guide) guide.setAttribute('hidden', '');
+    }
+
+    function coincident(i) {
+      const a = series[0][i].y, b = series[1][i].y;
+      return a != null && b != null && Math.abs(a-b) < .5;
+    }
+
+    function detail(index, visible = true) {
+      if (plot.hidden || !guide) return;
+      position = clamp(index, 0, last);
+      const row = rows[position];
+      const date = row.date + ' 周' + '日一二三四五六'[new Date(row.date + 'T00:00:00Z').getUTCDay()];
+      const values = selected.map(k => format(metrics[k], row[k]));
+      plot.setAttribute('aria-valuenow', position + 1);
+      plot.setAttribute('aria-valuetext', [date, ...selected.map((k,i) => metrics[k].name + ' ' + values[i].replace('&lt;', '小于'))].join('，'));
+      if (!visible) return;
+      const x = series[0][position].x;
+      const dots = series.map((points,i) => {
+        const {y} = points[position];
+        return y == null ? '' : `<circle cx="${x}" cy="${y}" r="7" fill="${colors[i]}" fill-opacity=".14"/>
+          <circle cx="${x}" cy="${y}" r="${!i && coincident(position) ? 7 : 4}" fill="${colors[i]}" stroke="white" stroke-width="1.8"/>`;
+      });
+      guide.innerHTML = `<path d="M${x} ${top}V${bottom}" stroke="#8a9bb3" stroke-dasharray="4 3"/>${dots.join('')}`;
+      guide.removeAttribute('hidden');
+      tip.innerHTML = date + selected.map((k,i) => `<div class="pct-tip-row">
+        <i class="pct-dot" style="background:${colors[i]}"></i><span>${metrics[k].name}</span><b>${values[i]}</b>
+      </div>`).join('');
+      tip.hidden = false;
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      const side = x + w + 16 < width || x < width / 2 ? x + 14 : x - w - 14;
+      const y = series.map(s => s[position].y).filter(n => n != null);
+      const above = !y.length || Math.min(...y) > bottom - Math.max(...y) + top;
+      tip.style.left = clamp(side, 2, width - w - 2) + 'px';
+      tip.style.top = (above ? top : Math.max(2, bottom - h)) + 'px';
+    }
+
+    function draw() {
+      const visible = !tip.hidden;
+      hide();
+      const data = selected.map(k => rows.map(d => d[k]));
+      plot.hidden = !hasData || data.every(values => values.every(v => v == null));
+      empty.hidden = !plot.hidden;
+      if (plot.hidden) {
+        empty.querySelector('span').textContent = hasData ? '所选指标暂无可计算的数据' : '所选时段暂无投放数据';
+        return;
+      }
+      width = plot.clientWidth;
+      if (!width) return;
+      const axes = data.map((values,i) => scale(values, metrics[selected[i]]));
+      left = axes[0].padding;
+      right = width - axes[1].padding;
+      const step = (right - left) / (last || 1);
+      const x = i => last ? left + i * step : (left + right) / 2;
+      const y = f => bottom - f * (bottom - top);
+      const parts = [`<defs>
+        <linearGradient id="${gradient}" x1="0" x2="0" y1="${top}" y2="${bottom}" gradientUnits="userSpaceOnUse">
+          <stop stop-color="${colors[0]}" stop-opacity=".16"/>
+          <stop offset="1" stop-color="${colors[0]}" stop-opacity=".012"/>
+        </linearGradient></defs>`];
+      for (let i = 0; i <= 4; i++) {
+        const level = y(i / 4);
+        parts.push(`<path d="M${left} ${level}H${right}" stroke="${i ? '#e4eaf2' : '#d9e1ed'}" ${i ? 'stroke-dasharray="3 4"' : ''}/>
+          <text x="${left-9}" y="${level+4}" text-anchor="end">${axes[0].ticks[i]}</text>
+          <text x="${right+9}" y="${level+4}">${axes[1].ticks[i]}</text>`);
+      }
+      let intervals = Math.min(last, Math.max(1, Math.floor((right - left) / (width < 480 ? 49 : 66))));
+      while (intervals > 1 && Math.floor(last / intervals) * step < 44) intervals--;
+      for (let i = 0; i <= intervals; i++) {
+        const index = Math.round(i * last / (intervals || 1));
+        parts.push(`<text x="${x(index)}" y="194" text-anchor="middle">${rows[index].date.slice(5)}</text>`);
+      }
+      series = data.map((values,i) => values.map((v,j) => ({index: j, x: x(j), y: v == null ? null : y(v / axes[i].top)})));
+      series.forEach((points,i) => {
+        // An undefined rate is a gap, including when the missing date is between valid samples.
+        let run = [];
+        for (const point of [...points, null]) {
+          if (point && point.y != null) { run.push(point); continue; }
+          if (!run.length) continue;
+          const path = line(run);
+          if (!i && run.length > 1) {
+            parts.push(`<path d="${path}V${bottom}H${run[0].x}Z" fill="url(#${gradient})"/>`);
+          }
+          const overlap = i && run.every(p => coincident(p.index));
+          parts.push(`<path d="${path}" stroke="${colors[i]}" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round" ${overlap ? 'stroke-dasharray="5 8"' : ''}/>`);
+          if (run.length === 1 || (step >= 22 && last < 15)) {
+            for (const p of run) {
+              const radius = (run.length === 1 ? 4 : 2.8) + (!i && coincident(p.index) ? 3 : 0);
+              parts.push(`<circle cx="${p.x}" cy="${p.y}" r="${radius}" fill="white" stroke="${colors[i]}" stroke-width="2"/>`);
+            }
+          }
+          run = [];
+        }
+      });
+      svg.setAttribute('viewBox', `0 0 ${width} 200`);
+      svg.innerHTML = parts.join('') + '<g class="pct-guide" hidden></g>';
+      guide = svg.querySelector('.pct-guide');
+      plot.setAttribute('aria-valuemax', rows.length);
+      detail(position, visible);
+    }
+
+    keys.forEach((el, i) => el.addEventListener('change', () => {
+      if (el.value === selected[1-i]) selected[1-i] = selected[i];
+      selected[i] = el.value;
+      keys.forEach((key,j) => {
+        key.value = lastChoice[j] = selected[j];
+        key.previousElementSibling.textContent = label(selected[j]);
+      });
+      hide();
+      draw();
+    }));
+
+    function inspect(event) {
+      const rect = plot.getBoundingClientRect();
+      const local = (event.clientX - rect.left) * width / rect.width;
+      const index = clamp(Math.round((local - left) * last / (right - left)), 0, last);
+      if (tip.hidden || index !== position) detail(index);
+    }
+    plot.addEventListener('pointerdown', e => {
+      plot.focus({preventScroll: true});
+      inspect(e);
+    });
+    plot.addEventListener('pointermove', inspect);
+    plot.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
+    plot.addEventListener('pointercancel', hide);
+    plot.addEventListener('focus', () => detail(position));
+    plot.addEventListener('blur', hide);
+    plot.addEventListener('keydown', e => {
+      const seek = {ArrowRight: position+1, ArrowUp: position+1, ArrowLeft: position-1, ArrowDown: position-1,
+        PageUp: position+7, PageDown: position-7, Home: 0, End: last, Enter: position, ' ': position};
+      if (e.key === 'Escape') hide();
+      else if (Object.hasOwn(seek, e.key)) detail(seek[e.key]);
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+    });
+    draw();
+    const observer = new ResizeObserver(() => {
+      if (!root.isConnected) observer.disconnect();
+      else if (!plot.hidden && plot.clientWidth !== width) draw();
+    });
+    observer.observe(root);
+  }
+
+  function mount() {
+    document.querySelectorAll('.pct-chart[data-pct-days]').forEach(setup);
+  }
+  return { view, mount };
+})();
+const team=document.querySelector('meta[name="pc-mode"]').content==='team';
+const pages={desk:'运营工作台',accounts:'客户与账户',budget:'预算监控',approve:'调额审批',insights:'投放分析',imports:'数据导入',audit:'操作审计',risks:'异常跟进'};
+const icons={desk:'M3 3h7v8H3zM14 3h7v5h-7zM3 15h7v6H3zM14 12h7v9h-7z',accounts:'M16 21v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2M9.5 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M16 3.5a4 4 0 0 1 0 7.3M17 14a5 5 0 0 1 4 5v2',budget:'M20 9V6H5a2 2 0 0 1 0-4h12v4M3 4v14a2 2 0 0 0 2 2h15v-5M21 10h-5a2.5 2.5 0 0 0 0 5h5z',approve:'M9 5H5v16h14V5h-4M9 3h6v4H9zM8.5 13l2.5 2.5 5-5',risks:'M12 3a6.5 6.5 0 0 0-6.5 6.5c0 6-2.5 6-2.5 8h18c0-2-2.5-2-2.5-8A6.5 6.5 0 0 0 12 3M10 21h4',insights:'M3 3v18h18M7 16l4-6 4 3 6-9M16 4h5v5',imports:'M4 16v4h16v-4M12 16V3M6.5 8.5L12 3l5.5 5.5',audit:'M3 12a9 9 0 1 1 2.6 6.4M3 5v7h6m3-5v5l4 2',download:'M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5',calendar:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16',more:'M6 9l6 6 6-6',plus:'M5 12h14M12 5v14',search:'M17 17l4 4M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15',help:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M9 9a3 3 0 1 1 5 2c-1 1-2 1.4-2 3m0 3h.01',lab:'M4 4h16v13H4zM9 21h6m-3-4v4m-2-13 4 2.5-4 2.5z',refresh:'M21 11a9 9 0 0 0-16-5L3 9M3 4v5h5m-5 4a9 9 0 0 0 16 5l2-3m0 5v-5h-5'};
+Object.assign(pathIcons,icons);
+const roles={operator:'运营人员',reviewer:'审批人',viewer:'只读成员'},demos={operator:'zy',reviewer:'许宁',viewer:'周然'};
+const handles=p=>Object.hasOwn(pages,p);
+const btn=(op,label,style='',id='',extra='')=>button('pc-'+op,label,style,id,extra);
+const compact=(op,label,id)=>btn(op,label,'ghost sm',id);
+const fmt=(n,d=0)=>n==null?'—':Number(n).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const yuan=n=>n==null?'—':'¥'+fmt(n,2),cost=n=>n==null?'—':'¥'+fmt(n,n%1?2:0);
+const stamp=v=>new Date(new Date(v).getTime()+28800000).toISOString().slice(0,16).replace('T',' ');
+const day=()=>stamp(Date.now()).slice(0,10),shift=(s,n)=>new Date(Date.parse(s)+86400000*n).toISOString().slice(0,10);
+const dateN=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000)+1;
+let today=day(),mode='sample',data=fresh(),user=null,version=0,busy=false,loading=team,networkError='',loginError='',current='',pageNo=1,query='',status='',group='campaign',sortKey='spend',asc=false,mark='',seenAt='',custom=false;
+const resetRange=()=>({client:'',media:'',account:'',from:shift(today,-6),to:today});
+let f=resetRange();
+const opts=(list,val)=>list.map(([k,v])=>`<option value="${esc(k)}" ${String(k)===String(val)?'selected':''}>${esc(v)}</option>`).join('');
+const ctx=()=>({data,user,today,esc,toast,render,go,send,download});
+function seed(){
+ const d=fresh(),op={name:'zy',role:'operator'};
+ const list=[
+  ['山野户外','徒步招募 · 华东','巨量引擎',2210,52,.966],
+  ['山野户外','周末营 · 朋友圈','腾讯广告',1750,60,.714],
+  ['澄木家居','全屋定制 · 华南','巨量引擎',1970,88,.803],
+  ['光桥教育','春季课程咨询','腾讯广告',1480,72,.64],
+  ['澄木家居','设计预约 · 朋友圈','腾讯广告',1260,86,1.046],
+  ['光桥教育','公开课预约','巨量引擎',830,65,.484]
+ ];
+ const when=n=>new Date(Date.now()-n*60000).toISOString(),rows=[];
+ list.forEach(([client,name,media,base,target,usage],i)=>{
+  const batch=[];
+  for(let j=59;j>=0;j--){
+   if(i===5&&j<2)continue;
+   const date=shift(today,-j);
+   for(let k=0;k<2;k++){
+    const factor=(.93+.17*Math.sin((j+i)*1.6)+.11*Math.cos(j*4.1)+.19*Math.sin(j*.58+2)-j*.002)*(k?.39:.61);
+    const spend=+(base*factor).toFixed(2),clicks=Math.round(spend/(.9+i*.21+.08*Math.sin(j))),impressions=Math.round(clicks/(.022+.008*Math.sin(i+j)));
+    const conversions=Math.round(spend/(target*(.9+.12*Math.sin(j*.43+i)+(i===3?.57:0))));
+    batch.push({date,spend,clicks,impressions,conversions,campaign:String(87004123+i*26+k),name:name+(k?' · 兴趣人群':' · 同城拓展')})
+   }
+  }
+  const used=batch.filter(x=>x.date.slice(0,7)===today.slice(0,7)).reduce((s,x)=>s+x.spend,0);
+  apply(d,{type:'account',name,client,media,code:String(182390101+i*8372),cap:Math.max(500,Math.round((used||base*30)/usage/50)*50),target,owner:'zy'},op,when(60-i));
+  batch.forEach(x=>rows.push({...x,account:d.accounts[i].id}))
+ });
+ apply(d,{type:'import',file:'跨媒体投放日报.csv',rows},op,when(18));
+ for(const [i,reason] of [[0,'周末活动报名量上升，补充本月可用额度。'],[4,'本月已超预算，补充设计方案预约渠道额度。']]){
+  const a=d.accounts[i];apply(d,{type:'budget',account:a.id,cap:a.cap+5000,reason},op,when(14-i))
+ }
+ for(const i of [2,3,1]){
+  const a=d.accounts[i];
+  apply(d,{type:'plan',account:a.id,amount:Math.round(a.cap*.66),title:a.name+' · 本月拓展',start:today.slice(0,7)+'-01',end:today,goal:'向同城兴趣人群投放，收集有效预约。'},op,when(9-i));
+  const id=d.plans[0].id;
+  if(i!==1)apply(d,{type:'planDecision',id,approve:true,comment:'按月度推广方案执行。'},{name:'许宁',role:'reviewer'},when(5-i));
+  if(i===2)apply(d,{type:'linkAd',id,campaign:String(87004123+i*26)},op,when(2))
+ }
+ return d
+}
+const storageKey=()=>`pinchuang.ops.3.${mode}`;
+function loadLocal(){
+ today=day();
+ try{mode=localStorage.getItem('pinchuang.mode')==='empty'?'empty':'sample'}catch{}
+ let obj;
+ try{obj=JSON.parse(localStorage.getItem(storageKey()))}catch{}
+ if(!obj){
+  obj={version:0,data:mode==='sample'?seed():fresh()};
+  try{localStorage.setItem(storageKey(),JSON.stringify(obj))}catch{networkError='浏览器未允许本机保存。'}
+ }
+ data=obj.data;version=obj.version;
+ if(!user)user={role:'operator',name:'zy'};
+ seenAt=stamp(Date.now())
+}
+async function request(path,payload){
+ const r=await fetch('/api/'+path,{method:payload?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:payload?JSON.stringify(payload):undefined});
+ let v;try{v=await r.json()}catch{throw Error('服务响应异常，请重新连接')}
+ if(!r.ok)throw Object.assign(new Error(v?.error||'操作未完成，请重试'),{status:r.status});
+ return v
+}
+function assign(v){
+ if(!v?.user||!v?.data)throw Error('请连接团队服务');
+ ({user,version,data}=v);today=day();seenAt=stamp(Date.now());networkError='';loginError=''
+}
+function drop(){
+ if(modal.open)modal.close();PcImport.reset();data=fresh();user=null;version=0;f=resetRange();current='';networkError='';loginError='';
+}
+async function reload(){
+ if(busy)return;
+ busy=true;
+ try{
+  const last=today;
+  if(team)assign(await request('state'));else loadLocal();
+  if(last!==today&&f.to===last){f.from=shift(today,1-dateN(f.from,f.to));f.to=today}
+ }catch(e){
+  if(e.status===401)drop();else networkError='无法连接团队服务，请检查网络后刷新。'
+ }finally{busy=false;loading=false;render()}
+}
+function err(msg){
+ const node=$('pc-err');if(node){node.textContent=msg;node.hidden=false;node.scrollIntoView({block:'nearest'})}else toast(msg)
+}
+async function send(action){
+ if(busy||!user)return false;
+ busy=true;
+ try{
+  if(team)assign(await request('action',{version,action}));
+  else{
+   const stored=JSON.parse(localStorage.getItem(storageKey()));
+   if(stored&&version!==stored.version)throw Object.assign(Error('其他窗口修改了数据'),{status:409});
+   const updated=structuredClone(data);apply(updated,action,user,new Date().toISOString());
+   localStorage.setItem(storageKey(),JSON.stringify({data:updated,version:version+1}));
+   data=updated;version++;seenAt=stamp(Date.now())
+  }
+  if(action.type==='import'){
+   const dates=action.rows.map(r=>r.date).sort();
+   const to=dates.at(-1),from=dates[0]<shift(to,-89)?shift(to,-89):dates[0];
+   f={...resetRange(),from,to};group='detail'
+  }
+  return true
+ }catch(e){
+  if(team&&e.status===401){drop();render();return false}
+  if(e.status===409){if(modal.open)modal.close();busy=false;await reload();toast('数据已变更，已刷新。请核对后重试。');return false}
+  err(e.name==='QuotaExceededError'?'本机存储已满，本次未保存。':e.message==='Failed to fetch'?'无法确认结果，请刷新并核对操作审计。':e.message);return false
+ }finally{busy=false}
+}
+function download(filename,rows){
+ const line=rows.map(r=>r.map(v=>{
+  let s=String(v??'');if(typeof v==='string'&&(/^[\s\uFEFF]*[=+@-]/.test(s)||/^[\n\t\r]/.test(s)))s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"'
+ }).join(',')).join('\r\n');
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+line],{type:'text/csv;charset=utf-8;'}));
+ a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)
+}
+const stats=['spend','impressions','clicks','conversions'],labels={spend:'消耗',impressions:'曝光量',clicks:'点击量',conversions:'转化量',cpa:'转化成本',ctr:'点击率',cvr:'转化率'};
+function sum(rows){
+ const v={spend:0,impressions:0,clicks:0,conversions:0};
+ for(const r of rows){for(const k of stats)v[k]+=k==='spend'?Math.round(r[k]*100):r[k]}
+ v.spend/=100;
+ return {...v,cpa:v.conversions?v.spend/v.conversions:null,ctr:v.impressions?v.clicks/v.impressions*100:null,cvr:v.clicks?v.conversions/v.clicks*100:null}
+}
+function daily(rows,start,end){
+ const map=aggregate(rows,r=>r.date);
+ return Array.from({length:dateN(start,end)},(_,i)=>{const date=shift(start,i);return {date,...sum(map.get(date)||[])}})
+}
+function aggregate(rows,key){
+ const map=new Map();for(const r of rows){const k=key(r);if(!map.has(k))map.set(k,[]);map.get(k).push(r)}return map
+}
+const within=(rows,from,to)=>rows.filter(r=>r.date>=from&&r.date<=to);
+const findA=id=>data.accounts.find(a=>a.id===id);
+const pending=id=>data.requests.find(r=>r.account===id&&r.status==='pending');
+const isOp=()=>user.role==='operator';
+const currentMonth=()=>today.slice(0,7)+'-01';
+const searchHit=(...terms)=>!query||terms.join(' ').toLowerCase().includes(query.trim().toLowerCase());
+const accountFilter=a=>(!f.client||a.client===f.client)&&(!f.media||a.media===f.media);
+function scope(){
+ const accounts=data.accounts.filter(a=>accountFilter(a)&&(!f.account||f.account===a.id));
+ const ids=new Set(accounts.map(a=>a.id)),all=data.rows.filter(r=>ids.has(r.account));
+ const sub=within(all,f.from,f.to),days=dateN(f.from,f.to),prev=within(all,shift(f.from,-days),shift(f.from,-1));
+ const byAccount=aggregate(all,r=>r.account),requests=data.requests.filter(r=>ids.has(r.account)),tasks=requests.filter(r=>r.status==='pending');
+ const overview=accounts.map(a=>{
+  const rs=byAccount.get(a.id)||[],month=within(rs,currentMonth(),today),v=sum(month);
+  const last=rs.reduce((d,r)=>d>r.date?d:r.date,''),pace=v.spend/a.cap*100;
+  const flags=[];
+  if(pace>=90)flags.push({code:'budget',label:pace>100?'超出预算':'预算预警',tone:pace>100?'bad':'warn',detail:`本月已用 ${fmt(pace,1)}%`});
+  if(a.target>0&&v.spend>0&&(v.cpa>a.target||!v.conversions))flags.push({code:'cost',label:'成本异常',tone:'warn',detail:`本月${v.cpa?'成本 '+yuan(v.cpa):'暂无转化'} · 目标 ${cost(a.target)}`});
+  if(last<shift(today,-1))flags.push({code:'gap',label:'数据缺失',tone:'gray',detail:last?'最新日报 '+last:'还未导入日报'});
+  const lastNote=data.notes.find(n=>n.account===a.id);
+  return {a,rs,month,v,last,pace,flags,lastNote}
+ });
+ return {accounts,all,ids,sub,days,prev,overview,requests,tasks,risks:overview.filter(o=>o.flags.length),series:daily(sub,f.from,f.to)}
+}
+const pct=n=>n==null?'—':fmt(n,2)+'%';
+const metric=(k,v)=>k==='spend'||k==='cpa'?yuan(v):k==='ctr'||k==='cvr'?pct(v):fmt(v);
+function spark(s,k,color){
+ const vals=s.map(r=>r[k]||0),lo=Math.min(...vals),hi=Math.max(...vals);
+ if(vals.length<2||hi===0)return '';
+ const points=vals.map((v,i)=>`${(i*72/(vals.length-1)).toFixed(2)},${(hi===lo?14:25-22*(v-lo)/(hi-lo)).toFixed(2)}`).join(' ');
+ return `<svg class="pc-spark" aria-hidden="true" viewBox="0 0 72 30"><defs><linearGradient id="sp-${k}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".2"/><stop offset="1" stop-color="${color}" stop-opacity=".02"/></linearGradient></defs><polygon points="0,30 ${points} 72,30" fill="url(#sp-${k})"/><polyline fill="none" points="${points}" stroke="${color}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+}
+function kpis(s){
+ const now=sum(s.sub),pre=sum(s.prev),period=shift(f.from,-s.days)+' 至 '+shift(f.from,-1);
+ return `<div class="pc-kpis">${['spend','impressions','clicks','conversions','cpa'].map((k,i)=>{
+  const v=now[k],delta=s.sub.length&&pre[k]&&v!=null?((v-pre[k])/pre[k])*100:null;
+  const tone=delta==null||Math.abs(delta)<.005?'':(delta>0)===(k!=='cpa')?'up':'down';
+  return `<article class="card pc-kpi"><span>${labels[k]}${k==='spend'||k==='cpa'?' (元)':''}</span><strong>${!s.sub.length||v==null?'—':fmt(v,k==='spend'||k==='cpa'?2:0)}</strong><div class="between"><small title="${period}">环比 <b class="${tone}">${delta==null?'—':(tone?delta>0?'↑ ':'↓ ':'')+fmt(Math.abs(delta),1)+'%'}</b></small>${spark(s.series,k,['#3169fb','#6b66ea','#2695ef','#0daf94','#f0a137'][i])}</div></article>`
+ }).join('')}</div>`
+}
+function focusBox(s){
+ const items=[
+ ['plans','待审批计划',(data.plans||[]).filter(p=>s.ids.has(p.account)&&p.state==='pending').length,'plans','blue','pending'],
+ ['approve','待审批调额',s.tasks.length,'approve','blue','pending'],
+ ['risks','预算预警',s.overview.filter(o=>o.flags.some(x=>x.code==='budget')).length,'budget','orange','budget'],
+ ['risks','转化成本异常',s.overview.filter(o=>o.flags.some(x=>x.code==='cost')).length,'insights','red','cost'],
+ ['risks','日报未更新',s.overview.filter(o=>o.flags.some(x=>x.code==='gap')).length,'imports','slate','gap']
+ ];
+ return `<section class="card pc-todo"><div class="between"><h2>待办与预警</h2>${btn('rules','规则说明','sm ghost')}</div>${items.map(([p,name,n,ic,c,t])=>`<button class="pc-task" data-act="pc-focus" data-id="${p}" data-filter="${t}"><i class="${c}">${icon(ic,17)}</i><span>${name}</span><b>${n}</b>${icon('next',15)}</button>`).join('')}<small>预算与成本按本月累计，日报检查截至昨日。</small></section>`
+}
+function authScreen(){
+ return `<div class="pc-login"><section class="card"><div class="row pc-titlelogo">${brand}品创dsp</div>${loading?'<h2>正在连接团队工作台…</h2>':`<h1>登录团队工作台</h1><p class="muted">使用团队分配的账号查看投放数据。</p>
+ <form id="pc-loginform" class="stack"><label>账号<input id="pc-name" autocomplete="username" maxlength="64" required></label><label>密码<input type="password" id="pc-pass" autocomplete="current-password" required></label>
+ <div id="pc-err" class="note warn" ${loginError||networkError?'':'hidden'}>${esc(loginError||networkError)}</div><button class="btn primary" type="submit">登录</button></form>`}</section></div>`
+}
+function filters(s){
+ const lists=[['client','全部客户',[...new Set(data.accounts.map(a=>a.client))].map(v=>[v,v])],['media','全部媒体',['巨量引擎','腾讯广告'].map(v=>[v,v])],['account','全部账户',data.accounts.filter(accountFilter).map(a=>[a.id,`${a.name} · ${a.code}`])]];
+ const withTime=['insights','desk'].includes(S.page);
+ return `<div class="pc-filters between"><div class="row">${lists.map(([k,n,li])=>`<select data-pc="${k}" aria-label="${n}">${opts([['',n],...li],f[k])}</select>`).join('')}${f.client||f.media||f.account?compact('reset','清除筛选'):''}</div>
+ ${withTime?`<div class="row pc-time"><div class="pc-switch">${[[1,'今日'],[7,'近7天'],[30,'近30天']].map(([id,n])=>`<button data-act="pc-period" data-id="${id}" class="${s.days===id&&today===f.to?'active':''}">${n}</button>`).join('')}</div>
+ ${btn('period',icon('calendar',16)+' '+f.from.slice(5).replace('-','/')+' – '+f.to.slice(5).replace('-','/')+' '+icon('more',14),'','custom',`title="${f.from} 至 ${f.to}"`)}</div>`:`<small class="muted">${s.accounts.length} 个账户</small>`}</div>`
+}
+function splash(){
+ return `<section class="pc-welcome card"><div class="pc-welcomeart">${icon('insights',34)}</div><h2>先添加一个媒体账户</h2><p>建立客户和媒体账户的对应关系，再导入日报。消耗、转化成本和预算预警会自动汇总。</p>
+ ${isOp()?btn('new','＋ 新增账户','primary'):'<p>请由运营人员建立账户和导入日报。</p>'}
+ <div class="pc-walk">${[['accounts','设置月预算','录入媒体账户 ID 和负责人'],['imports','导入投放数据','下载模板或粘贴日报'],['budget','核对消耗与预算','跟进异常，提交调额审批']].map(([k,n,t])=>`<button data-go="${k}">${icon(k,22)}<b>${n}</b><small>${t}</small></button>`).join('')}</div></section>`
+}
+function dashboard(s){
+ if(!data.accounts.length)return splash();
+ return `${kpis(s)}<div class="pc-pair"><section class="card pc-chart"><div class="between"><h2>投放趋势</h2><span class="muted small">${f.from} 至 ${f.to}</span></div>${PcTrend.view(s.series)}</section>${focusBox(s)}</div>
+ <section class="pc-data card"><div class="pc-line between"><h2>账户表现 <span>${s.accounts.length}</span></h2><div class="row">${compact('rank','按消耗排序 '+(asc?'↑':'↓'))}${link('insights','查看分析 '+icon('next',14),'sm ghost')}</div></div>${accountTable(s,'desk')}</section>`
+}
+function topActions(p){
+ const downloadBtn=btn('export',icon('download',16)+' 导出报表');
+ const imp=isOp()?link('imports',icon('imports',16)+' 导入日报','primary'):'';
+ if(p==='plans')return btn('export',icon('download',16)+' 导出')+(isOp()&&data.accounts.length?btn('newPlan',icon('plus',16)+' 新建计划','primary'):'');
+ if(p==='desk'||p==='insights')return downloadBtn+imp;
+ if(p==='accounts')return btn('export',icon('download',16)+' 导出账户')+(isOp()?btn('new',icon('plus',16)+' 新增账户','primary'):'');
+ if(p==='budget'||p==='approve')return btn('export',icon('download',16)+' 导出')+(isOp()&&data.accounts.length?btn('adjust',icon('plus',16)+' 申请调额','primary'):'');
+ if(p==='imports')return link('accounts','管理账户');
+ return btn('export',icon('download',16)+' 导出')
+}
+function paint(){
+ const p=S.page;
+ document.title=(pages[p]||'工作台')+' · 品创dsp';
+ if(!user){root.innerHTML=authScreen();return}
+ if(current!==p){
+  if(current==='imports')PcImport.reset();
+  pageNo=1;query='';status=mark;mark='';sortKey='spend';asc=false;current=p
+ }
+ const s=scope(),counts={approve:s.tasks.length,risks:s.risks.length},nav=k=>`<button class="navitem ${k===p?'on':''}" data-go="${k}">${icon(k,18)}${pages[k]}${counts[k]?`<small>${counts[k]}</small>`:''}</button>`;
+ const subnav=(k,title,ico)=>`<button data-go="${k}" class="navitem">${icon(ico,17)}${title}${icon('out',13)}</button>`;
+ const title=team?'团队空间':mode==='sample'?'示例工作区':'本机工作区';
+ counts.plans=(data.plans||[]).filter(r=>s.ids.has(r.account)&&r.state==='pending').length;
+ const main=()=>p==='desk'?dashboard(s):p==='imports'?PcImport.page(ctx()):p==='plans'?planPage(s):listPage(s,p);
+ root.innerHTML=`<div class="pc-app">
+ <aside id="rail"><button class="brand row" data-go="desk">${brand}品创dsp</button>
+ ${nav('desk')}<div class="railgroup">投放管理</div>${nav('accounts')}${nav('plans')}${nav('budget')}${nav('approve')}${nav('risks')}
+ <div class="railgroup">数据中心</div>${nav('insights')}${nav('imports')}${nav('audit')}
+ ${team?'':`<div class="railgroup">投放演练</div>${subnav('home','投放全流程','lab')}${subnav('hub','统一回传','hub')}`}
+ <div class="railbase"><button data-act="pc-help" class="navitem">${icon('help',17)}使用说明</button><div><i></i>${team?'团队服务 · 已连接':'本地保存 · '+(mode==='sample'?'示例数据':'独立数据')}<em>v3.0</em></div></div></aside>
+ <div class="veil" data-act="menu"></div><div id="frame">
+ <header class="shell-top between"><div class="row"><button class="mobileOnly" data-act="menu" aria-label="打开导航">${icon('menu',21)}</button>
+ ${team?`<b>${title}</b>`:`<button class="row pc-work" data-act="pc-space">${icon('building',17)} ${title}${icon('more',14)}</button>`}
+ <span class="pc-crumb">/</span><span class="pc-bread">${pages[p]}</span></div>
+ <div class="row pc-controls">${btn('refresh',icon('refresh',16)+`<span>刷新</span>`,'ghost sm','','aria-label="刷新当前数据"')}<button class="pc-alert" data-go="risks" aria-label="异常跟进">${icon('risks',19)}${counts.risks?'<b></b>':''}</button>
+ <button class="pc-user row" data-act="pc-profile"><i>${esc(user.name[0].toUpperCase())}</i><strong>${esc(user.name)}</strong><span>${roles[user.role]}</span>${icon('more',14)}</button></div></header>
+ <main id="workspace" class="stack">
+ <div class="pc-head between"><div class="row"><h1>${pages[p]}</h1>${p==='desk'?`<span class="pc-stamp">最近导入　${data.imports[0]?stamp(data.imports[0].at):'暂无记录'}</span>`:''}</div><div class="row">${topActions(p)}</div></div>
+ ${networkError?`<div class="note warn">${esc(networkError)}</div>`:''}
+ ${!['imports','audit'].includes(p)&&data.accounts.length?filters(s):''}
+ ${main()}
+ <div class="between pc-foot"><span>${team?'团队数据':'本地数据'} · 北京时间 · 历史报表来自导入文件</span><span>预算用于内部管理，未连接媒体投放接口</span></div>
+ </main></div></div>`;
+ if(p==='desk'&&data.accounts.length)PcTrend.mount()
+}
+const progressLabels={pending:'待审批',approved:'已通过',rejected:'已驳回',withdrawn:'已撤回'};
+const mediaLabel=a=>`<span class="pc-media ${a.media==='腾讯广告'?'tx':''}"><i></i>${esc(a.media)}</span>`;
+const line=(text,sub='')=>`<div class="pc-cell">${text}${sub!==''?`<small>${sub}</small>`:''}</div>`;
+const aName=a=>line(compact('detail',esc(a.name),a.id),esc(a.client)+' · '+esc(a.code));
+const bar=o=>`<div class="pc-bar ${o.pace>100?'red':o.pace>=90?'orange':''}"><div><i style="width:${Math.min(100,o.pace)}%"></i></div>${fmt(o.pace,1)}%</div>`;
+const hint=t=>`<div class="pc-empty">${icon('insights',26)}<b>${esc(t)}</b>${query||status?compact('clear','清除条件'):!data.accounts.length&&isOp()?compact('new','新增账户'):!data.rows.length&&isOp()?link('imports','导入日报','sm ghost'):''}</div>`;
+function grid(head,items,row,empty='没有符合条件的记录',paginate=true){
+ if(!items.length)return hint(empty);
+ const count=Math.ceil(items.length/10);pageNo=Math.max(1,Math.min(pageNo,count));
+ return `<div class="pc-scroll"><table class="pc-table"><thead><tr>${head.map(v=>`<th>${v}</th>`).join('')}</tr></thead><tbody>${(paginate?items.slice((pageNo-1)*10,pageNo*10):items).map(x=>`<tr>${row(x).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ ${paginate?`<div class="between pc-pages"><small>共 ${items.length} 条</small>${count>1?`<div class="row">${btn('page','上一页','sm',-1,pageNo===1?'disabled':'')}${pageNo} / ${count}${btn('page','下一页','sm',1,pageNo===count?'disabled':'')}</div>`:''}</div>`:''}`
+}
+function accountRows(s,p){
+ const map=aggregate(s.sub,r=>r.account);
+ const out=s.overview.map(o=>({...o,range:sum(map.get(o.a.id)||[])})).filter(o=>searchHit(o.a.client,o.a.name,o.a.code,o.a.owner));
+ if(p==='desk')return out.sort((a,b)=>(asc?1:-1)*(a.range.spend-b.range.spend));
+ if(p==='risks')return out.filter(o=>o.flags.some(x=>!status||x.code===status));
+ if(p==='budget')return out.filter(o=>!status||(status==='safe'?o.pace<90:status==='warning'?o.pace>=90&&o.pace<=100:o.pace>100)).sort((a,b)=>b.pace-a.pace);
+ return out
+}
+function accountTable(s,p){
+ const rows=accountRows(s,p),base=['客户账户','媒体'],id=o=>o.a.id;
+ const request=o=>{const r=pending(id(o));return r?compact('review','查看申请',r.id):isOp()?compact('adjust','申请调额',id(o)):compact('detail','详情',id(o))};
+ if(p==='desk')return grid([...base,'消耗 (元)','点击率','转化量','转化成本','本月预算使用率',''],rows,({a,range,...o})=>[aName(a),mediaLabel(a),`<b>${fmt(range.spend,2)}</b>`,pct(range.ctr),fmt(range.conversions),yuan(range.cpa),bar(o),compact('breakdown','分析',a.id)],'没有符合筛选条件的账户');
+ if(p==='accounts')return grid([...base,'负责人','月预算','目标转化成本','最新日报','操作'],rows,({a,last})=>[aName(a),mediaLabel(a),esc(a.owner),cost(a.cap),a.target?cost(a.target):'—',last||'暂无日报',compact('breakdown','分析',a.id)+(isOp()?compact('edit','编辑',a.id):'')]);
+ if(p==='budget')return grid([...base,'月预算','本月消耗','可用额度','使用率','状态','操作'],rows,o=>[aName(o.a),mediaLabel(o.a),cost(o.a.cap),yuan(o.v.spend),yuan(o.a.cap-o.v.spend),bar(o),o.pace>100?tag('超出预算','bad'):o.pace>=90?tag('预算预警','warn'):tag('正常','good'),request(o)]);
+ return grid(['客户账户','负责人','预警原因','最近跟进','操作'],rows,o=>[aName(o.a),esc(o.a.owner),o.flags.map(x=>`<div class="pc-reason">${tag(x.label,x.tone)} ${esc(x.detail)}</div>`).join(''),o.lastNote?line(esc(o.lastNote.text),esc(o.lastNote.by)+' · '+stamp(o.lastNote.at)):'尚未跟进',compact('detail',isOp()?'记录跟进':'查看详情',o.a.id)+(o.flags.some(x=>x.code==='budget')?request(o):'')],'没有匹配的预警')
+}
+function approveRows(s){
+ return s.requests.filter(r=>{const a=findA(r.account);return (!status||status===r.status)&&searchHit(a.name,a.client,r.id,r.by,r.reason,r.closedBy)})
+}
+function requestTable(s){
+ return grid(['申请单','客户账户','变更前','申请月预算','申请理由','状态','操作'],approveRows(s),r=>[
+ line(esc(r.id),`${esc(r.by)} · ${stamp(r.at)}`),aName(findA(r.account)),cost(r.before),line(`<b>${cost(r.after)}</b>`,(r.after>r.before?'+':'')+pct((r.after/r.before-1)*100)),line(esc(r.reason)),tag(progressLabels[r.status],({pending:'warn',approved:'good',rejected:'bad',withdrawn:'gray'})[r.status]),compact('review',r.status==='pending'&&user.role==='reviewer'?'审批':'详情',r.id)])
+}
+function auditRows(){return data.audit.filter(l=>(!status||l.title===status)&&searchHit(l.by,l.target,l.title,l.detail,l.id))}
+function auditTable(){
+ return grid(['时间（北京时间）','经办人','操作','对象','详情'],auditRows(),l=>[line(stamp(l.at),l.id),line(esc(l.by),roles[l.role]),esc(l.title),line(esc(l.target)),`<div class="pc-audit">${esc(l.detail)}</div>`])
+}
+const dim={campaign:'广告',account:'账户',media:'媒体',date:'日期',detail:'日报明细'};
+const cols=['spend','impressions','clicks','ctr','conversions','cvr','cpa'];
+function reports(s){
+ const index=new Map(data.accounts.map(a=>[a.id,a]));
+ const groups=aggregate(s.sub,r=>group==='date'?r.date:group==='account'?r.account:group==='media'?index.get(r.account).media:r.account+'|'+r.campaign+(group==='detail'?'|'+r.date:''));
+ const entries=[];
+ for(const [key,rr] of groups){
+  const latest=rr.reduce((a,b)=>a.date>b.date?a:b),a=index.get(latest.account);
+  const title=group==='date'||group==='media'?key:group==='account'?a.name:latest.name;
+  if(!searchHit(title,...(group==='date'||group==='media'?[]:[a.client,a.name,a.code,a.media,group==='account'?'':latest.campaign])))continue;
+  entries.push({...sum(rr),key,title,latest,a,rr})
+ }
+ return entries.sort((a,b)=>(asc?1:-1)*(sortKey==='date'?a.latest.date.localeCompare(b.latest.date):(a[sortKey]??-1)-(b[sortKey]??-1)))
+}
+function analysis(s){
+ const rows=reports(s),byAd=['detail','campaign'].includes(group),byOwner=byAd||group==='account';
+ const sort=(k,t)=>`<button data-act="pc-sort" data-id="${k}" class="${sortKey===k?'pc-sort':''}">${t} ${sortKey===k?asc?'↑':'↓':'↕'}</button>`;
+ return grid([...(group==='detail'?[sort('date','日期')]:[]),group==='date'?sort('date','日期'):byAd?'广告':dim[group],...(byOwner?['媒体 / 账户']:[]),...cols.map(k=>sort(k,labels[k])),''],rows,v=>{
+  const a=v.a,l=v.latest;
+  return [...(group==='detail'?[l.date]:[]),line(esc(v.title),byAd?l.campaign:group==='account'?esc(a.client):''),...(byOwner?[line(mediaLabel(a),esc(a.name)+' · '+a.code)]:[]),...cols.map(k=>metric(k,v[k])),compact('drill','明细',v.key)]
+ },'这个范围内还没有投放数据')
+}
+function listPage(s,p){
+ const choices=p==='budget'?{safe:'正常',warning:'预算预警',over:'超出预算'}:p==='approve'?progressLabels:p==='risks'?{budget:'预算预警',cost:'成本异常',gap:'日报未更新'}:p==='audit'?Object.fromEntries([...new Set(data.audit.map(l=>l.title))].map(t=>[t,t])):null;
+ const intro={accounts:'账户档案',budget:'月度预算',approve:'调额记录',risks:'待跟进账户',audit:'操作记录'};
+ const month=s.overview.reduce((v,o)=>v+o.v.spend,0),cap=s.accounts.reduce((v,a)=>v+a.cap,0);
+ const message=p==='approve'?`<div class="note">${user.role==='reviewer'?'选择待审批的调额单，核对本月消耗和申请理由。':'申请由独立审批人处理，通过后更新内部月预算。'} ${team?'':btn('profile','切换示例角色','sm ghost')}</div>`:
+ p==='budget'?`<section class="pc-summary card">${[['月预算合计',cost(cap)],['本月累计消耗',yuan(month)],['剩余额度',yuan(cap-month)],['已使用',cap?pct(month/cap*100):'—']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</section>`:
+ p==='risks'?`<div class="note between">预警按当前数据计算。补齐日报或调整预算后，系统会重新核对。${compact('rules','查看规则')}</div>`:
+ p==='insights'?kpis(s):'';
+ return `${message}<section class="card pc-data"><div class="between pc-line">${p==='insights'?`<div class="pc-switch">${Object.keys(dim).map(k=>`<button data-act="pc-group" data-id="${k}" class="${group===k?'active':''}">${dim[k]}</button>`).join('')}</div>`:`<h2>${intro[p]}</h2>`}
+ <div class="row pc-find">${choices?`<select data-pc="status" aria-label="筛选记录">${opts([['','全部'+(p==='audit'?'操作':p==='risks'?'类型':'状态')],...Object.entries(choices)],status)}</select>`:''}
+ <div class="row pc-search">${icon('search',16)}<input type="search" id="pc-query" value="${esc(query)}" placeholder="${p==='audit'?'经办人、对象、内容':p==='insights'?'搜索当前维度':p==='approve'?'申请人、单号、账户':'账户、客户、负责人'}" aria-label="搜索记录">${btn('search','搜索','sm ghost')}</div></div></div>
+ ${p==='insights'?analysis(s):p==='approve'?requestTable(s):p==='audit'?auditTable():accountTable(s,p)}</section>
+ ${p==='insights'?'<p class="small muted">转化率按转化量 ÷ 点击量计算，转化成本按消耗 ÷ 转化量计算。上方指标为全部筛选账户的汇总，搜索只影响明细表与导出。</p>':''}`
+}
+function exportTable(){
+ const p=S.page,s=scope(),lines=[];
+ let head=[];
+ if(p==='audit'){
+  head=['记录编号','时间','经办人','角色','操作','对象','详情'];for(const l of auditRows())lines.push([l.id,stamp(l.at),l.by,roles[l.role],l.title,l.target,l.detail])
+ }else if(p==='approve'){
+  head=['单号','客户','账户','原月预算','新月预算','申请人','申请理由','申请时间','状态','审批人或撤回人','处理意见','处理时间'];for(const r of approveRows(s)){const a=findA(r.account);lines.push([r.id,a.client,a.name,r.before,r.after,r.by,r.reason,stamp(r.at),progressLabels[r.status],r.closedBy,r.comment,r.closedAt?stamp(r.closedAt):''])}
+ }else if(p==='insights'){
+  head=group==='detail'?['日期','媒体','账户ID','广告ID','广告名称','消耗(元)','曝光量','点击量','转化量']: [dim[group],...(group==='campaign'||group==='account'?['媒体','客户','账户ID',...(group==='campaign'?['广告ID']:[])]:[]),...cols.map(k=>labels[k]+(['cvr','ctr'].includes(k)?'(%)':''))];
+  for(const v of reports(s)){
+   const a=v.a,l=v.latest;
+   lines.push(group==='detail'?[l.date,a.media,a.code,l.campaign,l.name,l.spend,l.impressions,l.clicks,l.conversions]:[v.title,...(group==='campaign'||group==='account'?[a.media,a.client,a.code,...(group==='campaign'?[l.campaign]:[])]:[]),...cols.map(k=>v[k]==null?'':+v[k].toFixed(2))])
+  }
+ }else{
+  head=['客户','媒体','账户ID','账户','负责人','月预算','本月消耗','目标转化成本','最新日报',...(p==='desk'?['起始日期','结束日期','区间消耗','曝光','点击','转化']:p==='risks'?['预警','最近跟进']:[])];
+  for(const o of accountRows(s,p)){const a=o.a;lines.push([a.client,a.media,a.code,a.name,a.owner,a.cap,o.v.spend,a.target||'',o.last,...(p==='desk'?[f.from,f.to,...stats.map(k=>o.range[k])]:p==='risks'?[o.flags.map(x=>x.label).join('、'),o.lastNote?.text]:[])])}
+ }
+ if(!lines.length)return toast('没有可以导出的记录');
+ download(`${pages[p]}-${today}.csv`,[head,...lines]);toast(`已导出 ${lines.length} 条记录`)
+}
+const errorBox='<div id="pc-err" class="note warn" role="alert" hidden></div>';
+const field=(title,k,v='',type='text',max=60)=>`<label>${title}<input id="pc-${k}" type="${type}" value="${esc(v)}" ${type==='number'?'min="0" max="1000000000" step=".01"':`maxlength="${max}"`} autocomplete="off"></label>`;
+const area=(k,title,max=200)=>`<label>${title}<textarea id="pc-${k}" rows="3" maxlength="${max}" placeholder="请填写${title}"></textarea></label>`;
+const val=k=>$('pc-'+k)?.value.trim()||'';
+let draft=null;
+function form(kind,id,heading,body,confirm){
+ draft={kind,id,version};
+ popup(heading,`<div class="pc-form stack">${body}${errorBox}</div>`,btn('save',confirm,'primary'));
+ modal.scrollTop=0
+}
+function editAccount(a){
+ form(a?'edit':'account',a?.id,a?'编辑账户资料':'新增媒体账户',`<div class="note">登记客户与媒体的对应关系，供日报核对和预算管理使用。此处不会开通媒体授权。</div>
+ ${a?info([['客户',esc(a.client)],['媒体账户',esc(a.media+' · '+a.code)]]):`<div class="pc-form2">${field('客户名称','client','','text',50)}<label>所属媒体<select id="pc-media">${opts(['巨量引擎','腾讯广告'].map(v=>[v,v]),f.media)}</select></label>
+ ${field('媒体账户 ID','code','','text',40)}${field('内部月预算（元）','cap','','number')}</div>`}
+ ${field('账户名称','accname',a?.name)}<div class="pc-form2">${field('负责人','owner',a?.owner||user.name,'text',64)}${field('目标转化成本（元）','target',a?.target||'','number')}</div>
+ <small class="muted">目标成本留空或填 0 可关闭成本预警。月预算后续调整须通过审批。</small>`,a?'保存修改':'保存账户')
+}
+function adjustment(id){
+ const accounts=scope().accounts;
+ const a=findA(id)||accounts.find(a=>!pending(a.id))||accounts[0];
+ if(!a)return toast('请先选择一个账户');
+ const r=pending(a.id);
+ form('budget',a.id,'申请调整月预算',`<label>媒体账户<select data-pc="adjust" id="pc-adjust">${opts(accounts.map(t=>[t.id,`${t.name} · ${t.media} · ${t.code}`]),a.id)}</select></label>
+ ${info([['原月预算',cost(a.cap)],['本月已用',yuan(sum(within(data.rows.filter(r=>r.account===a.id),currentMonth(),today)).spend)]])}
+ ${r?`<div class="note warn">此账户已有待审批申请。${compact('review','查看 '+r.id,r.id)}</div>`:`${field('申请月预算（元）','cap','','number')}${area('reason','申请理由')}`}
+ <p class="muted small">审批通过后立即更新内部月预算，此后按自然月沿用，直到下一次调额。媒体后台的投放预算不会随之改变。</p>`,'提交审批');
+ if(r)modal.querySelector('[data-act="pc-save"]').disabled=true
+}
+function reviewRequest(id){
+ const r=data.requests.find(x=>x.id===id);if(!r)return;
+ const a=findA(r.account),open=r.status==='pending',can=open&&user.role==='reviewer'&&user.name!==r.by;
+ draft={kind:'decision',id,version};
+ const actions=can?btn('denyreq','驳回','danger')+btn('passreq','通过调额','primary'):open&&isOp()&&r.by===user.name?btn('withdraw','撤回申请','danger'):'';
+ popup('调额单 '+id,`<div class="stack pc-form"><div class="between"><h3>${esc(a.name)}</h3>${tag(progressLabels[r.status],open?'warn':'gray')}</div>
+ ${info([['申请人',esc(r.by)],['提交时间',stamp(r.at)],['原月预算',cost(r.before)],['申请月预算',cost(r.after)],['本月已用',yuan(sum(within(data.rows.filter(x=>x.account===r.account),currentMonth(),today)).spend)],['变动额',cost(r.after-r.before)]])}
+ <div class="note">申请理由　${esc(r.reason)}</div>
+ ${can?area('comment','审批意见'):!open?`<div>${esc(r.closedBy)} · ${stamp(r.closedAt)}<p>${esc(r.comment)}</p></div>`:`<p class="muted">请由另一名审批人处理。${team?'':compact('profile','切换示例角色')}</p>`}${errorBox}</div>`,actions)
+}
+function detail(id){
+ const o=scope().overview.find(x=>x.a.id===id);if(!o)return;
+ const {a,v,flags}=o,notes=data.notes.filter(n=>n.account===id),r=pending(id);
+ draft={kind:'follow',id,version};
+ popup(a.name,`<div class="pc-form stack"><div class="between">${mediaLabel(a)}<span>${esc(a.client)} · ${a.code} · ${esc(a.owner)}</span></div>
+ ${info([['月预算',cost(a.cap)],['本月累计',yuan(v.spend)],['本月转化成本',yuan(v.cpa)],['目标成本',a.target?cost(a.target):'—']])}
+ ${flags.map(x=>`<div class="note warn">${x.label}　${esc(x.detail)}</div>`).join('')}
+ <div class="row">${btn('breakdown','查看投放分析','sm',id)}${r?btn('review','查看调额申请','sm',r.id):isOp()?btn('adjust','申请调额','sm',id):''}${isOp()?btn('edit','编辑账户','sm',id):''}</div>
+ ${isOp()?area('text','跟进记录',250):''}${errorBox}
+ ${notes.length?`<h3>历史跟进</h3>${notes.map(n=>`<div><small class="muted">${stamp(n.at)}　${esc(n.by)}</small><p>${esc(n.text)}</p></div>`).join('')}`:''}</div>`,isOp()?btn('save','保存跟进','primary'):'')
+}
+function drill(key){
+ const v=reports(scope()).find(x=>x.key===key);if(!v)return;
+ const days=aggregate(v.rr,r=>r.date),list=[...days].sort(([a],[b])=>b.localeCompare(a));
+ popup(v.title,`<p class="muted small">${f.from} 至 ${f.to} · ${v.rr.length} 条日报</p>${info([['消耗',yuan(v.spend)],['转化量',fmt(v.conversions)],['点击率',pct(v.ctr)],['转化成本',yuan(v.cpa)]])}
+ ${grid(['日期','消耗','点击','转化'],list,([dt,rs])=>{const m=sum(rs);return [dt,yuan(m.spend),fmt(m.clicks),fmt(m.conversions)]},'',false)}
+ ${group==='detail'?`<p>导入批次　${esc(v.latest.batch)}</p>`:''}`)
+}
+function profile(){
+ const options=Object.entries(roles).map(([r,label])=>btn('role',`${demos[r]}　·　${label}`,r===user.role?'primary':'',r)).join('');
+ popup(team?'我的账号':'切换示例角色',team?`<h3>${esc(user.name)}　${roles[user.role]}</h3><p>当前团队共享账户与报表。账号与权限由部署管理员维护。</p>${btn('logout','退出登录','danger')}${errorBox}`:`<div class="note">本机可切换角色体验审批。团队版根据登录账号校验操作权限。</div>${options}<small class="muted">运营负责建档、导入、申请和跟进。审批人负责通过或驳回调额。只读成员可查询和导出。</small>`)
+}
+function workspace(){
+ popup('切换工作区',`<p>两个工作区独立保存在本机浏览器中，切换会保留各自的数据。</p>
+ ${btn('spacepick','示例工作区 · 体验已有数据',mode==='sample'?'primary':'','sample')}
+ ${btn('spacepick','本机工作区 · 使用自己的日报',mode==='empty'?'primary':'','empty')}
+ <div class="note warn">本机模式没有登录和访问控制。多人协作请运行团队服务。</div>`)
+}
+function rules(){
+ popup('数据与预警口径',`<p><b>预算预警</b><br>本月累计消耗达到月预算的 90% 时提醒，超过 100% 时标为超支。</p><p><b>成本异常</b><br>已设置目标且本月发生消耗，转化成本高于目标或没有转化时提醒。</p><p><b>日报未更新</b><br>账户尚无记录，或最新日报早于昨天时提醒。此规则不检查中间缺失的日期。</p><p><b>趋势与环比</b><br>环比与所选日期之前的等长时段比较。趋势按自然日汇总，无日报时消耗和次数按 0 展示。分母为 0 时比率显示为「—」。</p><p class="muted small">日期均为北京时间。预警按账户统计，同一账户可以有多条预警。</p>`)
+}
+function help(){
+ popup('使用说明',`<div class="note">${team?'当前使用团队服务，数据由本团队共享。':'当前使用本地模式。点击左上角工作区可切换到空白的本机工作区，右上角可切换角色。'}</div>
+ <p><b>1　建立账户</b><br>按客户、媒体、账户 ID 建档，填写内部月预算和目标成本。</p><p><b>2　核对消耗</b><br>从「数据导入」下载模板，按广告和日期导入日报。相同日期、账户、广告的重复导入会覆盖原数据。</p>
+ <p><b>3　处理预警</b><br>查看异常账户，填写跟进记录。需调整预算时提交申请，由另一位审批人填写意见并处理。</p>
+ <p><b>4　复核结果</b><br>从「投放分析」切换维度或导出明细，从「操作审计」查找历史操作。</p>
+ <div class="row">${btn('rules','数据口径','sm')}${team?'':link('home','进入投放演练','sm')}${team?'':link('hub','体验统一回传','sm')}</div>
+ <small class="muted">工作台采用手动导入的报表。${team?'请使用刷新获取其他成员的最新修改。':'投放演练数据独立保存，不会混入工作台。'}</small>`)
+}
+pages.plans='投放计划';
+pathIcons.plans='M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M7 14h4m-4 3h8';
+const planStatus={pending:'待审批',approved:'待关联',linked:'已关联',rejected:'已驳回',cancelled:'已撤回'};
+function planList(s){
+ const idx=aggregate(s.all,r=>r.account+'|'+r.campaign);
+ return (data.plans||[]).filter(p=>s.ids.has(p.account)).map(p=>{
+  const a=findA(p.account),rows=within(idx.get(p.account+'|'+p.campaign)||[],p.start,p.end);
+  return {p,a,total:sum(rows),reported:!!rows.length}
+ })
+}
+function planFilter(s){
+ return planList(s).filter(({p,a})=>(!status||status===p.state)&&searchHit(p.title,p.campaign,p.id,p.by,a.name,a.client))
+}
+function planPage(s){
+ const list=planFilter(s),head=['计划名称','客户账户','投放排期','计划预算','已用 / 转化','状态','操作'];
+ return `<div class="note between">内部审批通过后，由运营在媒体后台建广告并登记广告 ID。系统按账户、广告和排期匹配导入的日报。${team?'':compact('profile','切换示例角色')}</div>
+ <section class="card pc-data"><div class="between pc-line"><h2>计划台账</h2><div class="row pc-find"><select data-pc="status" aria-label="计划状态">${opts([['','全部状态'],...Object.entries(planStatus)],status)}</select><div class="row pc-search">${icon('search',16)}<input type="search" id="pc-query" value="${esc(query)}" placeholder="计划、广告 ID、账户" aria-label="搜索计划">${compact('search','搜索')}</div></div></div>
+ ${grid(head,list,({p,a,total:v,reported})=>[line(esc(p.title),p.id+' · '+esc(p.by)),aName(a),line(p.start,'至 '+p.end),cost(p.amount),reported?line(yuan(v.spend)+' / '+v.conversions,v.spend>p.amount?tag('超计划预算','bad'):pct(v.spend/p.amount*100)):p.state==='linked'?'暂无匹配日报':'—',tag(planStatus[p.state],({pending:'warn',linked:'good',approved:'',rejected:'bad',cancelled:'gray'})[p.state]),compact('planView',p.state==='pending'&&user.role==='reviewer'?'审批':p.state==='approved'&&isOp()?'登记广告':'详情',p.id)],'暂无符合条件的计划')}</section>`
+}
+function newPlan(){
+ const accounts=scope().accounts;if(!accounts.length)return toast('请先建立或选择要投放的账户');
+ const end=new Date(Date.UTC(Number(today.slice(0,4)),Number(today.slice(5,7)),0)).toISOString().slice(0,10);
+ form('plan',null,'申请投放计划',`<label>媒体账户<select id="pc-planacc">${opts(accounts.map(a=>[a.id,`${a.name} · ${a.media} · ${a.code}`]),f.account)}</select></label>
+ ${field('计划名称','plantitle')}<div class="pc-form2">${field('开始日期','start',today,'date')}${field('结束日期','end',end,'date')}</div>${field('计划预算（元）','amount','','number')}${area('goal','投放目标和安排',180)}
+ <span class="small muted">按自然月申请，同一账户已批准的计划预算之和不能超过内部月预算。每份计划关联一条媒体广告。</span>`,'提交审批')
+}
+function viewPlan(id){
+ const d=planList(scope()).find(x=>x.p.id===id);if(!d)return;
+ const {p,a,total:v,reported}=d;
+ const canReview=user.role==='reviewer'&&p.state==='pending'&&user.name!==p.by;
+ const linkable=isOp()&&p.state==='approved',canCancel=isOp()&&p.by===user.name&&['pending','approved'].includes(p.state);
+ const occupied=(data.plans||[]).filter(x=>x.account===p.account&&['linked','approved'].includes(x.state)&&x.start.slice(0,7)===p.start.slice(0,7)).reduce((v,x)=>v+x.amount,0);
+ draft={kind:'planView',id,version};
+ popup(p.title,`<div class="pc-form stack"><div class="between">${mediaLabel(a)}${tag(planStatus[p.state])}</div>${info([['投放账户',esc(a.name)+' · '+a.code],['提交人',esc(p.by)],['计划预算',cost(p.amount)],['排期',p.start+' 至 '+p.end],['账户月预算',cost(a.cap)],['当月已批计划合计',cost(occupied)]])}<div class="note">${esc(p.goal)}</div>
+ ${p.decidedBy?`<p>${esc(p.decidedBy)} · ${stamp(p.decidedAt)}<br>${esc(p.comment)}</p>`:''}
+ ${canReview?area('comment','审批意见'):linkable?`${field('媒体广告 ID','external','','text',40)}<p class="small muted">核对无误后登记。该操作只关联导入的报表，不会在媒体侧创建广告或调整预算。</p>`:p.campaign?`${info([['媒体广告 ID',esc(p.campaign)],['登记人',esc(p.linkedBy)],['排期内消耗',reported?yuan(v.spend):'—'],['转化量',reported?fmt(v.conversions):'—']])}
+ ${reported?btn('planData','查看关联日报','sm',id):'<p class="muted">暂无匹配的日报，请核对账号、广告编号与排期。</p>'}`:p.state==='pending'?'<p class="muted">等待另一名审批人处理。</p>':''}
+ ${errorBox}</div>`,(canCancel?btn('cancelPlan','撤回计划','danger'):'')+(canReview?btn('rejectPlan','驳回','danger')+btn('passPlan','通过计划','primary'):linkable?btn('linkAd','确认关联','primary'):'' ))
+}
+function exportPlans(s){
+ const list=planFilter(s);if(!list.length)return toast('没有符合条件的计划');
+ download(`投放计划-${today}.csv`,[['计划编号','计划名称','客户','账户ID','媒体','开始日期','结束日期','预算','状态','广告ID','消耗','转化','发起人','审批人','审批意见'],...list.map(({p,a,total:v,reported})=>[p.id,p.title,a.client,a.code,a.media,p.start,p.end,p.amount,planStatus[p.state],p.campaign,reported?v.spend:'',reported?v.conversions:'',p.by,p.decidedBy,p.comment])])
+}
+function change(el){
+ if(!user)return;
+ if(el.id==='pci-file'||S.page==='imports'&&!el.dataset.pc)return PcImport.change(ctx(),el);
+ const k=el.dataset.pc;if(!k)return;
+ if(k==='adjust')return adjustment(el.value);
+ if(k==='status')status=el.value;
+ else if(['client','media','account'].includes(k)){f[k]=el.value;if(k!=='account')f.account=''}
+ pageNo=1;render()
+}
+async function commit(op){
+ if(!draft||busy)return;
+ const {id,kind}=draft;
+ if(draft.version!==version)return err('数据已更新，请关闭窗口并重试');
+ let a={type:kind};
+ if(kind==='date'){
+  const from=val('from'),to=val('to');
+  if(!from||!to||to<from||to>today||from<'2000-01-01'||dateN(from,to)>90)return err('请选择不晚于今天的连续 1 至 90 天');
+  f.from=from;f.to=to;modal.close();pageNo=1;return render()
+ }
+ if(kind==='account'||kind==='edit'){
+  a={...a,name:val('accname'),owner:val('owner'),target:Number(val('target'))};
+  if(kind==='account')Object.assign(a,{code:val('code'),media:val('media'),cap:Number(val('cap')),client:val('client')});
+  else a.account=id
+ }else if(kind==='budget')Object.assign(a,{account:id,reason:val('reason'),cap:Number(val('cap'))});
+ else if(kind==='follow')Object.assign(a,{account:id,text:val('text')});
+ else if(kind==='plan')Object.assign(a,{account:val('planacc'),title:val('plantitle'),goal:val('goal'),amount:Number(val('amount')),start:val('start'),end:val('end')});
+ else if(kind==='planView')a=op==='linkAd'?{type:op,id,campaign:val('external')}:op==='cancelPlan'?{type:op,id}:{type:'planDecision',id,approve:op==='passPlan',comment:val('comment')};
+ else if(kind==='decision')a=op==='withdraw'?{type:'withdraw',id}:{type:'decision',id,comment:val('comment'),approve:op==='passreq'};
+ else return;
+ if(!await send(a))return;
+ modal.close();draft=null;
+ if(kind==='plan'||kind==='planView'){status='';query='';pageNo=1;render();return toast(kind==='plan'?'计划已提交':'已更新计划记录')}
+ if(kind==='account'){f=resetRange();status='';query='';pageNo=Math.ceil(data.accounts.length/10);go('accounts')}
+ else if(kind==='budget'){status='';query='';pageNo=1;go('approve')}
+ else render();
+ toast(({edit:'已更新账户资料',account:'账户已保存，可导入日报',budget:'申请已提交，等待审批',follow:'跟进记录已保存',decision:op==='withdraw'?'申请已撤回':op==='passreq'?'已通过，内部月预算已更新':'申请已驳回'})[kind])
+}
+async function click(act,el){
+ if(act==='pc-refresh'){await reload();if(!networkError&&user)toast('已获取最新记录');return}
+ if(!user||busy)return;
+ if(act.startsWith('imp-'))return PcImport.click(ctx(),act,el);
+ const op=act.slice(3),id=el.dataset.id;
+ if(op==='help')return help();
+ if(op==='rules')return rules();
+ if(op==='profile')return profile();
+ if(op==='space'&&!team)return workspace();
+ if(op==='spacepick'&&!team){
+  try{localStorage.setItem('pinchuang.mode',id)}catch{return err('浏览器不允许本机存储')}
+  drop();loadLocal();return go('desk')
+ }
+ if(op==='role'&&!team&&Object.hasOwn(demos,id)){
+  user={role:id,name:demos[id]};PcImport.reset();modal.close();render();return toast('已切换至'+roles[id])
+ }
+ if(op==='logout'&&team){
+  try{await request('logout',{});drop();return go('desk')}catch(e){return err('无法确认退出，请检查连接后重试')}
+ }
+ if(op==='export')return S.page==='plans'?exportPlans(scope()):exportTable();
+ if(op==='newPlan')return newPlan();
+ if(op==='planView')return viewPlan(id);
+ if(['linkAd','passPlan','rejectPlan','cancelPlan'].includes(op))return commit(op);
+ if(op==='planData'){
+  const p=data.plans.find(x=>x.id===id);
+  f={...resetRange(),account:p.account,from:p.start,to:p.end};group='campaign';go('insights');query=p.campaign;render();return drill(p.account+'|'+p.campaign)
+ }
+ if(op==='period'){
+  if(id==='custom')return form('date',null,'自定义统计日期',`<div class="pc-form2">${field('开始日期','from',f.from,'date')}${field('结束日期','to',f.to,'date')}</div><p class="small muted">含起止日，最长 90 天。统计时区为北京时间。</p>`,'应用日期');
+  f.to=today;f.from=shift(today,1-Number(id))
+ }else if(op==='reset'){f.client='';f.media='';f.account=''}
+ else if(op==='detail')return detail(id);
+ else if(op==='new')return editAccount();
+ else if(op==='edit')return editAccount(findA(id));
+ else if(op==='adjust')return adjustment(id);
+ else if(op==='review')return reviewRequest(id);
+ else if(['save','denyreq','passreq','withdraw'].includes(op))return commit(op);
+ else if(op==='focus'){mark=el.dataset.filter||'';return go(id)}
+ else if(op==='group'){group=id;query='';sortKey=group==='date'||group==='detail'?'date':'spend';asc=false}
+ else if(op==='rank')asc=!asc;
+ else if(op==='sort'){asc=sortKey===id?!asc:false;sortKey=id}
+ else if(op==='breakdown'){f.account=id;group='campaign';query='';pageNo=1;return go('insights')}
+ else if(op==='drill')return drill(id);
+ else if(op==='page'){pageNo+=Number(id);return render()}
+ else if(op==='clear'){status='';query=''}
+ else if(op==='search')query=val('query');
+ else return;
+ pageNo=1;render()
+}
+function init(){
+ document.addEventListener('submit',async e=>{
+  if(e.target.id!=='pc-loginform')return;
+  e.preventDefault();if(busy)return;busy=true;
+  const b=e.target.querySelector('button');b.disabled=true;b.textContent='正在登录…';
+  try{assign(await request('login',{name:val('name'),password:$('pc-pass').value}));current='';render()}
+  catch(ex){loginError=ex.status?ex.message:'登录服务暂不可用';err(loginError);$('pc-pass').value='';b.disabled=false;b.textContent='登录'}finally{busy=false}
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.target.id==='pc-query'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();query=val('query');pageNo=1;render();$('pc-query')?.focus()}
+ });
+ document.addEventListener('search',e=>{if(e.target.id==='pc-query'&&e.target.value===''){query='';pageNo=1;render()}});
+ if(!team)loadLocal();
+ const page=location.hash.slice(1)||'desk';
+ go(!team||handles(page)?page:'desk',true);
+ if(team)reload()
+}
+return {handles,paint,click,init,team,change};})();
+function render(){if(PC.handles(S.page))return PC.paint();
  const page=S.page;
  let ext='';
  if(page==='ext-auth'&&S.auth.stage&&!S.acct)ext=Auth.external();
@@ -1979,16 +3687,16 @@ function render(){
  if(!Object.hasOwn(screens,page)){go('home',true);return}
  const active=page==='reconcile'||page.startsWith('ad-')?'ads':page.startsWith('project-')?'projects':page;
  const nav=(key,label,amount)=>`<button data-go="${key}" class="navitem ${key===active?'on':''}">${icon(key)} ${label}${amount?`<small>${amount}</small>`:''}</button>`;
- const [title,sub]=screens[page];document.title=title+' · 品创dsp';
- const headActions={hub:link('home','投放工作台'),attrib:link('hub','体验品创统一回传','primary'),report:link('sync','报表同步实操','primary'),home:link('hub','体验统一回传','primary')+' '+link('logs',icon('logs',15)+' 操作日志'),projects:link('project-new','＋ 创建项目','primary'),ads:link('ad-new','＋ 创建广告','primary'),review:S.ads.length?link('ad-new','＋ 创建广告',''):''};
+ const [title,sub]=screens[page];document.title=title+' · 品创dsp 演练区';
+ const headActions={hub:link('desk','返回运营工作台'),attrib:link('hub','体验品创统一回传','primary'),report:link('sync','报表同步实操','primary'),home:link('hub','体验统一回传','primary')+' '+link('logs',icon('logs',15)+' 操作日志'),projects:link('project-new','＋ 创建项目','primary'),ads:link('ad-new','＋ 创建广告','primary'),review:S.ads.length?link('ad-new','＋ 创建广告',''):''};
  const content=renderPage();save();
- root.innerHTML=`<aside id="rail"><button class="brand row" data-go="home">${brand}品创dsp</button>
- ${nav('home','投放工作台')}
+ root.innerHTML=`<aside id="rail"><button class="brand row" data-go="desk">${brand}品创dsp</button>
+ ${nav('desk','返回运营工作台')}${nav('home','投放演练')}
  <div class="railgroup">投放管理</div>
  ${nav('auth','账户授权')}${nav('assets','素材库',S.assets.length)}${nav('projects','项目管理',S.projects.length)}${nav('ads','广告管理',S.ads.length)}${nav('review','审核与同步',S.ads.filter(pending).length)}${nav('attrib','转化归因')}${nav('hub','统一回传')}${nav('sync','报表同步')}${nav('report','投放报表')}
  <div class="railgroup">系统管理</div>
  ${nav('logs','操作日志')}${nav('setup','同步设置')}
- <div class="railbase"><button class="navitem" data-act="reset">${icon('reset',16)} 重置演示</button><div>品创dsp　v2.1<br>离线原型 · 不会真实投放</div></div></aside>
+ <div class="railbase"><button class="navitem" data-act="reset">${icon('reset',16)} 重置演示</button><div>品创dsp　演练区<br>离线原型 · 不会真实投放</div></div></aside>
  <div class="veil" data-act="menu"></div>
  <div id="frame"><header class="shell-top between"><div class="row"><button class="mobileOnly" data-act="menu" aria-label="打开导航">${icon('menu',21)}</button><button data-go="home" class="row org">${icon('building')} 山野户外</button><span class="space muted">${page==='hub'?'跨媒体投放':'巨量引擎'}　/　${title}</span></div>
  <div class="row"><button class="row" data-go="auth"><span class="signal ${S.acct?'':'off'}"></span>${(page==='hub'||['attrib','sync','report'].includes(page)&&!S.acct)?'独立样例':S.acct?'已绑定 · '+S.acct.id.slice(-4):'待绑定账户'}</button><button class="space" data-act="guide">使用帮助</button><div class="user">Z</div><span class="userName">zy</span></div></header>
@@ -2000,7 +3708,7 @@ function render(){
 function action(act,el){
  clearTimeout(timer);$('toast').hidden=true;
  const id=el.dataset.id,a=getAd(id||S.adId),p=getProject(id||S.projectId);
- if(act.startsWith('hub-'))return Hub.click(act,el);if(act.startsWith('flow-'))return Flow.click(act,el);if(act.startsWith('journey-'))return Journey.click(act,el);if(act.startsWith('report-'))return Report.click(act,el);
+ if(act.startsWith('pc-')||act.startsWith('imp-'))return PC.click(act,el);if(act.startsWith('hub-'))return Hub.click(act,el);if(act.startsWith('flow-'))return Flow.click(act,el);if(act.startsWith('journey-'))return Journey.click(act,el);if(act.startsWith('report-'))return Report.click(act,el);
  if(act.startsWith('auth-'))return Auth.click(act,el);
  if(act.startsWith('assets-'))return Assets.click(act,el);
  if(act.startsWith('editor-'))return Editor.click(act,el);
@@ -2047,7 +3755,7 @@ function action(act,el){
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-go],[data-act]');
- if(!el||el.disabled)return;
+ if(!el||el.disabled)return;if(PC.team&&el.dataset.act&&!/^(pc-|imp-|dismiss$|menu$)/.test(el.dataset.act))return;
  if(el.dataset.go)go(el.dataset.go);else action(el.dataset.act,el)
 });
 document.addEventListener('input',e=>{
@@ -2057,14 +3765,14 @@ document.addEventListener('input',e=>{
  Editor.input(e.target)
 });
 document.addEventListener('change',e=>{
- if(e.target.id==='reviewPick'||e.target.id==='flowSelect'){const a=getAd(e.target.value);S.adId=a.id;S.projectId=a.projectId;S.assetId=a.assetId;render();return}
+ if(PC.handles(S.page)){PC.change(e.target);return}if(e.target.id==='reviewPick'||e.target.id==='flowSelect'){const a=getAd(e.target.value);S.adId=a.id;S.projectId=a.projectId;S.assetId=a.assetId;render();return}
  if(e.target.id==='period'){S.interval=Number(e.target.value);log('调整补查间隔',{minutes:S.interval});render();return}
  Editor.change(e.target);Assets.change(e.target)
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('navOpen')});
 window.addEventListener('popstate',()=>{
  const next=location.hash.slice(1);
- if(next&&S.page!==next)go(next,true);
+ if(S.page!==(next||'desk'))go(next||'desk',true);
 });
-go(location.hash.slice(1)||'hub',true);
+PC.init();
 </script></body></html>

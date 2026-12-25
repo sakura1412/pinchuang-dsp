@@ -1,0 +1,14 @@
+.pinchuang-dsp/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-*
+*.csv
+*.xlsx
+*.log
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
