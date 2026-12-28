@@ -482,3 +482,102 @@ test('已核对后若出资批次和消耗不一致，拦截核对与月结',()=
  assert.throws(check,/明细存在差异/);assert.throws(bill,/批次余额/)
 });
 
+function guardFixture(i=0){
+ const h=mixedFixture(i),{run,create,recharge,scan,latest}=h;
+ const policy=(extra={})=>run('guardPolicy',{warn:300,cut:0,frequency:1,scope:'授权单条暂停',note:'禁止占款，已取得自投暂停授权',...extra});
+ const confirm=(t=latest())=>run('guardConfirm',{id:t.id,note:'客户确认自投编号并授权'});
+ const spend=(value,mode='正常扫描',t=latest())=>run('guardSpend',{id:t.source,value,mode});
+ const resume=(t=latest())=>run('guardResume',{id:t.id,note:'已核实充值'});
+ const lot=recharge(300);policy();create({spend:50,daily:1000});scan();confirm();const first=latest();
+ create({spend:50,daily:1000});scan();confirm();
+ return {...h,policy,confirm,spend,resume,first,lot}
+}
+for(const [i,media] of ['巨量引擎','腾讯广告'].entries())test(media+' · 客户余额用尽按编号停两条自投，代投续跑，充值后逐条恢复',()=>{
+ const {a,d,x,own,first,latest,spend,resume,scan,recharge,more}=guardFixture(i);
+ spend(200);assert.equal(a.cash,8000);
+ for(const t of [first,latest()]){assert.equal(t.status,'已暂停');assert.equal(t.guardHalt,true)}
+ assert.equal(x.state,'投放中');own(200);assert.equal(a.cash,7800);scan();
+ assert.equal(d.jobs.filter(j=>j.title==='暂停外部广告').length,2);
+ assert.throws(()=>resume(),/余额已用完/);
+ more(0,'投放中');scan();assert.equal(latest().status,'已暂停');
+ recharge(150,'补充');assert.equal(latest().status,'已暂停');resume();
+ assert.equal(latest().status,'投放中');assert.equal(first.status,'已暂停');
+ assert.equal(a.cash,7950);assert.equal(x.state,'投放中')
+});
+test('预警停投线、只读授权、写入失败、未授权扫描和重试均以回读为准',()=>{
+ const {a,d,latest,policy,scan,spend,first,run}=guardFixture();
+ assert.throws(()=>policy({warn:100,cut:101}),/停投线/);
+ policy({scope:'仅可查询',cut:100});spend(100,'模拟扫描超时');assert.equal(a.checkOK,false);assert.equal(a.cash,8200);
+ scan();assert.equal(first.stop,'待客户暂停');assert.equal(first.status,'投放中');assert.equal(a.cash,8100);
+ assert.throws(()=>run('sharedStop',{id:first.id}),/未授权/);policy({cut:100});assert.equal(first.status,'已暂停');
+ policy({cut:0});run('guardResume',{id:latest().id,note:'恢复一条'});
+ spend(100,'模拟暂停失败');assert.equal(latest().stop,'暂停失败');assert.equal(latest().status,'投放中');
+ a.auth='失效';scan();assert.equal(a.checkOK,false);assert.equal(latest().status,'投放中');
+ a.auth='已授权';scan();assert.equal(latest().status,'已暂停');
+ assert.equal(d.mixEntries.filter(e=>e.kind==='消耗').length,4);
+ assert.throws(()=>run('guardResume',{id:first.id,note:'越权'},'finance'),/权限/);
+ assert.throws(()=>run('mixPolicy',{rule:'先充先用',agreement:'换规则'}),/保护/)
+});
+test('共户延迟已扣款按实际数补记，直充不抵占款，收回后再按原充退批次月结',()=>{
+ const {a,d,scan,spend,first,latest,run,check,bill,assign,approve,receive,recharge,resume}=guardFixture(1);
+ spend(280,'仅在媒体扣款');assert.equal(a.cash,8200);
+ const at='2026-05-14T09:01:01Z';
+ apply(d,{type:'scanMedia',scheduled:true,account:a.id},{role:'operator',name:'operator'},at);
+ assert.equal(a.cash,7920);assert.equal(d.mixEntries[0].exception,80);assert.equal(first.status,'已暂停');
+ scan();assert.equal(a.cash,7920);
+ recharge(200,'新入账');assert.throws(()=>resume(),/占款/);
+ assign();approve();assert.throws(()=>receive(80.01,'多收'),/剩余/);
+ receive(80,'超扣补回');assert.equal(a.cash,8120);resume();assert.equal(latest().status,'投放中');
+ run('sharedAssign',{id:first.id,mode:'仅收媒体费',note:'第一条归属'});run('sharedApprove',{id:first.id,ok:true,note:'确认'},'reviewer');
+ check();bill();assert.equal(d.bills[0].due,2100);assert.equal(d.bills[0].received,80);
+ assert.equal(d.bills[0].clientLeft,200);assert.equal(d.bills[0].companyLeft,7920)
+});
+test('同项目新增广告先确认，暂停时保留代投和已接管广告',()=>{
+ const {a,x,d,g,create,latest,scan,run,confirm,spend,first,req,allow}=guardFixture();
+ create({spend:0,group:g.id});scan();const t=latest();
+ spend(200,'正常扫描',first);assert.equal(t.status,'投放中');assert.equal(x.state,'投放中');
+ assert.throws(()=>run('sharedStop',{id:t.id}),/核实/);
+ confirm(t);assert.equal(t.status,'已暂停');
+ req(500);allow();assert.equal(t.stage,'已接管');
+ run('adAction',{op:'开启',ids:[t.ad]});scan();assert.equal(d.ads.find(y=>y.id===t.ad).state,'投放中');
+ assert.throws(()=>run('guardResume',{id:t.id,note:'再次操作'}),/接管/);assert.equal(a.cash,8000)
+});
+test('代投禁止使用客户直充，客户申请退款预留可用余额时触发保护',()=>{
+ const {opening,refund,decide,done,lot,own,a,latest,run,rules}=guardFixture();
+ rules({floor:0});
+ const give=refund(8000,opening);decide(give);done(give);
+ assert.equal(a.cash,200);assert.throws(()=>own(10),/代投预算/);
+ assert.equal(latest().status,'投放中');const hold=refund(200,lot.id);assert.equal(latest().status,'已暂停');assert.equal(a.cash,200);
+ run('mixCancel',{id:hold.id,note:'撤销退款'},'finance');assert.equal(latest().status,'已暂停')
+});
+
+
+test('两套独立账户需权限和资金核验，自投实扣止于独立余额，不写公司账户',()=>{
+ const h=intakeSuite(),{d,a,run,create,scan,latest}=h;
+ const company=d.accounts[1];company.media=a.media;company.code='1002';
+ d.ads=d.ads.filter(x=>x.account!==a.id);
+ const setup=(target,kind,value)=>{
+  target.cash=0;target.credit=0;
+  const send=(type,o,role='operator')=>run(type,{account:target.id,...o},role);
+  send('sharedPolicy',{managed:8000,self:1000,daily:3000,floor:0,warn:80,reason:'独立运营',auto:true,canPause:true});
+  send('mixPolicy',{rule:'本方优先',agreement:'独立资金'});
+  send('mixFund',{kind,value,memo:'到账-'+target.id});
+  send('moneyDecision',{id:d.flows[0].id,ok:true,comment:'核对'},'reviewer')
+ };
+ setup(a,'客户直接充值',200);setup(company,'公司垫资充值',7000);
+ const pair={peer:company.id,cut:0,warn:300,frequency:1,scope:'授权单条暂停',note:'单条启停确认',separate:true,acl:true};
+ assert.throws(()=>run('guardPair',{...pair,acl:false}),/核实/);
+ assert.throws(()=>run('guardPair',{...pair,peer:a.id}),/编号不同/);
+ run('guardPair',pair);assert.equal(company.guard.peer,a.id);
+ assert.throws(()=>run('mixFund',{kind:'公司垫资充值',value:500,memo:'误转'}),/专户/);
+ assert.throws(()=>create({account:company.id}),/权限拦截/);
+ create({spend:0});scan();const t=latest();
+ run('guardConfirm',{id:t.id,note:'客户自投'});
+ run('guardSpend',{id:t.source,value:280,mode:'仅在媒体扣款'});
+ assert.equal(t.status,'投放中');assert.equal(d.outsidePool[0].status,'已暂停');assert.equal(a.cash,200);
+ scan();assert.equal(t.before,200);assert.equal(a.cash,0);assert.equal(company.cash,7000);
+ assert.equal(t.stop,'专户余额停投');assert.equal(d.mixEntries[0].exception,undefined);
+ assert.throws(()=>create({spend:1}),/余额已用尽/);
+ assert.throws(()=>run('requestIntake',{id:t.id}),/专户禁止/)
+});
+
