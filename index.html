@@ -380,6 +380,19 @@ dialog{border:0;border-radius:16px;color:var(--ink);padding:0;width:550px;max-wi
   .pct-key::after { margin-left: 0 }
   .pct-marker { width: 13px }
 }
+.ar-stats{grid-template-columns:repeat(5,minmax(0,1fr));padding:17px 22px;gap:16px}
+.ar-stats>div+div{border-left:1px solid #e5ecf3;padding-left:21px}
+.ar-stats strong{margin:4px 0;color:#102542;font-variant-numeric:tabular-nums}
+.ar-stats small:last-child{font-size:12px;color:#677d97}
+.ar-meter{display:inline-flex;align-items:center;gap:12px;min-width:96px}
+.ar-meter span{display:block;height:6px;width:74px;background:#eef2fb;border-radius:8px;overflow:hidden}
+.ar-meter i{display:block;background:#2969ff;height:100%;border-radius:8px}
+.ar-caption{color:#637690;font-size:12px;margin:0 3px;line-height:1.8}
+.ar-part{display:grid;gap:10px;padding:2px 0 14px;border-bottom:1px solid #e5ebf2}
+.ar-part:last-child{border-bottom:0;padding-bottom:0}
+.ar-part .infoGrid{grid-template-columns:1fr 1fr}
+.ar-part .infoGrid>div{overflow-wrap:anywhere}
+.ar-part .vx-item{gap:9px}
 </style></head><body><div id="app"></div><dialog id="sheet"></dialog><div id="toast" role="status" hidden></div><script>
 "use strict";
 const root=document.querySelector('#app'),modal=document.querySelector('#sheet'), $=id=>document.getElementById(id);
@@ -408,6 +421,7 @@ function popup(title,body,actions=''){modal.innerHTML=`<div class="pad stack"><d
 function go(page,replace=false){
  if(modal.open)modal.close();
  clearTimeout(timer);$('toast').hidden=true;
+ if(page==='attrib'){page='attrib4';replace=true}
  if(!PC.handles(page)){page='desk';replace=true}
  S.page=page;
  try{if(location.hash!=='#'+page)history[replace?'replaceState':'pushState']({page},'','#'+page)}catch{}
@@ -910,7 +924,7 @@ function lead4(c){
   if(!/^[\w-]+$/.test(order))fail('请使用字母、数字、短横线或下划线填写示例单号');
   const existing=d.leads.find(l=>l.order===order&&d.accounts.find(t=>t.id===l.account)?.client===a.client);
   if(existing){
-   v.stage='重复拦截';v.duplicate=true;
+   v.stage='重复拦截';v.duplicate=true;v.order=order;
    audit('跨媒体线索去重',v.id+' · 相同客户业务单号，已拦截重复提交');return
   }
   const l=add('leads','LID',{order,visit:q.lost?'':v.no,name,stage:'报名',value:0,bucket:(d.seq*37+9)%100,updated:at,owner:a.owner});
@@ -1906,7 +1920,7 @@ function authScreen(){
 }
 function filters(s){
  const lists=[['client','全部客户',[...new Set(data.accounts.map(a=>a.client))].map(v=>[v,v])],['media','全部媒体',['巨量引擎','腾讯广告'].map(v=>[v,v])],['account','全部账户',data.accounts.filter(accountFilter).map(a=>[a.id,`${a.name} · ${a.code}`])]];
- const withTime=['insights','desk','break4','wear4'].includes(S.page);
+ const withTime=['insights','desk','break4','wear4','attrib4'].includes(S.page);
  return `<div class="pc-filters between"><div class="row">${lists.map(([k,n,li])=>`<select data-pc="${k}" aria-label="${n}">${opts([['',n],...li],f[k])}</select>`).join('')}${f.client||f.media||f.account?compact('reset','清除筛选'):''}</div>
  ${withTime?`<div class="row pc-time"><div class="pc-switch">${[[1,'今日'],[7,'近7天'],[30,'近30天']].map(([id,n])=>`<button data-act="pc-period" data-id="${id}" class="${s.days===id&&today===f.to?'active':''}">${n}</button>`).join('')}</div>
  ${btn('period',icon('calendar',16)+' '+f.from.slice(5).replace('-','/')+' – '+f.to.slice(5).replace('-','/')+' '+icon('more',14),'','custom',`title="${f.from} 至 ${f.to}"`)}</div>`:`<small class="muted">${s.accounts.length} 个账户</small>`}</div>`
@@ -2337,9 +2351,9 @@ function seedFour(d,when){
  return d
 }
 const sections4=[
- ['运营工作台','desk',['desk']],['客户中心','accounts',['clients4']],['媒体中心','auth',['accounts','media4']],['投放管理','ads',['plans','project4','flight4','audit4','templates4']],['素材中心','assets',['creative4','wear4']],['资产中心','projects',['lib4']],['智能投放','setup',['rules4','runs4']],['数据中心','insights',['insights','break4','imports']],['转化中心','hub',['crm4','trace4','return4','mapping4']],['预算中心','budget',['budget','limits4','risks']],['财务中心','report',['cash4','statements4']],['任务中心','clock',['jobs4','sync4']],['审批中心','approve',['queue4','approve']],['系统管理','audit',['staff4','audit']]
+ ['运营工作台','desk',['desk']],['客户中心','accounts',['clients4']],['媒体中心','auth',['accounts','media4']],['投放管理','ads',['plans','project4','flight4','audit4','templates4']],['素材中心','assets',['creative4','wear4']],['资产中心','projects',['lib4']],['智能投放','setup',['rules4','runs4']],['数据中心','insights',['insights','break4','imports']],['转化中心','hub',['crm4','attrib4','trace4','return4','mapping4']],['预算中心','budget',['budget','limits4','risks']],['财务中心','report',['cash4','statements4']],['任务中心','clock',['jobs4','sync4']],['审批中心','approve',['queue4','approve']],['系统管理','audit',['staff4','audit']]
 ];
-Object.assign(pages,{limits4:'预算分配',clients4:'客户与合同',media4:'授权与分组',project4:'投放项目',flight4:'广告管理',audit4:'媒体审核',templates4:'投放模板',creative4:'创意素材库',wear4:'素材表现',lib4:'投放资产',rules4:'自动规则',runs4:'执行与提醒',break4:'细分报表',crm4:'线索管理',trace4:'点击与到访',return4:'回传记录',mapping4:'回传策略',cash4:'资金与流水',statements4:'对账与利润',jobs4:'任务记录',sync4:'同步设置',queue4:'待办审批',staff4:'团队与权限',accounts:'媒体账户'});
+Object.assign(pages,{limits4:'预算分配',clients4:'客户与合同',media4:'授权与分组',project4:'投放项目',flight4:'广告管理',audit4:'媒体审核',templates4:'投放模板',creative4:'创意素材库',wear4:'素材表现',lib4:'投放资产',rules4:'自动规则',runs4:'执行与提醒',break4:'细分报表',crm4:'线索管理',attrib4:'归因分析',trace4:'点击与到访',return4:'回传记录',mapping4:'回传策略',cash4:'资金与流水',statements4:'对账与利润',jobs4:'任务记录',sync4:'同步设置',queue4:'待办审批',staff4:'团队与权限',accounts:'媒体账户'});
 const section4=p=>sections4.find(x=>x[2].includes(p));
 const rows4=(key,s=scope())=>data[key].filter(x=>s.ids.has(x.account));
 const finance=()=>isOp()||user.role==='finance';
@@ -2437,7 +2451,8 @@ function top4(p,s){
   clients4:['新增客户',()=>customer4()],project4:['新建项目',()=>selectA(project4)],flight4:['批量建广告',()=>selectA(newAds4)],templates4:['新建模板',()=>selectA(template4)],creative4:['上传素材',()=>selectA(upload4)],lib4:['新增资产',()=>selectA(asset4)],rules4:['新建规则',()=>selectA(rule4)],crm4:['模拟广告点击',()=>tryVisit4()],staff4:['权限配置',()=>staffIntro4()],cash4:['新建资金单',()=>selectA(fund4)],statements4:['生成对账单',()=>selectA(bill4)],media4:['新增账户',()=>editAccount()],sync4:['批量同步',()=>batchSync4()],audit4:['同步审核',()=>selectA(a=>syncOne4(a,'审核同步'))]
  };
  const c=create[p],can=p==='staff4'?user.role==='admin':['cash4','statements4'].includes(p)?finance():isOp();
- if(p==='desk')return b4('业务流程',guide4)+btn('export',icon('download',15)+' 导出报表')+(isOp()?prime(icon('plus',15)+' 新建广告',()=>selectA(newAds4)):'');
+ if(p==='attrib4')return b4(icon('download',15)+' 导出明细',()=>attrExport4(s))+act4(()=>prime('模拟广告点击',()=>tryVisit4()));
+ if(p==='desk')return link('attrib4',icon('attrib',15)+' 归因分析','sm')+b4('业务流程',guide4)+btn('export',icon('download',15)+' 导出报表')+(isOp()?prime(icon('plus',15)+' 新建广告',()=>selectA(newAds4)):'');
  if(!is4(p))return topActions(p);
  return (p==='queue4'&&!team?b4('切换角色',role4):'')+(c&&can?prime(icon('plus',15)+' '+c[0],c[1]):'')+(p==='break4'?prime(icon('download',15)+' 导出',()=>detailReport4(s,true)):'')
 }
@@ -2450,6 +2465,7 @@ function tools4(choices=[],placeholder='搜索名称或编号'){
 function page4(p,s){
  if(p==='limits4')return limits4(s);
  if(p==='clients4')return clients4();
+ if(p==='attrib4')return attrPage4(s);
  if(p==='staff4')return staff4();
  if(p==='queue4')return inbox4(s);
  if(!s.accounts.length)return sectionBox('账户范围',hint(data.accounts.length?'当前条件下没有可用账户，请清除筛选':'还没有分配媒体账户'));
@@ -2721,6 +2737,100 @@ function mapping4(a){
  const t=policy4(a);
  form4('编辑回传策略',[['',esc(acc4(a)),'hint'],['stage','回传事件',['报名','有效','成交'],t.stage],['ratio','回传比例（%）','number',t.ratio],['window','点击归因窗口（天）','number',t.window],['','窗口可设 1 至 30 天。比例按线索固定分组抽取。策略对后续事件生效，已送达事件不会补发。','hint']],'保存策略',o=>change4({...o,type:'relayConfig',account:a.id}))
 }
+
+// 归因视图只读取授权范围内的明细，不用媒体汇总数据推断个人来源。
+function attrRows4(s){
+ const accounts=new Map(s.accounts.map(x=>[x.id,x]));
+ const ads=new Map(rows4('ads',s).map(x=>[x.account+'/'+x.id,x]));
+ const visits=rows4('visits',s);
+ const leads=rows4('leads',s);
+ const byLead=new Map(leads.map(l=>[l.account+'/'+l.id,l]));
+ const byOrder=new Map(leads.filter(l=>l.order).map(l=>[JSON.stringify([accounts.get(l.account).client,l.order]),l]));
+ const byVisit=new Map(leads.filter(l=>l.visit).map(l=>[l.account+'/'+l.visit,l]));
+ const receipt=aggregate(rows4('relay',s),r=>r.account+'/'+r.lead);
+ const seen=new Set(),list=[];
+ function append(v,l){
+  const account=l?.account||v.account,acc=accounts.get(account),at=v?.at||l.at,day=stamp(at).slice(0,10);
+  if(day<f.from||day>f.to)return;
+  const dupe=!!v?.duplicate;
+  const original=dupe&&v.order?byOrder.get(JSON.stringify([acc.client,v.order])):null;
+  const matched=!!(l&&v?.bound&&v.click&&v.ad&&l.visit&&v.no===l.visit&&l.account===v.account);
+  const result=dupe?'重复拦截':!l?'未提交':matched?'已归因':'未归因';
+  const ad=v&&ads.get(account+'/'+v.ad);
+  const events=l?(receipt.get(account+'/'+l.id)||[]):[];
+  const failures=events.filter(e=>e.status==='失败');
+  const sent=events.filter(e=>e.status==='已送达');
+  const status=failures.length?'失败':sent.length?'已送达':events[0]?.status||'—';
+  const reason=dupe?'相同客户业务单号已受理，本次提交未新增线索，保留首次记录。':
+   !l?'还没有收到表单，当前只有访问记录。':
+   !matched?(!l.visit?'客户提交时未提供到访编号。即使有广告点击记录，也不能把该线索分给某条广告。':'未能核对该账户下已绑定的原始点击，暂不认领来源。'):
+   '客户单号首次受理。表单到访编号与该账户下绑定的访问一致，来源归到这次点击对应的广告。';
+  list.push({acc,v,l,original,ad,at,matched,dupe,events,result,status,reason,failures,sent})
+ }
+ for(const v of visits){
+  const l=v.duplicate?null:byLead.get(v.account+'/'+v.lead)||(v.no&&byVisit.get(v.account+'/'+v.no))||null;
+  if(l&&seen.has(l.id))continue;
+  if(l)seen.add(l.id);
+  append(v,l)
+ }
+ for(const l of leads)if(!seen.has(l.id))append(null,l);
+ return list.sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))
+}
+function attrSelection4(s){
+ return attrRows4(s).filter(({acc,v,l,ad,result,status,events})=>
+   (!category4||category4===result||category4==='回传失败'&&status==='失败')&&
+   searchHit(acc.client,acc.media,acc.name,acc.code,v?.click,v?.no,v?.ad,ad?.name,v?.order,l?.visit,l?.order,l?.id,events.map(e=>e.why).join(' ')))
+}
+function attrExport4(s){
+ const rs=attrSelection4(s);
+ if(!rs.length)return toast('当前条件下没有明细可导出');
+ download('归因分析-'+f.from+'至'+f.to+'.csv',[
+  ['记录时间（北京时间）','客户','账户','入口媒体','点击编号','访问登记编号','客户业务单号','线索编号','表单到访编号','归因结果','归属媒体','归属广告编号','线索阶段','归因成交额（元）','送达事件数','失败事件数','事件与回执','判断依据'],
+  ...rs.map(({v,l,acc,matched,at,result,sent,failures,events,reason})=>[stamp(at),acc.client,acc.code,v?acc.media:'',v?.click||'',v?.no||'',l?.order||v?.order||'',l?.id||'',l?.visit||'',result,matched?acc.media:'',matched?v.ad:'',l?.stage||'',matched&&l.stage==='成交'?l.value:0,sent.length,failures.length,events.map(e=>e.stage+' · '+e.status+' · '+e.why).join(' / '),reason])
+ ])
+}
+function attrDetail4(r){
+ const {acc,v,l,ad,result,matched,events,reason}=r;
+ const one=(title,body)=>`<div class="ar-part"><b>${title}</b>${info(body)}</div>`;
+ const ref=matched?esc(acc.media+' · '+v.ad):'—';
+ const reactions=events.map(e=>`<div class="vx-item"><b>${esc(e.stage)}</b>${v4tag(e.status)}<span>${esc(e.why)}</span><small>${esc(stamp(e.at))} · 尝试 ${e.tries} 次</small>${isOp()&&e.status==='失败'?action4('重试回传',()=>retry4(e,true)):''}</div>`).join('');
+ pop4('归因详情 · '+result,`<div class="note ${matched?'good':result==='未归因'?'warn':''}">${reason}</div>`+
+  one('点击与访问',[['入口媒体',v?esc(acc.media):'—'],['媒体点击编号',esc(v?.click||'—')],['登记到访编号',esc(v?.no||'—')],['客户',esc(acc.client)],['媒体账户',esc(acc.code)],['广告编号',esc(v?.ad||'—')]])+
+  one('表单与归属',[['业务单号',esc(l?.order||v?.order||(r.dupe?'历史记录未保留':'—'))],['表单到访编号',esc(l?.visit||(l?'未提供':'—'))],['线索',l?esc(l.id+' · '+l.stage):'—'],['归属媒体 / 广告',ref],['广告名称',matched?esc(ad?.name||v.ad):'—'],['归因成交额',matched&&l.stage==='成交'?yuan(l.value):'—']])+
+  (r.dupe?(r.original?'<div class="note">首次受理线索　'+esc(r.original.id)+' · '+(r.original.visit?esc(an(r.original).media):'未归因')+'　'+b4('首单详情',()=>receipt4(r.original))+'</div>':'<p class="muted">当前筛选范围内无法核对首次受理记录。</p>'):'')+
+  `<div class="ar-part"><b>回传事件</b>${reactions||'<p class="muted">本条记录没有产生回传事件。</p>'}</div>`,
+  l?b4('线索详情',()=>receipt4(l))+act4(()=>['报名','有效'].includes(l.stage)?prime('跟进线索',()=>qualify4(l)):''):
+   !r.dupe&&v?act4(()=>prime('继续模拟提交',()=>landing4(v))):'')
+}
+
+
+function attrSummary4(rows){
+ const matched=rows.filter(x=>x.matched),won=matched.filter(x=>x.l.stage==='成交');
+ return {visits:rows.filter(x=>x.v).length,forms:rows.filter(x=>x.l||x.dupe).length,dupes:rows.filter(x=>x.dupe).length,leads:rows.filter(x=>x.l).length,assigned:matched.length,
+  valid:matched.filter(x=>['有效','成交'].includes(x.l.stage)).length,won:won.length,amount:won.reduce((n,x)=>n+Math.round(x.l.value*100),0)/100,
+  sent:matched.filter(x=>x.sent.length).length,failures:rows.filter(x=>x.failures.length).length}
+}
+function attrPage4(s){
+ const rows=attrSelection4(s),m=attrSummary4(rows);
+ const percent=m.leads?fmt(m.assigned/m.leads*100,1)+'%':'—';
+ const metrics=[['表单提交',fmt(m.forms),'已拦截重复 '+fmt(m.dupes)+' 次'],['去重线索',fmt(m.leads),'未归因 '+fmt(m.leads-m.assigned)+' 条'],['已归因线索',fmt(m.assigned),'归因率 '+percent],['回传已送达',fmt(m.sent),'有失败事件 '+fmt(m.failures)+' 条'],['归因成交额',cost(m.amount),'成交 '+fmt(m.won)+' 笔']];
+ const summary=`<div class="vx-summary ar-stats">${metrics.map(([name,num,desc])=>`<div><small>${name}</small><strong>${num}</strong><small>${desc}</small></div>`).join('')}</div>`;
+ const byMedia=[...aggregate(rows.filter(x=>x.v),x=>x.acc.media)].map(([key,items])=>({key,...attrSummary4(items)})).sort((a,b)=>b.assigned-a.assigned||a.key.localeCompare(b.key,'zh'));
+ const totals=sectionBox('媒体归因对比',grid(['入口媒体','访问记录','提交','重复拦截','已归因线索','有效（含成交）','已送达线索','成交笔数','归因成交额'],byMedia,t=>[
+  mediaLabel({media:t.key}),fmt(t.visits),fmt(t.forms),fmt(t.dupes),`<div class="ar-meter"><b>${fmt(t.assigned)}</b><span><i style="width:${m.assigned?100*t.assigned/m.assigned:0}%"></i></span></div>`,fmt(t.valid),fmt(t.sent),fmt(t.won),yuan(t.amount)
+ ],'当前范围没有到访明细',false),
+  '<small class="muted">按到访日期筛选 · 仅统计品创有明细的记录</small>');
+ const list=sectionBox('归因明细',grid(['点击时间 / 客户','入口媒体 / 广告','客户单号 / 线索','表单到访编号','归因结果','回传状态','操作'],rows,r=>{
+  const {acc,v,l,at,matched,result,status,sent,failures}=r;
+  return [line(stamp(at),esc(acc.client)),v?line(mediaLabel(acc),esc(v.ad)):'—',l?line(esc(l.order),esc(l.id)+' · '+esc(l.stage)):r.dupe?line(esc(v.order||'历史未留单号'),'未新增线索'):'—',
+   esc(l?.visit||(l?'未提供':'—')),line(tag(result,matched?'good':result==='未归因'?'warn':'gray'),matched?esc(acc.media):''),
+   status==='—'?'—':line(v4tag(status),failures.length?'待重试 '+failures.length+' 次':sent.length?'已送达 '+sent.length+' 次':''),
+   action4('查看链路',()=>attrDetail4(r))]
+ },'没有符合条件的记录，可调整日期和筛选项'),tools4(['已归因','未归因','重复拦截','未提交','回传失败'],'广告、点击或单号'));
+ return summary+totals+list+`<div class="ar-caption">按同一客户的业务单号去重，保留首次受理记录。已归因表示表单到访编号匹配原点击。送达按至少成功一次的线索去重，回传失败不改变来源。媒体汇总报表中的转化量不参与此处计算。</div>`
+}
+
+
 function leads4(s,p){
  if(p==='mapping4')return sectionBox('按账户设置回传条件',grid(['客户 / 账户','原始媒体','回传事件','比例','归因窗口','操作'],s.accounts,a=>{const t=policy4(a);return [aName(a),mediaLabel(a),t.stage,t.ratio+'%',t.window+' 天',act4(()=>action4('编辑策略',()=>mapping4(a)))||'—']}))+`<div class="note">品创根据到访编号查找原始媒体、账户和点击。无编号、过期或不符合条件时保留记录，不向其他媒体尝试发送。</div>`;
  if(p==='trace4')return sectionBox('到访链路',grid(['媒体 / 账户','广告编号','点击编号','品创到访编号','到访时间','进度','操作'],rows4('visits',s).filter(x=>searchHit(x.click,x.ad,x.no)&&(!category4||category4===x.stage)),x=>[acct(x),x.ad,x.click,x.no||'待登记',stamp(x.at),v4tag(x.stage),x.duplicate?action4('查看原因',()=>landing4(x)):x.lead?action4('查看线索',()=>receipt4(find4('leads',x.lead))):act4(()=>action4('继续模拟 ↗',()=>landing4(x)))||'—']),tools4(['已打开','已登记','已绑定','已提交','重复拦截'],'广告、点击或到访编号'));

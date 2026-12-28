@@ -102,6 +102,7 @@ test('两家媒体重复提交同一客户业务单号时只认首单，重试�
   run({type:'register',id});run({type:'bindVisit',id});run({type:'submitLead',id,name:'小禾',fault:true,order:'B101'});
  }
  assert.equal(d.leads.length,1);assert.equal(d.visits[0].stage,'重复拦截');
+ assert.equal(d.visits[0].order,'B101');assert.equal(d.visits[0].lead,undefined);
  assert.equal(d.relay.length,1);const e=d.relay[0];assert.equal(e.account,d.accounts[0].id);assert.equal(e.status,'失败');
  const q={type:'retryLead',id:e.id,account:e.account};save(q);assert.throws(()=>save(q),/禁止重复/);
  assert.equal(d.rows.reduce((v,r)=>v+r.conversions,0),1);

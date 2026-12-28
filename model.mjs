@@ -493,7 +493,7 @@ function lead4(c){
   if(!/^[\w-]+$/.test(order))fail('请使用字母、数字、短横线或下划线填写示例单号');
   const existing=d.leads.find(l=>l.order===order&&d.accounts.find(t=>t.id===l.account)?.client===a.client);
   if(existing){
-   v.stage='重复拦截';v.duplicate=true;
+   v.stage='重复拦截';v.duplicate=true;v.order=order;
    audit('跨媒体线索去重',v.id+' · 相同客户业务单号，已拦截重复提交');return
   }
   const l=add('leads','LID',{order,visit:q.lost?'':v.no,name,stage:'报名',value:0,bucket:(d.seq*37+9)%100,updated:at,owner:a.owner});
