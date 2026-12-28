@@ -782,6 +782,14 @@ label.ua-who{cursor:pointer;font-size:14px}
 @media (max-width:1300px){.pc-app #rail .pc-teach{gap:8px;padding-left:11px;padding-right:5px}.pc-app #rail .pc-teach small{font-size:10px}}
 @media (max-width:1040px){.pc-app .pc-head .pc-stamp{display:none}}
 @media (max-width:600px){.pc-app .pc-head .pc-tutor-start span{display:none}.pc-app .pc-head .row:last-child{flex-wrap:wrap}.pc-app .pc-head .row:last-child .btn{min-height:33px;gap:4px}.pc-app .pc-head .row:last-child .btn:not(.sm){padding:5px 7px}.pc-app .pc-head .row:last-child .btn svg{display:none}}
+
+.pc-app .pc-head .pc-dual-link{color:#046b5a;background:#eefaf7;border:1px solid #b3e5dc;font-weight:600}
+.pc-app .pc-head .pc-dual-link:hover{background:#d8f5ef}
+.pc-tutor-guide.pc-dual-link{margin-top:9px;background:#eff5ff;border-color:#d2e1ff;color:#13549e}
+.pc-app #rail .pc-dual-link small{font-size:10px}
+@media(max-width:1240px){.pc-app .pc-head .pc-stamp,.pc-app .pc-tutor-start span{display:none}}
+@media(max-width:1080px){.pc-app .pc-head .row:last-child{flex-wrap:wrap}.pc-app .pc-head .row:last-child .btn{padding:6px 9px;gap:5px}}
+@media(max-width:600px){.pc-app .pc-head .row:last-child{gap:5px}.pc-app .pc-head .row:last-child .btn:not(.sm){padding:4px 6px;font-size:12px}}
 </style></head><body><div id="app"></div><dialog id="sheet"></dialog><div id="toast" role="status" hidden></div><script>
 "use strict";
 const SCENE="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 940 560\" preserveAspectRatio=\"xMidYMid slice\">\n<defs>\n<linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\".1\" y2=\"1\"><stop stop-color=\"#6ebbe4\"/><stop offset=\".35\" stop-color=\"#b7dded\"/><stop offset=\".61\" stop-color=\"#ffe3bd\"/><stop offset=\"1\" stop-color=\"#fcbb82\"/></linearGradient>\n<linearGradient id=\"snow\" x2=\".36\" y2=\"1\"><stop stop-color=\"#fff8eb\"/><stop offset=\".5\" stop-color=\"#caddeb\"/><stop offset=\"1\" stop-color=\"#689abd\"/></linearGradient>\n<linearGradient id=\"shade\" x2=\".05\" y2=\"1\"><stop stop-color=\"#325b91\"/><stop offset=\".75\" stop-color=\"#7eb4c9\"/><stop offset=\"1\" stop-color=\"#b9d5d2\"/></linearGradient>\n<linearGradient id=\"hill\" x2=\".1\" y2=\"1\"><stop stop-color=\"#588ca7\"/><stop offset=\"1\" stop-color=\"#97cbc4\"/></linearGradient>\n<linearGradient id=\"lake\" x2=\".1\" y2=\"1\"><stop stop-color=\"#bef1e4\"/><stop offset=\"1\" stop-color=\"#238499\"/></linearGradient>\n<g id=\"tree\" fill=\"currentColor\"><path d=\"M0 0l-6 21h3l-7 13h5l-9 16h11v6h5v-6h11L5 34h5L3 21h3z\"/></g>\n<g id=\"ridge\">\n<use href=\"#tree\" transform=\"translate(0 8) scale(.72)\"/><use href=\"#tree\" transform=\"translate(12 -6) scale(1.18)\"/><use href=\"#tree\" transform=\"translate(24 6) scale(.9)\"/><use href=\"#tree\" transform=\"translate(34 12) scale(.7)\"/><use href=\"#tree\" transform=\"translate(47 -14) scale(1.3)\"/><use href=\"#tree\" transform=\"translate(59 10) scale(.82)\"/>\n</g>\n</defs>\n<path fill=\"url(#sky)\" d=\"M0 0H940V560H0z\"/>\n<circle cx=\"601\" cy=\"138\" r=\"92\" fill=\"#ffedcd\" opacity=\".26\"/><circle cx=\"601\" cy=\"138\" r=\"64\" fill=\"#fff4ca\"/>\n<path d=\"M560 144h190l-49-6-24-9-40 8h-31zM50 123h300l-73-5-39-19-35 7-22-6-49 14zM292 179h165l-40-8-36-4z\" fill=\"#fff6e8\" opacity=\".65\"/>\n<path d=\"M0 311l149-107 29 14 69-70 51 51 16-7 95 61 82-51 51 18 45-10 59 19 77-71 22 1 16-21 54 49 35-14 90 33v187H0\" fill=\"#90b4cb\"/>\n<path fill=\"url(#shade)\" d=\"M0 305L250 192l39 27 48-27 47-54 23-11 38-54 33 51 14 8 68 79 27-21 120 88 125-33 108 45v125H0\"/>\n<path d=\"M127 261l123-69 41 29 46-29 47-54 23-11 38-54-13 62-18 11-32 60 38-33-12 49-67 65 10-50-22 10 6-33-25 14-21 17-40-37-44 45z\" fill=\"url(#snow)\"/>\n<path fill=\"#fff9f0\" d=\"M341 188l43-50 23-11 38-54-13 42-27 30-8 24-15-11zM445 73l33 51 14 8 68 79-78-61-3-17-12 5z\"/>\n<path fill=\"#527da6\" d=\"M448 129l16 58 24 14 78 71-76-46 8 21-49-40 14 42-32-29 9-55zM583 194l47 60-51-28-25 4z\"/>\n<path fill=\"url(#hill)\" d=\"M0 220l114 36 92 17 84 22 120 48 65-10 112-60 86-17 94-53 45 2 128-67v285H0z\"/>\n<path fill=\"#458198\" d=\"M0 258l105 21 78 45 36-5 72 35 104 19-43 27H0zM940 222l-116 58-60 2-94 42-157 49-32 31h459z\"/>\n<path fill=\"url(#lake)\" d=\"M0 370h940v190H0z\"/>\n<path fill=\"#e8f5dc\" opacity=\".73\" d=\"M226 379h394l-239 7zM370 392h130l57 4H401zM443 407h144l-42 5zM403 446h210l-98 7zM379 482h123l-28 4z\"/>\n<path fill=\"#23617a\" d=\"M0 309l162 32 41 16 73 13 41 13 73 9-38 5H0zM940 280l-75 27-80 47-116 21-49 13 103 7h217z\"/>\n<g color=\"#23617a\"><use href=\"#ridge\" transform=\"translate(241 351) scale(.5)\"/><use href=\"#ridge\" transform=\"translate(714 322) scale(.84)\"/><use href=\"#ridge\" transform=\"translate(770 293) scale(1.4)\"/></g>\n<path fill=\"#1b5368\" d=\"M0 323l109 33 55 36 112 40 108 9 49 24 44 47 241 48H0zM940 297l-114 47-98 69-148 37-44 110h404z\"/>\n<g color=\"#1b5368\"><use href=\"#ridge\" transform=\"translate(128 297) scale(2.1)\"/><use href=\"#ridge\" transform=\"translate(225 349) scale(1.6)\"/><use href=\"#ridge\" transform=\"translate(307 400) scale(.9)\"/><use href=\"#ridge\" transform=\"translate(668 369) scale(1.15)\"/><use href=\"#ridge\" transform=\"translate(734 314) scale(2)\"/></g>\n<path fill=\"#123950\" d=\"M0 320l191 67 120 104 106 19 31 50H0zM940 314L704 441l-92 23-57 38-94 58h479z\"/>\n<g color=\"#123950\"><use href=\"#ridge\" transform=\"translate(25 192) scale(5)\"/><use href=\"#ridge\" transform=\"translate(206 314) scale(3.5)\"/><use href=\"#ridge\" transform=\"translate(623 404) scale(1.1)\"/><use href=\"#ridge\" transform=\"translate(795 159) scale(5.7)\"/></g>\n<path d=\"M287 560l43-41 130-37 36-33 62 3 30 58 81 10 42 40z\" fill=\"#d98e56\"/><path d=\"M287 560l43-41 130-37 36-33 35 2-58 45-71 11 44 4-60 9z\" fill=\"#f8c884\"/><path d=\"M446 560l57-46 28-63 27 1-14 42 20 4-29 19 98 43z\" fill=\"#905957\"/>\n<g transform=\"translate(512 396)\"><path d=\"M-6 24l-5 31h6l6-21 6 21h6L6 23z\" fill=\"#142e43\"/><path d=\"M-6 9l8-2 8 6-3 20-16-1-2-15z\" fill=\"#f6552c\"/><circle cy=\"4\" r=\"6\" fill=\"#1b3046\"/><rect x=\"-11\" y=\"11\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#ffad39\"/><path d=\"M10 17l6 8 5-4m0-4l5 40\" stroke=\"#142f44\" stroke-width=\"2.5\" fill=\"none\"/></g>\n<path d=\"M653 69q6-2 11 4 4-6 12-6m-3 16q6-1 10 3 2-5 11-5\" fill=\"none\" stroke=\"#295577\" stroke-width=\"2.2\"/>\n</svg>";
@@ -3898,7 +3906,7 @@ function paint(){
  const p=S.page;
  document.title=(pages[p]||'工作台')+' · 品创dsp';
  if(!user){root.innerHTML=authScreen();return}
- if(isTraining4(p)){if(current==='imports')PcImport.reset();current=p;prepare4(p);return openTeaching4(p)}
+ if(isTraining4(p)){if(current==='imports')PcImport.reset();current=p;prepare4(p);return isDual4(p)?openDual4(p):openTeaching4(p)}
  prepare4(p);if(current!==p){
   if(current==='imports')PcImport.reset();
   pageNo=1;query='';status=mark;mark='';sortKey='spend';asc=false;current=p
@@ -4369,7 +4377,7 @@ function role4(){
 function nav4(p,s){
  const inbox=s.tasks.length+rows4('plans',s).filter(x=>x.state==='pending').length+rows4('flows',s).filter(x=>x.state==='待审批').length+rows4('bills',s).filter(x=>x.state==='待核对').length;
  const counts={queue4:inbox,jobs4:rows4('jobs',s).filter(j=>!j.ok).length,budget:s.risks.length};
- return `<div class="vx-nav">${sections4.map(([title,key,links],i)=>`${i===1?studyLink4('side')+'<div class="railgroup">客户与投放</div>':i===7?'<div class="railgroup">运营与管理</div>':''}<button class="navitem ${links.includes(p)?'on':''}" data-go="${links[0]}">${icon(key,17)}${title}${counts[links[0]]?`<small>${counts[links[0]]}</small>`:''}</button>`).join('')}</div>`
+ return `<div class="vx-nav">${sections4.map(([title,key,links],i)=>`${i===1?studyLink4('side')+dualEntry4('side')+'<div class="railgroup">客户与投放</div>':i===7?'<div class="railgroup">运营与管理</div>':''}<button class="navitem ${links.includes(p)?'on':''}" data-go="${links[0]}">${icon(key,17)}${title}${counts[links[0]]?`<small>${counts[links[0]]}</small>`:''}</button>`).join('')}</div>`
 }
 function tabs4(p){
  const section=section4(p);
@@ -4394,14 +4402,14 @@ function guide4(){
  ['回传与成交','点击在投广告，提交表单，再跟进线索','crm4'],
  ['月末核账','按消耗和费率出账，由另一名成员核对后登记结算','statements4']
  ];
- pop4('广告代理业务流程',`${studyLink4('guide')}<div class="note">每一步共用同一客户和账户。媒体、外站、充值及回传为模拟操作。示例中可直接使用已有在投广告。${team?'':'点击右上角姓名可切换审批人或系统管理员。'}</div><div class="vx-guide">${pages.map(([title,desc,key],i)=>`<button data-go="${key}"><i>${i+1}</i><div><b>${title}</b><small>${desc}</small></div>${icon('next',15)}</button>`).join('')}</div>${team?'':'<div class="note">专项教学区使用独立数据，保留原版分步演练。</div>'+cells4([link('home','授权到投放','sm'),link('hub','统一回传','sm')])}`)
+ pop4('广告代理业务流程',`${studyLink4('guide')}${dualEntry4('guide')}<div class="note">每一步共用同一客户和账户。媒体、外站、充值及回传为模拟操作。示例中可直接使用已有在投广告。${team?'':'点击右上角姓名可切换审批人或系统管理员。'}</div><div class="vx-guide">${pages.map(([title,desc,key],i)=>`<button data-go="${key}"><i>${i+1}</i><div><b>${title}</b><small>${desc}</small></div>${icon('next',15)}</button>`).join('')}</div>${team?'':'<div class="note">专项教学区使用独立数据，保留原版分步演练。</div>'+cells4([link('home','授权到投放','sm'),link('hub','统一回传','sm')])}`)
 }
 function top4(p,s){
  const create={
   clients4:['新增客户',()=>customer4()],project4:['新建项目',()=>selectA(project4)],flight4:['批量建广告',()=>selectA(newAds4)],templates4:['新建模板',()=>selectA(template4)],creative4:['上传素材',()=>selectA(upload4)],lib4:['新增资产',()=>selectA(asset4)],rules4:['新建规则',()=>selectA(rule4)],crm4:['模拟广告点击',()=>tryVisit4()],staff4:['权限配置',()=>staffIntro4()],cash4:['新建资金单',()=>selectA(fund4)],statements4:['生成对账单',()=>selectA(bill4)],media4:['新增账户',()=>editAccount()],sync4:['批量同步',()=>batchSync4()],audit4:['同步审核',()=>selectA(a=>syncOne4(a,'审核同步'))]
  };
  const c=create[p],can=p==='staff4'?user.role==='admin':['cash4','statements4'].includes(p)?finance():isOp();
- if(p==='desk')return studyLink4('home')+b4('业务流程',guide4)+btn('export',icon('download',15)+' 导出报表')+(isOp()?prime(icon('plus',15)+' 新建广告',()=>selectA(newAds4)):'');
+ if(p==='desk')return studyLink4('home')+dualEntry4('home')+b4('业务流程',guide4)+btn('export',icon('download',15)+' 导出报表')+(isOp()?prime(icon('plus',15)+' 新建广告',()=>selectA(newAds4)):'');
  if(!is4(p))return topActions(p);
  return (p==='queue4'&&!team?b4('切换角色',role4):'')+(c&&can?prime(icon('plus',15)+' '+c[0],c[1]):'')+(p==='break4'?prime(icon('download',15)+' 导出',()=>detailReport4(s,true)):'')
 }
@@ -4823,8 +4831,735 @@ function detailReport4(s,exp){
  if(exp)return download('细分报表-'+slice4+'.csv',[head,...list.map(x=>[x.key,...metrics.map(k=>x[k]===null?'':amount(x[k]))])]);
  return sectionBox('细分报表',grid(head,list,x=>[esc(x.key),...metrics.map(k=>metric(k,x[k]))],'暂无该维度的数据'),`<select id="vx-slice" aria-label="分析维度">${opts(option4(dims),slice4)}</select>`)+`<div class="note">${hourly?'小时维度只汇总示例小时记录及后续模拟报表增量。手工导入的日报不按小时拆分。':'定向维度来自项目设置，素材按广告当前绑定关系统计。没有对应项目的数据计入“未关联”。'}</div>`
 }
+
+// 双媒体练习只重放模拟单据，不读取或提交工作区的业务数据。
+function dualTerms4(share=60,move=3000){
+ const budget=30000;
+ if(!Number.isInteger(share)||share<40||share>70||share%5)share=60;
+ const first=[share*300,30000-share*300],paid=[9000,6000],test=[6000,4000];
+ const maxMove=Math.min(first[0]-paid[0],6000);
+ if(!Number.isInteger(move)||move<0||move%500||move>maxMove)move=3000;
+ const cap=[first[0]-move,first[1]+move],add=cap.map((x,i)=>x-paid[i]);
+ const result=cap.map((x,i)=>Math.round(x*(i?92:96)/100));
+ const rest=result.map((x,i)=>x-test[i]),sum=xs=>xs.reduce((a,b)=>a+b,0);
+ const scale=(i,j,t)=>Math.round(rest[i]*j/t);
+ const phase=[[[76,6,30],[64,10,40]],[[scale(0,124,8400),scale(0,12,8400),scale(0,56,8400)],[scale(1,136,9800),scale(1,12,9800),scale(1,74,9800)]]];
+ const valid=sum(phase.flat().map(x=>x[2]));
+ return {budget,share,move,first,maxMove,paid,test,cap,add,result,rest,phase,valid,spend:sum(result),cpa:sum(result)/valid}
+}
+function dualTraining4(share,move,n,part=0){
+ const deal=dualTerms4(share,move),{first,paid,cap,add,test,result,phase}=deal;
+ const d=v4Init(fresh()),client='杭州栖木整装',period='2026-12',list=[0,1],media=['巨量引擎','腾讯广告'],code=['70112601','82261202'];
+ const users=[{name:'zy',role:'operator'},{name:'秦悦',role:'finance'},{name:'许宁',role:'reviewer'}];
+ const has=(s,p=1)=>n>s||n===s&&part>=p;
+ const day=i=>period+'-'+String(i).padStart(2,'0'),at=(i,hr=9,m=0)=>new Date(Date.UTC(2026,11,i,hr-8,m)).toISOString();
+ const doIt=(i,q,r=0,t=at(1,7))=>apply(d,{account:d.accounts[i]?.id,...q},users[r],t);
+ const ads=[[],[]],plans=[[],[]],samples=[],forms=[];
+ const acct=i=>d.accounts[i],check=(x,msg)=>{if(!x)throw Error(msg)};
+ if(has(1))doIt(0,{type:'client',name:client,owner:'zy',industry:'家装',contact:'zy',contract:'QM-1201',qualification:'已通过',limit:30000,end:'2026-12-31'});
+ if(has(2))for(const i of list){
+  doIt(i,{type:'account',client,media:media[i],code:code[i],name:i?'杭州 · 朋友圈':'杭州 · 信息流',cap:first[i],target:150,owner:'zy'});
+  doIt(i,{type:'pricing',fee:5,rebate:i?2:3},1);
+  doIt(i,{type:'grant',step:'invite'});
+  if(has(3,i+1)){
+   doIt(i,{type:'grant',step:'accept',code:code[i],invite:acct(i).invite});
+   doIt(i,{type:'relayConfig',stage:'有效',ratio:100,window:7})
+  }
+ }
+ function fund(i,v,round,ok){
+  if(!v)return;
+  const dt=round?4:1;
+  for(const kind of ['客户充值','媒体充值']){
+   doIt(i,{type:'fund',kind,value:v,memo:`SK-1201 / ${round?'追加':'首批'}分摊 · ${media[i]}`},1,at(dt,7,10+round*10));
+   if(!ok)break;
+   doIt(i,{type:'moneyDecision',id:d.flows[0].id,ok:true,comment:'客户来款已匹配，复核账户及划拨金额'},2,at(dt,7,10+round*10))
+  }
+ }
+ if(has(4))for(const i of list)fund(i,paid[i],0,has(5,i+1));
+ function proposal(i,round){
+  const date=round?4:1,name=round?'放量':'试投';
+  doIt(i,{type:'plan',amount:round?cap[i]-test[i]:test[i],title:media[i]+' · '+name,start:day(date),end:day(round?10:3),goal:'杭州有房，半年内愿量房，每条有效预约成本不超过 150 元'},0,at(date,7,25));
+  plans[round][i]=d.plans[0]
+ }
+ function publish(i,round){
+  const dt=round?4:1,t=at(dt,7,40),p=plans[round][i],op=q=>doIt(i,q,0,t);
+  doIt(i,{type:'planDecision',id:p.id,approve:true,comment:'校验客户总额、账户余额和计划占用'},2,at(dt,7,35));
+  const resource=(kind,name,extra=name)=>{
+   const existing=d.lib.find(x=>x.account===acct(i).id&&x.kind===kind);
+   if(existing)return existing.id;
+   op({type:'lib',kind,name,extra});return d.lib[0].id
+  };
+  const mat=resource(i?'图片':'视频',i?'装修报价清单':'三居室动线改造');
+  if(!round)for(const state of ['审核中','可用'])op({type:'material',id:mat,state});
+  op({type:'project',name:p.title,plan:p.id,objective:'线索收集',area:'杭州',age:'25–54',device:'不限',page:resource('落地页','栖木量房预约','https://qimu.example.invalid/measure'),event:resource('转化目标','有效预约'),identity:resource('媒体身份',i?'栖木公众号':'栖木抖音号')});
+  op({type:'ads',group:d.groups[0].id,materials:[mat],daily:Math.ceil(p.amount/(round?7:3)),copies:1,bid:150,name:p.title,title:i?'家装预算怎么分？预约量房看明细':'三居室怎么改？预约设计师量房',cta:'预约量房'});
+  ads[round][i]=d.ads[0]
+ }
+ function flight(i,round,on){
+  const ids=[ads[round][i].id],t=on?at(round?4:1,8):at(round?10:3,22);
+  for(const op of (on?['媒体通过','开启']:['暂停']))doIt(i,{type:'adAction',ids,op},0,t)
+ }
+ for(const i of list){
+  if(has(6,i+1))proposal(i,0);
+  if(has(7,i+1))publish(i,0);
+  if(has(8,i+1))flight(i,0,true)
+ }
+ function click(i,round,dt,h,m,who){
+  const t=at(dt,h,m);
+  doIt(i,{type:'startVisit',id:ads[round][i].id},0,t);
+  const v=d.visits[0];
+  return {v,i,t,who,round,dt}
+ }
+ function bind(x){
+  for(const type of ['register','bindVisit'])doIt(x.i,{type,id:x.v.id},0,x.t);
+  return x
+ }
+ function submit(x,order,raw=order,lost=false){
+  doIt(x.i,{type:'submitLead',id:x.v.id,name:x.who,order,lost},0,x.t);
+  const l=d.leads.find(l=>l.order===order);
+  check(l,'业务单没有关联首次线索');
+  Object.assign(x,{l,order,raw,lost,repeat:!!x.v.duplicate});
+  forms.push(x);return x
+ }
+ function qualify(x,ok,fault=false,t=x.t){
+  doIt(x.i,{type:'qualify',id:x.l.id,stage:ok?'有效':'无效',fault,memo:ok?'有自住房，半年内装修，同意量房':'非本市或近期无装修计划'},0,t)
+ }
+ if(has(9,1)){
+  const a=samples[0]=click(0,0,1,9,10,'小禾');
+  if(has(9,2))submit(bind(a),'QM-1001');
+  if(has(9,3)){
+   const b=samples[1]=click(1,0,1,11,20,'小禾');
+   if(has(9,4))submit(bind(b),'QM-1001')
+  }
+ }
+ if(has(11,1))samples[2]=bind(click(0,0,1,12,0,'小满'));
+ if(has(11,2))samples[3]=submit(bind(click(1,0,1,13,5,'小满')),'QM-1002');
+ if(n>=12){
+  const c=samples[4]=bind(click(0,0,1,14,5,'小满'));
+  if(has(12,1))submit(c,'QM-1002','QM-2099');
+  if(has(12,1))samples[5]=submit(bind(click(0,0,1,15,0,'阿衡')),'QM-1003','QM-1003',true)
+ }
+ if(has(13,1))qualify(samples[0],true,false,at(1,16));
+ if(has(13,2))qualify(samples[3],true,true,at(1,16,10));
+ if(has(13,3))doIt(1,{type:'retryLead',id:d.relay.find(e=>e.lead===samples[3].l.id&&e.stage==='有效').id},0,at(1,16,20));
+ function batch(round){
+  const days=round?7:3,start=round?4:1,others=['小川','小满','小禾','阿衡'];
+  // 两个平台的原始表单逐条登记。重复项引用另一账户已经受理的业务单。
+  for(const i of list){
+   const [total,dup,valid]=phase[round][i],keep=total-dup-(round?0:i?1:2);
+   for(let j=0;j<keep;j++){
+    const off=Math.floor(j*days/keep),dt=start+off,h=round||off?9+Math.floor(j%24/4):17;
+    const x=submit(bind(click(i,round,dt,h,j%55,others[j%4])),'HZ-'+round+i+'-'+String(j+1).padStart(3,'0'));
+    const effective=valid-(round?0:1);
+    qualify(x,Math.floor((j+1)*effective/keep)>Math.floor(j*effective/keep))
+   }
+  }
+  for(const i of list){
+   const dup=phase[round][i][1]-(round?0:1);
+   const pool=forms.filter(x=>x.i!==i&&!x.repeat&&!x.lost&&x.round===round);
+   for(let k=0;k<dup;k++){
+    const src=pool[k];
+    submit(bind(click(i,round,start+days-1,19,k,src.who)),src.order)
+   }
+  }
+  for(const i of list){
+   const total=round?deal.rest[i]:test[i];
+   for(let j=0;j<days;j++){
+    const date=day(start+j),ad=ads[round][i],a=acct(i);
+    let row=d.rows.find(x=>x.account===a.id&&x.date===date&&x.campaign===ad.id);
+    if(!row){row={account:a.id,date,campaign:ad.id,name:ad.name,conversions:0};d.rows.push(row)}
+    const target=Math.floor(total*(j+1)/days)-Math.floor(total*j/days);
+    const cost=target-((round&&i&&j===days-1&&!has(18))?200:0);
+    check(cost>=0&&cost<=ad.daily&&cost<=a.cash,'日消耗超过可用限额');
+    // 模拟媒体日结报表以账户、广告和日期覆盖，补拉差额只入账一次。
+    row.spend=cost;row.clicks=Math.floor(cost/(i?2:2.5));row.impressions=row.clicks*(i?43:50);row.batch='媒体日结';
+    a.cash-=cost
+   }
+   flight(i,round,false)
+  }
+ }
+ if(has(14,1))batch(0);
+ if(has(15)&&deal.move){
+  for(const i of list){
+   doIt(i,{type:'budget',cap:cap[i],reason:'按首轮去重有效成本调整第二轮额度'},0,at(3,23));
+   if(has(16,i+1))doIt(i,{type:'decision',id:d.requests[0].id,approve:true,comment:'先降低原账户上限，再增加目标账户上限'},2,at(4,7,i))
+  }
+ }
+ if(has(16,3))for(const i of list){fund(i,add[i],1,true);proposal(i,1)}
+ if(has(17,1))for(const i of list){publish(i,1);flight(i,1,true)}
+ if(has(17,2))batch(1);
+ const stats=list.map(i=>{
+  const a=acct(i);if(!a)return null;
+  const x=billStats(d,a,period),rows=d.rows.filter(r=>r.account===a.id),sum=k=>rows.reduce((t,r)=>t+r[k],0);
+  const raw=forms.filter(f=>f.i===i),dups=raw.filter(f=>f.repeat).length,lost=raw.filter(f=>f.lost).length;
+  const valid=d.leads.filter(l=>l.account===a.id&&l.stage==='有效').length;
+  return {...x,media:media[i],code:code[i],cash:a.cash,impressions:sum('impressions'),clicks:sum('clicks'),valid,raw:raw.length,dups,lost,unique:raw.length-dups-lost,cpa:valid?x.spend/valid:0}
+ });
+ const tot=k=>Math.round(stats.reduce((s,v)=>s+(v?.[k]||0),0)*100)/100;
+ if(has(18)){
+  for(const i of list)check(result[i]===stats[i].spend&&stats[i].cash+stats[i].spend===cap[i],'资金与媒体账单不平');
+  check(tot('valid')===deal.valid&&d.relay.filter(e=>e.status==='已送达').length===deal.valid,'实际送达数不符');
+  check(forms.length-tot('dups')===d.leads.length,'去重前后计数不符')
+ }
+ const bills=[];
+ for(const i of list){
+  if(has(20,i+1)){
+   doIt(i,{type:'bill',month:period},1,at(31,10,i));
+   const b=bills[i]=d.bills[0];
+   if(has(21,i+1))doIt(i,{type:'checkBill',id:b.id,ok:true,comment:'分户消耗、费率和余额相符'},2,at(31,11,i));
+   if(has(23,i+2))doIt(i,{type:'closeBill',id:b.id,memo:'客户回签 QM-1231 · 服务费回单 SK-1231'},1,at(31,16,i))
+  }
+ }
+ return {d,deal,samples,forms,stats,tot,plans,ads,bills,media,code,client}
+}
+
+
+
+function dualRead4(){
+ const s=studyRead4('duo12')||{},valid=n=>Number.isInteger(n)&&n>=1&&n<=24;
+ const t=dualTerms4(s.share,s.move);
+ return {k:valid(s.k)?s.k:1,share:t.share,move:t.move,part:Number.isInteger(s.part)&&s.part>=0&&s.part<=4?s.part:0,seen:new Set((Array.isArray(s.seen)?s.seen:[]).filter(valid))}
+}
+const dualIcon4=()=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="7" height="6" rx="1.3"/><rect x="14.5" y="3" width="7" height="6" rx="1.3"/><path d="M6 9v3.5h12V9M12 12.5V16"/><rect x="8.5" y="16" width="7" height="5.5" rx="1.3"/></svg>';
+function dualEntry4(type){
+ const r=dualRead4(),sub=r.seen.size===24?'已学完':r.k===1&&!r.part?'24 步':'第 '+r.k+' 步';
+ if(type==='side')return '<button data-go="training-dual" class="navitem pc-teach pc-dual-link">'+dualIcon4()+'双媒体实战<small>'+sub+'</small></button>';
+ if(type==='guide')return '<button data-go="training-dual" class="pc-tutor-guide pc-dual-link">'+dualIcon4()+'<span><b>双媒体实战 · 巨量引擎 × 腾讯广告</b><small>练习预算拆分、跨媒体去重归因、分户出账与客户合并结算 · '+sub+'</small></span>'+icon('next',16)+'</button>';
+ return link('training-dual',dualIcon4()+' 双媒体实战','pc-dual-link')
+}
+
+function openDual4(page){
+
+ const stages=['签约与资金','双端投放','去重与归因','调额与对账','结算与复盘'],first=[1,6,9,14,20];
+ const lesson=[
+  ['接一份双媒体委托','客户经理 × 客户市场部','客户中心 / 签约登记','客户给了 3 万元。先约定哪些预约能验收、谁持有剩余款、服务费怎么付。','客户签章在外部合同系统完成。这里登记已签的模拟合同。',['登记已签合同']],
+  ['把三万元分给两个账户','优化师 zy','预算中心 / 客户额度','先给巨量 60%，腾讯 40%。也可以改比例，比较下游账单。','巨量已有客群基础，腾讯需要留样测试。比例属于本次试投假设，后面按实际有效成本调整。',['确认拆分并建两个账户']],
+  ['让客户分别授权','客户媒体管理员 × zy','媒体中心 / 客户授权','两张授权邀请对应两个广告主账户。打开模拟媒体页，分别确认账户和权限。','品创根据邀请关联客户和媒体。客户只在对应媒体页面登录，凭证由客户保管。',['授权巨量引擎','授权腾讯广告']],
+  ['一笔来款，分批充值','财务秦悦','财务中心 / 来款分摊','把银行回单登记一次。首批留出三天测试款和账户缓冲，余下 15,000 元等复盘。','分摊单共用一张回单。客户来款、分摊和媒体充值是同一笔钱的不同去向。',['核销来款并提交两笔分摊']],
+  ['核对两笔媒体充值','审批人许宁','审批中心 / 资金审批','核对客户、收款账户和金额，再逐户审核分摊及对应充值。','审批后查两份媒体入账回执。未划拨部分仍由代理商按合同代管。',['复核巨量并确认到账','复核腾讯并确认到账']],
+  ['拆成两份试投计划','优化师 zy','投放管理 / 计划申请','两家都测试三天，用同一个客户表单。先提交巨量，再提交腾讯。','试投额度只占本次预算的一部分。暂不占用剩余额度，方便复盘后调整。',['提交巨量计划','提交腾讯计划']],
+  ['按账户搭建并送审','许宁复核 × zy 执行','审批中心 / 项目与素材','分别核对排期和定向。审批后使用本单素材，在各自账户建立项目、上传素材并送审广告。','这里合并了单媒体的建档和送审操作。可切换到单媒体课逐个练习表单。',['审批并送审巨量广告','审批并送审腾讯广告']],
+  ['核对媒体结果再投放','优化师 zy','投放管理 / 广告审核','巨量收到通过通知，腾讯漏了一次通知。补查腾讯审核状态，再开启各自广告。','两家都选择回传有效预约，点击到有效确认限 7 天。这里的窗口和事件是本单模拟设置。',['接收巨量通过通知并开启','补查腾讯审核并开启']],
+  ['跟踪小禾的两次预约','业主 × 客户网站','转化中心 / 到访链路','先点巨量广告并填表，再从朋友圈进入同一客户网站，重复提交同一预约。','网站在落地时向品创登记媒体、广告和点击编号，拿回到访编号，随客户业务单号提交表单。',['点巨量广告进入官网','登记到访并提交预约','点腾讯广告进入官网','再次登记并提交同一预约']],
+  ['同一订单，留哪一次？','客户销售 × zy','转化中心 / 跨媒体去重','两次点击号和到访号都不同。找出能把两张表单关联起来的字段。','本单用客户与标准业务单号去重，保留首次受理的表单及其到访。后续访问可用于分析，不能再次计数。',['选择小禾的归属']],
+  ['看过两家，只填一次','业主 × 优化师 zy','转化中心 / 归因核验','小满先从巨量浏览，后来在腾讯广告落地页预约。观察是哪次到访绑定了表单。','本例两次访问由客户已登录的会员记录关联。没有可靠关联时，不能仅凭昵称或设备推断同一人。',['浏览巨量落地页后离开','从腾讯点击并提交预约','选择小满的归属']],
+  ['处理换单号和断链','客户销售 × 客户系统','客户线索 / 人工复核','同一业主换了业务单号，需要客户核实需求。再处理一条没有传回到访编号的表单。','30 天内同业主、同房源、同需求只提示复核。客户确认后映射回原业务单。品创靠标准单号去重，不靠姓名猜人。',['核对新单与原单','处理缺少到访编号的预约']],
+  ['只给归属媒体回传一次','客户销售 × zy','转化中心 / 回传记录','销售确认两人愿意量房。先回传小禾，再回传小满。腾讯首次超时，查重后重试原事件。','用同一线索与同一事件阶段识别重试。已成功的不重发，超窗、无编号或授权失效不改投另一媒体。',['确认小禾有效并回传','确认小满有效并回传','查验未送达，重试腾讯原事件']],
+  ['用有效预约判断效果','优化师 zy','数据中心 / 首轮复盘','同步前 3 天媒体日报和客户回访。对比两家的去重有效成本，选出更适合追加预算的渠道。','比较前应统一回访时点。曝光与点击来自模拟媒体日报，业务有效量以客户确认后的唯一预约为准。',['同步首轮报表和客户反馈','选择优化方向']],
+  ['调整尚未划拨的额度','优化师 zy','预算中心 / 跨媒体调额','默认把 3,000 元额度从巨量调给腾讯。试着拖动滑块，看看第二批需要各充多少。','建议小步放量并继续观察。首批已充值的余额只能在原户使用，本练习不模拟跨平台直接划款。',['提交第二轮预算方案']],
+  ['先降后升，再补款','许宁复核 × 秦悦划拨','审批中心 / 调额与划拨','先释放巨量未占用额度，再核准腾讯额度。最后把客户余款按新方案分摊，校验两户余额。','未改变额度时只复核原计划。每户追加款等于新上限减首批充值，第二轮可用计划额还包含首批未花余额。',['复核巨量额度','复核腾讯额度','复核补款并提交放量计划']],
+  ['跑完后七天，停投截账','优化师 zy × 许宁','投放管理 / 放量计划','先审核后七天的计划，复用已过审素材，模拟双端审核开投。排期结束后同步日报、停投。','各户按调整后的剩余额度设置日限额。练习用固定消耗比例和获客效率模拟不同方案，不能当作实际投放预测。',['审批并开启两份放量计划','同步七天数据并暂停广告']],
+  ['找出消耗差额','财务秦悦 × zy','任务中心 / 日报补拉','腾讯月结单比品创多 200 元。对比最后一天的报表，再补拉同一账户、广告、日期的最终值。','同一行用终值覆盖，只补入差额。未对平前不能出正式账单。重复线索不会冲减媒体实际消耗。',['补拉腾讯 12 月 10 日终值']],
+  ['给客户报多少条有效？','客户经理 × zy','数据中心 / 跨媒体复盘','先从全部原始表单中剔除重复，再核对待查、无效和有效。打开线索明细可追到原始点击。','业务去重影响客户验收和优化判断。两家媒体自己的归因报告口径可能不同，本单只统计客户确认的有效预约。',['选择合同验收口径']],
+  ['按媒体分别出账','财务秦悦','财务中心 / 月度对账','从各自日结行汇总消耗，分别核算服务费和媒体返点。生成两张内部账单。','媒体返点归代理商，按模拟协议暂估。客户账单只列实际消耗、服务费、已抵款和余额。',['生成巨量账单','生成腾讯账单']],
+  ['独立复核两张子单','审批人许宁','审批中心 / 账单核对','核对每户充值减消耗是否等于媒体余额，确认两份费率与合同一致。','若结算期内补数或改费率，需退回原单重新计算，不能直接锁账。',['核对巨量账单','核对腾讯账单']],
+  ['合并成一张客户确认单','客户经理 × 客户财务','客户对账 / 月度回签','客户已经付过三万元，月底还要汇多少钱？根据合同判断，再模拟客户回签。','媒体余款按原账户结转，不能冲抵另付服务费。客户版导出不包含代理商返点和毛利。',['选择还需支付的金额','登记客户回签']],
+  ['确认到账，逐户锁账','财务秦悦','财务中心 / 收款与结算','核对客户回签和服务费回单，输入本次收到的金额，再分别锁定两家媒体账期。','签章、开票和实际收付款均在外部办理。到账只登记一次，两张子单共用同一回单。',['核销服务费回单','锁定巨量账期','锁定腾讯账期']],
+  ['复盘交付与预估毛利','项目负责人 × 财务','财务中心 / 结算归档','检查客户款、媒体余额、服务费与返点。比较保持原分配的结果，下载明细后归档。','返点需待媒体验证，本例预估毛利未扣人工、制作、税费等。练习结果独立保存，不会改变运营工作台。',['完成复盘并归档']]
+ ];
+ const resume=dualRead4(),zoneHost=document.createElement('section');zoneHost.id='pc-dual';root.replaceChildren(zoneHost);
+ const zone=zoneHost.attachShadow({mode:'open'}),$=id=>zone.getElementById(id),pad=x=>String(x).padStart(2,'0'),q=s=>zone.querySelector(s);
+ let k=page==='training-dual'?resume.k:Number(page.slice(-2)),part=page==='training-dual'||k>1&&resume.k===k?Math.min(resume.part,lesson[k-1][5].length):0;
+ let share=resume.share,move=resume.move,seen=resume.seen,state,step,done,chapter,gate,kind='全部',search='',filterRole='全部',modalMode='';
+ const cash=v=>'¥'+fmt(v,v%1?2:0),rate=v=>'¥'+fmt(v,2);
+ const name=['巨量引擎','腾讯广告'],short=['巨量','腾讯'],ids=[0,1];
+ const phase=i=>first.filter(v=>i>=v).length-1;
+ const company='杭州栖木整装';
+ const unit=(i,label=name[i])=>`<span class="brand m${i}"><i></i>${label}</span>`;
+ const tag=(s,t='')=>`<span class="tag ${t}">${s}</span>`;
+ const table=(rows,c='')=>`<div class="scrolltab ${c}"><table>${rows.map((r,i)=>`<tr>${r.map(x=>i?`<td>${x}</td>`:`<th>${x}</th>`).join('')}</tr>`).join('')}</table></div>`;
+ const note=(b,p,t='')=>`<section class="note ${t}"><b>${b}</b><p>${p}</p></section>`;
+ const stats=rows=>`<div class="stats" style="--count:${rows.length}">${rows.map(([label,v,sub])=>`<div><small>${label}</small><strong>${v}</strong><small>${sub||''}</small></div>`).join('')}</div>`;
+ const heading=(caption,title,lead='')=>`<div class="over">${caption}</div><h2>${title}</h2>${lead?`<p class="intro">${lead}</p>`:''}`;
+ const cmd=(s,text,cls='')=>`<button type="button" data-cmd="${s}" class="${cls}">${text}</button>`;
+ const lines=(rows,cls='')=>`<div class="lines ${cls}">${rows.map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>`;
+ const pairs=f=>`<div class="pair">${ids.map(i=>`<article class="channel m${i}"><div class="row">${unit(i)}<small>${state.code[i]}</small></div>${f(i)}</article>`).join('')}</div>`;
+ const sources=`<p class="sources">场景参考　<a href="https://agent.oceanengine.com/awardsDetail/17288" target="_blank" rel="noopener noreferrer">巨量引擎 · 领匠装饰 ↗</a>　<a href="https://tencentads.com/case/detail?id=128" target="_blank" rel="noopener noreferrer">腾讯广告 · 东巴象家装 ↗</a><br>两份公开案例分别提供行业背景。客户、双投合同、金额和效果均为教学模拟。</p>`;
+ const primary=(s='',c='')=>cmd('run',s||step[5][part]+'　→','primary do '+c);
+ const quiz=(title,choices,right,hint)=>{gate={right,hint};return `<section class="quiz"><h3>${title}</h3>${choices.map((s,i)=>`<button data-answer="${i}"><b>${'ABC'[i]}</b>${s}</button>`).join('')}<p id="hint" role="alert"></p></section>`};
+ const route4=()=>{
+  const route='training-dual-'+pad(k);
+  S.page=route;
+  if(location.hash!=='#'+route)try{history.replaceState({page:route},'','#'+route)}catch{}
+  document.title=`双媒体实战 ${k}/24 · 品创 DSP 4.0`;
+ };
+ function persist(){
+  studyWrite4('duo12',{k,part,seen:[...seen],share,move})
+ }
+
+
+ function budgetCard(t,change){
+  const {first,cap,add,paid,move,test}=t,v=change?cap:first;
+  return `<div class="split"><div class="row">${ids.map(i=>`<div>${unit(i)}<strong>${cash(v[i])}</strong><small>${fmt(v[i]/300,1)}%</small></div>`).join('')}</div>
+  <div class="bar"><i style="width:${v[0]/300}%"></i></div></div>`+(change?
+   table([['媒体','原额度','调整','新上限','首批已充','追加充值'],...ids.map(i=>[unit(i),cash(first[i]),(move?(i?'+':'−'):'')+cash(move),cash(cap[i]),cash(paid[i]),`<b>${cash(add[i])}</b>`]),['合计','¥30,000','¥0','¥30,000','¥15,000','¥15,000']],'total')
+  :table([['账户','月预算','首批充值','试投上限','暂缓划拨'],...ids.map(i=>[unit(i),cash(v[i]),cash(paid[i]),cash(test[i]),cash(v[i]-paid[i])]),['合计','¥30,000','¥15,000','¥10,000','¥15,000']],'total'))
+ }
+ function planner(change){
+  const t=state.deal,amt=change?t.move:t.share;
+  const presets=change?[0,1500,3000]:[50,60,70];
+  return heading(change?'预算中心　/　第二轮 · 12.04 — 12.10':'预算中心　/　月度上限 · 2026.12',change?'把未承诺的额度留给更优渠道':'一个客户，两份媒体预算',change?'前三天有效成本　巨量 ¥200　/　腾讯 ¥100。客户同意在总额内调配。':'客户月上限 ¥30,000。为两家首轮测试留足额度，本单可把 40% 至 70% 分给巨量。')+
+  (done?'':`<div class="adjust"><div class="row"><label for="split">${change?'巨量调给腾讯':'巨量引擎占比'}</label><strong id="choice">${change?cash(amt):amt+'%'}</strong></div>
+   <input type="range" id="split" step="${change?500:5}" min="${change?0:40}" max="${change?t.maxMove:70}" value="${amt}"><div class="quick">${presets.map(v=>cmd('set'+v,change?v?cash(v):'不调额':v+' / '+(100-v))).join('')}<small>${change?'每档 500 元':'每档 5%'}</small></div></div>`)+
+   `<div id="scenario">${budgetCard(t,change)}</div>`+
+   note(change?'调整上限':'先试后调',change?`本轮最多调整 ${cash(t.maxMove)}。不挪用已充金额，并按本单约定将单次调整限制在总预算的 20% 以内。`:'两家采用同样的量房标准。先比较实际消耗与去重后的有效预约，再决定剩余 15,000 元怎么充。')
+ }
+ function taskCard(i,finished){
+  return i<part?tag('✓ '+finished):i===part?primary():tag('等待上一笔','muted')
+ }
+ function startCase(){
+  const {d,deal:t,plans,ads}=state;
+  if(k===1)return heading('业务委托书　/　QM-1201','杭州栖木整装 · 双媒体量房获客','同一位业主看过抖音广告，又在朋友圈预约。月底交付时，这条线索归谁，两家消耗又该怎么算？')+
+  stats([['媒体预付款','¥30,000','同一份合同'],['有效预约成本','≤ ¥150','按两家合计考核'],['投放排期','10 天','12 月 1 日至 10 日']])+
+  `<div class="flow"><div>${unit(0)}${unit(1)}</div><i>→</i><div><b>栖木官网</b><small>预约量房表单</small></div><i>→</i><div><b>客户销售</b><small>核实业主与需求</small></div><i>→</i><div><b>品创 DSP</b><small>去重 · 回传 · 对账</small></div></div>`+
+  lines([['有效标准','杭州自有住宅，半年内计划装修，愿意量房'],['计数规则','每个客户业务单只计一次，重复访问保留痕迹'],['结算方式','按实际消耗另付 5% 服务费，余额留在各媒体'],['业务分工','zy 负责投放，秦悦管资金，许宁独立复核']],'brief')+sources;
+  if(k===2)return planner(false);
+  if(k===3)return heading('媒体中心　/　授权邀请','同一客户，两份授权','模拟外部媒体页 · 客户在各自媒体选择账户，完成后返回品创。')+pairs(i=>lines([['账户主体',company],['预算上限',cash(t.first[i])],['邀请编号',d.accounts[i].invite],['回调结果',d.accounts[i].auth]])+taskCard(i,'已授权'))+note('各自保留对应关系','同一客户可以有多个账户。按媒体、广告主账户和广告编号查找来源，巨量的许可不能用于腾讯。');
+  if(k===4)return heading('财务中心　/　SK-1201','核对客户预付款','银行回单 · 模拟到账　　付款方 杭州栖木整装　　收款方 品创广告')+stats([['银行到账','¥30,000','本单唯一预付款'],['首批待充','¥15,000','分两个媒体账户'],['暂不划拨','¥15,000','待二次审批']])+budgetCard(t,false)+note('付款用途','仅抵扣媒体消耗。客户未授权从广告款中扣除服务费。');
+  if(k===5)return heading('审批中心　/　资金审批','首批划拨 · 按账户核验','回单 SK-1201　　申请人 秦悦　　复核人 许宁')+pairs(i=>lines([['归属',company],['本次划拨',cash(t.paid[i])],['可投余额',cash(d.accounts[i].cash)],['媒体回执',d.flows.find(r=>r.account===d.accounts[i].id&&r.kind==='媒体充值')?.id||'待核准']])+taskCard(i,'模拟到账'))+note('款项核对',`已充媒体 ${cash(state.tot('cash'))}，首批待充 ${cash(15000-state.tot('cash'))}，后续预留 ¥15,000。`);
+  const ad=ads[0],p=plans[0];
+  const creatives=i=>`<div class="creative m${i}"><small>${i?'朋友圈　/　图文':'抖音信息流　/　短视频'}</small><b>${i?'装修预算怎么分？':'三居室动线怎么改？'}</b><span>预约量房　↗</span></div>`;
+  if(k===6)return heading('投放管理　/　12.01 — 12.03','试投申请 · 相同的验收条件','目标为线索收集，定向杭州 25–54 岁。有效预约成本目标 ¥150。')+pairs(i=>lines([['试投额度',cash(t.test[i])],['单日上限',cash(Math.ceil(t.test[i]/3))],['媒体余额',cash(d.accounts[i].cash)],['申请编号',p[i]?.id||'未提交']])+taskCard(i,'待许宁审批'))+note('为什么不把全部预算都占用','第二批款还没划拨，先把两份计划控制在可用余额内。日限额向上取整，累计仍受计划总额约束。');
+  return heading(k===7?'审批中心　/　账户资产':'投放管理　/　媒体结果',k===7?'两套创意，同一个预约入口':'等两家媒体各自确认','栖木官网 · 量房表单　　回传事件 · 有效预约　　模拟点击窗口 · 7 天')+
+   pairs(i=>creatives(i)+lines([['计划',p[i].id+' · '+cash(p[i].amount)],['媒体身份',i?'栖木公众号':'栖木抖音号'],['广告编号',ad[i]?.id||'等待创建'],['广告状态',ad[i]?.state||'待批计划']])+taskCard(i,k===7?'已送审':'投放中'))+
+   note(k===7?'账户资产分开保存':'通知与查询',k===7?'每个账户关联自己的转化目标、身份和素材，两个项目都落到同一个客户官网。':'若未收到通知，从原媒体按账户和广告编号补查状态，通过审核后才允许开投。')
+ }
+ function trace(xs){
+  return `<div class="trace">${xs.filter(Boolean).map(x=>`<div class="visit m${x.i}"><div class="row">${unit(x.i)} <small>${stamp(x.t).slice(-5)}　广告 ${x.v.ad}</small></div><div class="links">${[['点击编号',x.v.click],['到访编号',x.v.no||'待网站登记'],['客户业务单',x.raw|| (x.v.no?'仅浏览':'未提交')]].map(([l,v])=>`<span><small>${l}</small><b>${v}</b></span>`).join('<i>→</i>')}</div></div>`).join('')}</div>`
+ }
+ function conversion(){
+  const {samples:x,d}=state;
+  if(k===9)return heading('客户官网　/　业主小禾','同一位业主，再次提交预约','两次都直接到达客户官网。每次落地时，客户网站都要向品创登记来自哪一条广告。')+
+  (done?'':`<div class="site"><div class="domain">${part%2?'模拟客户网站　/　杭州栖木整装':'模拟媒体　/　'+(part?'微信朋友圈':'抖音信息流')}</div><h3>${part%2?'预约设计师上门量房':part?'装修预算怎么分？':'三居室动线怎么改？'}</h3>${part%2?lines([['预约业主','小禾 · 会员 U-017'],['客户业务单','QM-1001'],['网站收到的点击编号',x.at(-1).v.click]]):'<p>栖木整装　·　杭州同城服务</p>'}${primary()}</div>`)+trace(x)+note('跟着编号走','网站保存品创返回的到访编号。客户的预约单号由客户系统生成，不能拿广告点击号当作客户业务单号。');
+  if(k===10)return heading('转化中心　/　同单去重','小禾 · 两次点击，两次填表','客户为杭州栖木整装。两次提交都对应同一套房的同一笔预约。')+trace(x)+(done?note('只保留 '+x[0].l.id,`首次到访 ${x[0].v.no} 对应巨量广告 ${x[0].v.ad}。腾讯访问记录标记为重复。`):quiz('销售确认有效后，品创应该怎样处理？',['两家都收到一条有效预约','保留巨量首单，腾讯记为重复','覆盖首单，改记到腾讯'],1,'两次提交的客户和业务单号一致。第一笔预约已被受理，后来的点击不能覆盖它。'));
+  if(k===11)return heading('转化中心　/　会员 U-028','小满 · 先浏览，后预约','第一次浏览没有填写表单。第二次预约时，客户系统记录了这张表单的到访编号。')+
+  (part?trace(x.slice(2,4)):note('首次访问','小满从巨量广告进入栖木官网，只看了案例，没有提交预约。'))+
+  (part<2?primary():done?note('腾讯取得唯一归属',`业务单 QM-1002 绑定 ${x[3].v.no}。巨量的首次浏览可作辅助分析。`):quiz('这次有效预约应归给谁？',['最早带来访问的巨量','两家各算半条','提交表单时绑定的腾讯到访'],2,'先看哪个到访编号随表单送来。巨量只有浏览记录。'));
+  if(k===12)return heading('客户销售　/　异常队列','异号要核实，缺号先保留','客户核实了会员、房源和业务需求，确认两笔是同一量房预约。')+
+   table([['会员 · 房源','表单来源','原始单号','复核结果'],['U-028 · 房源 A',unit(1),'QM-1002','已受理'],['U-028 · 房源 A',unit(0),'QM-2099',part?'并入 QM-1002':'同一预约，待处理']])+
+   (!part?quiz('单号不同，避免重复计算的办法是？',['客户确认后把新号映射到原单再上报','所有同名业主一律合并','新增一条并回传巨量'],0,'相同姓名不足以判断同一需求。客户已确认两次预约属于同一业务，保留新旧编号供追溯。'):
+    note('阿衡 · QM-1003','另一份客户表单漏传到访编号。测试记录显示网站有一次访问，但无法把这次访问可靠地关联到这张表单。','warn')+(done?note('处理完毕','新号合并至原单。阿衡的预约纳入唯一线索，列为待查，不归到任何媒体。'):quiz('没有到访编号，客户又无法补证时呢？',['按最后一条广告猜来源','保留待查，暂不归因和回传','向两个媒体都发一次'],1,'没有证据时保留业务单，不能绑定其他点击。')));
+  const matches=[x[0],x[3],x[5]];
+  return heading('转化中心　/　有效预约回传','三条唯一线索，逐条查去向','门槛为客户确认为有效，窗口 7 天。核对回传时使用原始媒体的点击编号。')+
+    table([['预约','受理单号','归属','点击编号','有效事件','尝试'],...matches.map((u,i)=>{
+     const e=d.relay.find(r=>r.lead===u.l.id&&r.stage==='有效');
+     return [u.who,u.order,i===2?'未归因':unit(i),i===2?'—':u.v.click,tag(e?e.status:i===2?'不发送':'待回访',e?.status==='失败'?'warn':e?'':'muted'),e?.tries||0]
+    })])+
+    note(part===2?'腾讯首次请求超时':'回传记录',part===2?'模拟查验确认对方没有收到，沿用同一事件记录重试，不新建有效预约。':`已送达 ${d.relay.filter(e=>e.status==='已送达').length} 条。小禾、小满各自只回传原媒体，阿衡留待补证。`,part===2?'warn':'')+
+    (done?'':primary())+cmd('leads','查看原始表单与归属 ↗','textbtn')
+ }
+
+
+ function metricsBox(s){
+  const {d,stats:a,tot:t}=s;
+  return stats([['实际消耗',cash(t('spend')),'两家日报合计'],['唯一预约',fmt(d.leads.length),`剔除 ${t('dups')} 次重复`],['有效预约',fmt(t('valid')),`${d.leads.length-t('valid')-t('lost')} 无效 · ${t('lost')} 待查`],['有效成本',rate(t('spend')/t('valid')),'目标 ≤ ¥150']])+
+  table([['来源','消耗','原始表单','重复','已归属','有效','有效成本'],...a.map((v,i)=>[unit(i),cash(v.spend),v.raw,v.dups,v.unique,v.valid,rate(v.cpa)]),['合计',cash(t('spend')),t('raw'),t('dups'),t('unique'),t('valid'),rate(t('spend')/t('valid'))]],'total')+
+  `<p class="small">模拟原始表单 ${t('raw')} − 重复 ${t('dups')} = 唯一 ${d.leads.length}，其中已归属 ${t('unique')}、缺少到访编号 ${t('lost')}。表单来源由演练记录提供，缺号项不计入渠道归属。</p>`+
+  `<div class="quick">${cmd('leads','查线索明细 ↗','textbtn')}${cmd('days','查看媒体日报 ↗','textbtn')}</div>`
+ }
+ function optimize(){
+  const {deal:t,stats:a,d,tot,plans,ads}=state;
+  if(k===14)return heading('数据中心　/　12.01 — 12.03','首轮复盘 · 先统一成本口径','每条有效预约成本 = 媒体消耗 ÷ 该媒体去重后确认有效的预约数。')+(!part?
+   pairs(i=>lines([['账户',state.code[i]],['计划限额',cash(t.test[i])],['试投状态','待拉取终值']])):metricsBox(state)+(done?note('腾讯进入第二轮放量','巨量花 6,000 元拿到 30 条有效预约，腾讯花 4,000 元拿到 40 条。腾讯本轮有效成本低一半。'):quiz('目标是每条有效预约不超过 150 元，优先测试哪个方向？',['按表单总数加大巨量','从未划拨款中适当增加腾讯预算','让两家都按原始表单回传'],1,'巨量每条有效 200 元，腾讯 100 元。先选择符合目标、边际表现尚可的渠道小幅放量。')));
+  if(k===15)return planner(true);
+  if(k===16)return heading('审批中心　/　客户额度复核','先释放额度，再分配余款','公司为该客户核定的合同月上限始终为 30,000 元。')+
+   stats([['已分配月额度',cash(d.accounts.reduce((s,x)=>s+x.cap,0)),'不得超过 ¥30,000'],['本轮待充值',cash(done?0:15000),'来源为未划拨预付'],['当前两户余额',cash(tot('cash')),'已扣前 3 天消耗']])+
+   pairs(i=>lines([['原月额度',cash(t.first[i])],['已生效额度',cash(d.accounts[i].cap)],['目标额度',cash(t.cap[i])],['本轮追加款',cash(t.add[i])],['放量计划',cash(t.cap[i]-t.test[i])]])+taskCard(i,'额度已确认'))+
+   (part===2?primary():'')+note('已花和已充都要核对',`巨量首批余 ¥3,000，腾讯余 ¥2,000。剩余 15,000 元按 ${cash(t.add[0])} 和 ${cash(t.add[1])} 分摊，继续投放总计最多 20,000 元。`);
+  if(k===17)return heading('投放管理　/　12.04 — 12.10','第二轮投放与日结同步','复用同一表单、转化目标和两套素材，按批准的新计划投放。')+
+   pairs(i=>lines([['放量计划',plans[1][i].id],['计划上限',cash(t.cap[i]-t.test[i])],['每日上限',cash(Math.ceil((t.cap[i]-t.test[i])/7))],['放量广告',ads[1][i]?.id||'待创建'],['投放状态',ads[1][i]?.state||'待审批'],['媒体余额',cash(a[i].cash)]]))+
+   (done?note('需要对账','腾讯 12 月 10 日终值晚到。当前消耗仅供排查，在下一步补拉后再交付。','warn'):primary());
+  if(k===18){
+   const last=d.rows.find(r=>r.account===d.accounts[1].id&&r.date==='2026-12-10'),gap=t.result[1]-a[1].spend;
+   return heading('任务中心　/　媒体月结与日报','先对平媒体消耗，再出客户账单','核对同一时区、账户、广告、账期与金额口径。本案例无退款或赠款。')+
+    table([['来源','媒体月结','品创汇总','差额','状态'],...a.map((v,i)=>[unit(i),cash(t.result[i]),cash(v.spend),cash(t.result[i]-v.spend),t.result[i]===v.spend?tag('一致'):tag('待补拉','warn')])])+
+    note('定位到腾讯广告 · 12 月 10 日',`账户 ${state.code[1]}　广告 ${last.campaign}　品创日报 ${cash(last.spend)}　媒体终值 ${cash(last.spend+gap)}。`+(gap?'这条日报少记了 200 元。':'已覆盖原行，保留 20 条日结记录。'),gap?'warn':'')+
+    (done?'':primary())+cmd('days','逐日核对消耗 ↗','textbtn')+stats([['合同款','¥30,000','已全额充值'],['品创记录',cash(tot('spend')),'两家消耗'],['媒体余款',cash(tot('cash')),gap?'待更新':'留在各户']])
+  }
+  return heading('客户复盘　/　10 天投放','把两家数据合成一份交付结果')+metricsBox(state)+
+   (done?note('合同目标'+(t.cpa<=150?'已达成':'未达成'),`${cash(t.spend)} ÷ ${t.valid} = ${rate(t.cpa)}。合计考核，不能简单平均两家的单条成本。`):
+    quiz('按合同，哪组数据进入有效预约成本？',[`${cash(t.spend)} ÷ ${tot('raw')} 张原始表单`,`${cash(t.spend)} ÷ ${d.leads.length} 条唯一预约`,`${cash(t.spend)} ÷ ${tot('valid')} 条确认有效预约`],2,'重复、待查和无效预约不能进入有效成本的分母。'))
+ }
+ function clientRows(s,styled=false){
+  const {stats:a,tot}=s,m=x=>styled?cash(x):x;
+  return [['媒体','累计充值','实际消耗','服务费 5%','本期应结','结转余额'],...a.map((v,i)=>[styled?unit(i):name[i],m(v.net),m(v.spend),m(v.fee),m(v.total),m(v.cash)]),['合计',...['net','spend','fee','total','cash'].map(key=>m(tot(key)))]]
+ }
+ function clientBill(s){
+  const {tot:t}=s;
+  return table(clientRows(s,true),'total')+lines([['本期应结 · 消耗加服务费',cash(t('total'))],['从预付款抵扣媒体消耗','−'+cash(t('spend'))],['保留在原媒体账户',cash(t('cash'))],['本次应另付服务费',cash(t('fee'))]],'brief')
+ }
+ function internalBill(s){
+  const {stats:a,tot:t}=s;
+  return table([['代理商内部','计提基数','服务费','预计返点','预估毛利'],...a.map((v,i)=>[unit(i),cash(v.spend),cash(v.fee),v.rate+'% · '+cash(v.rebate),cash(v.commission)]),['合计',cash(t('spend')),cash(t('fee')),cash(t('rebate')),cash(t('commission'))]],'total')+
+   `<p class="small">仅代理商内部留存。预估毛利 = 服务费 + 预计归代理商的媒体返点，返点待媒体确认，未扣人工、税费等成本。</p>`
+ }
+ function financeCase(){
+  const {stats:a,bills,tot:t,deal:r}=state;
+  const charges=t('fee');
+  if(k<=21)return heading(k===20?'财务中心　/　2026.12 分户制单':'审批中心　/　2026.12 复核',k===20?'两个广告账户，各出一张子单':'用媒体回执核对每一张子单','内部单据　·　制单 秦悦　　复核 许宁　　按实际消耗计费')+
+   pairs(i=>{const v=a[i],b=bills[i];return lines([['累计充值',cash(v.net)],['消耗 · 10 天',cash(v.spend)],['结转余额',cash(v.cash)],['服务费 5%',cash(v.fee)],['预计返点 '+v.rate+'%',cash(v.rebate)],['客户应结',cash(v.total)],['子单',b?b.id:'待生成']])+taskCard(i,b?.state)})+
+   cmd('days','查看分日账单 ↗','textbtn')+note('勾稽检查',`累计充值 ${cash(t('net'))} = 账户消耗 ${cash(t('spend'))} + 结转 ${cash(t('cash'))}。媒体返点按本单协议归代理商，客户应结额不减返点。`);
+  if(k===22)return heading('客户确认件　/　QM-1231','杭州栖木整装 · 12 月对账单','金额单位为元　·　实际消耗已从客户预付款抵扣，媒体余款按原户结转。')+clientBill(state)+
+    (!part?quiz('请确认客户这次还需新付多少钱？',[cash(t('total')),cash(charges),'¥0，直接用余额抵扣'],1,'不能重复收消耗，合同约定服务费独立支付。'):
+    (done?note('已模拟回签','客户确认单 QM-1231 已关联两份内部子单。'):primary()))+cmd('customer','导出客户对账单 ↓','textbtn');
+  if(k===23)return heading('收款核销　/　SK-1231','一笔服务费，按两张子单核销','付款方 杭州栖木整装　·　银行回单 SK-1231　·　客户回签 QM-1231')+
+   stats([['回单金额',cash(charges),'服务费银行回单'],['已核销',cash(part?charges:0),'只登记一次'],['待收款',cash(part?0:charges),'不动媒体余额']])+
+   (!part?`<div class="receive"><label for="amount">本次到账金额（元）</label><div><input id="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="请输入回单金额">${primary()}</div><p id="hint" role="alert"></p></div>`:'')+
+   pairs(i=>lines([['子单',bills[i].id],['应摊服务费',cash(a[i].fee)],['状态',bills[i].state]])+(part?taskCard(i+1,'已结算'):''))+
+   note('锁账影响','锁定后，原账期不能再覆盖消耗。后期差异需独立处理，保留凭证与原单关系。');
+  const old=dualTerms4(share,0);
+  return heading('项目交付　/　QM-1201 · 双户已结算',`10 天获得 ${r.valid} 条有效预约`,`${rate(r.cpa)} / 条　·　合同目标 ${r.cpa<=150?'达成':'未达成'}　·　两份子单均已锁账。`)+
+   stats([['实际消耗',cash(t('spend')),'媒体合计'],['服务费实收',cash(charges),'已核销'],['媒体结转',cash(t('cash')),'分户保留'],['预估毛利',cash(t('commission')),'含预计返点']])+
+   internalBill(state)+note('用两种方式对账',`客户累计付款 ${cash(30000+charges)} = 本期应结 ${cash(t('total'))} + 媒体余额 ${cash(t('cash'))}。服务费只收一次。`)+
+   table([['模拟方案','巨量 / 腾讯上限','有效预约','单条成本'],['不调额',r.first.map(cash).join(' / '),old.valid,rate(old.cpa)],['本次方案',r.cap.map(cash).join(' / '),r.valid,rate(r.cpa)]])+
+   `<p class="small">仅比较本练习的两组假设，实际放量后成本可能变化。建议下一轮继续监测两家的去重有效量和边际成本。</p>`+
+   `<div class="quick">${cmd('customer','客户对账单 ↓')}${cmd('profit','内部底稿 ↓')}${cmd('details','线索明细 ↓')}${cmd('statement','查看结算底稿')}</div>`
+ }
+
+
+ function result(){
+  const {tot:t,deal:r,d}=state;
+  return [
+  '签约结果已登记。两家媒体共用一个客户档案和 30,000 元合同上限。',
+  `巨量 ${cash(r.first[0])}，腾讯 ${cash(r.first[1])}。预算已占用，尚未充值。`,
+  '两份授权都已回到品创。以后按媒体和账户分别同步数据。',
+  '已登记一笔 30,000 元来款。首批 15,000 元待批，其余暂留。',
+  '两个媒体账户分别到账 9,000 元和 6,000 元，实际消耗为零。',
+  '试投申请合计 10,000 元，分别进入审批队列。',
+  '两份计划获批，两个独立项目、两条广告已送审。',
+  '两条广告都已开启。客户网站负责登记点击并保存到访编号。',
+  '两份表单有不同的到访编号。下一步核对业务单号。',
+  '同一客户同一业务单只建一条线索。首次归属巨量，腾讯保留访问记录。',
+  '能找到两次访问，但只有腾讯这次到访绑定了受理表单。',
+  '5 张表单合为 3 条唯一预约，其中 1 条因缺少到访编号而待查。',
+  '2 条有效各送达一次。腾讯尝试 2 次，仍只记 1 条转化。',
+  '巨量每条有效 200 元，腾讯 100 元。下一轮可小幅增加腾讯预算。',
+  `调整申请 ${cash(r.move)}。总预算不变，未从任何媒体账户转出余额。`,
+  `新上限 ${r.cap.map(cash).join(' / ')}。两家可用余额合计 20,000 元。`,
+  '全部广告已暂停。腾讯日报有差异，等待补拉。',
+  `20 条日报已对平，消耗 ${cash(t('spend'))}，余款 ${cash(t('cash'))}。`,
+  `${t('raw')} 张表单去掉 ${t('dups')} 张重复，${d.leads.length} 条唯一预约中有 ${t('valid')} 条有效。`,
+  '两张子单已送审。等待与制单人不同的审批人核对。',
+  '两户核对完毕，可合并为一张客户确认单。',
+  `客户已回签。本次单独应收 ${cash(t('fee'))}，媒体余额按原户结转。`,
+  '已登记一笔收款，两张子单均已锁账。',
+  `本次练习归档完成。已完成 ${seen.size} / 24 步，可从目录进入其他步骤。`
+  ][k-1]
+ }
+ function nav(){
+  return stages.map((s,i)=>`<button data-jump="${first[i]}" class="${chapter===i?'current':''}"><b>${pad(i+1)}</b>${s}</button>`).join('')
+ }
+ zone.innerHTML=`<style>
+:host{height:100vh;height:100dvh;display:grid;grid-template-rows:56px 48px minmax(0,1fr);font:14px/1.65 'Segoe UI','Microsoft YaHei UI','PingFang SC',sans-serif;color:#142e48;background:#eef3f9;min-width:0;width:100%;overflow:hidden;color-scheme:light;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+h1,h2,h3,p,small{margin:0}b,strong{font-weight:650}
+h1{margin:12px 0 4px;font-size:22px;line-height:1.45}h2{font-size:clamp(22px,2.05vw,30px);line-height:1.35;letter-spacing:-.6px;margin:8px 0 11px;color:#102b45}
+h3{font-size:17px;margin:17px 0 9px}
+p{line-height:1.85;color:#405971}small,.small{font-size:12px;color:#61738b}a{color:#087580}
+input,button{font:inherit;color:inherit}
+button{border:1px solid #d6e2ec;background:#fff;cursor:pointer;padding:6px 12px;border-radius:7px;line-height:1.55;transition:background .12s}
+button:hover,button.selected{color:#046553;border-color:#71bdb2;background:#effbf8}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #48a3dc;outline-offset:2px}
+header,.logo,.tools,nav,nav button,.row,.quick,.brand,.flow,.links,.crumb,.receive>div,.split .row>div{display:flex;align-items:center}
+header,nav,main,aside,footer,#left,#paper,article,#guide{min-width:0;min-height:0}
+header{background:#0d243b;color:#fff;padding:0 24px;gap:22px;white-space:nowrap}
+header button{font-size:13px;background:transparent;border-color:#38546d;color:#fff;padding:5px 10px}
+header .back{background:#193953}
+.logo{gap:8px;font-weight:670;font-size:18px;letter-spacing:.2px}
+.logo svg{color:#69e7c8;width:23px;height:23px}
+.logo b{color:#6be5c8;background:#184761;border-radius:4px;padding:1px 6px;font-size:12px}
+header .name{border-left:1px solid #3c5469;padding-left:19px}
+.tools{margin-left:auto;gap:8px}
+.tools button:first-child{color:#81ecd9}
+.tools button:first-child:hover{color:#086452}
+nav{overflow-x:auto;gap:32px;background:#fff;padding:0 26px;border-bottom:1px solid #dbe4ee;scrollbar-width:none}
+nav button{border:0;height:100%;color:#596e86;border-radius:0;border-bottom:3px solid transparent;padding:1px 1px 0;font-weight:580;white-space:nowrap;gap:9px}
+nav b{font-size:12px}
+nav .current{color:#00796b;border-color:#00967e}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(326px,26%,390px)}
+#left,#guide,#inside,.scrolltab{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9ccdb transparent}
+#left{padding:16px clamp(16px,2.4vw,44px) 30px;background:radial-gradient(#cad9e7 .75px,transparent .9px) 0 0 / 15px 15px,#ebf1f7}
+.crumb,#paper{max-width:940px;margin:auto}.crumb,.row{justify-content:space-between;gap:9px}
+.crumb{font-size:13px;color:#4b6279;margin-bottom:11px}
+#paper{background:white;border:1px solid #d1dfeb;border-top:4px solid #0b947f;box-shadow:0 6px 28px #14394a09;border-radius:13px;padding:clamp(20px,2.4vw,40px)}
+.over{color:#087968;letter-spacing:1.1px;font-weight:650;font-size:13px}
+.intro{font-size:15px}
+.stats,.pair{display:grid;gap:12px;margin:20px 0}
+.stats{grid-template-columns:repeat(var(--count),minmax(0,1fr))}
+.stats>div{padding:14px 16px;background:#f0f5fa;border-radius:9px;display:grid;align-content:start;gap:4px}
+.stats strong,.split strong{font-size:clamp(21px,1.85vw,29px);line-height:1.4;letter-spacing:-.7px;color:#0c3559}
+.flow{gap:14px;padding:16px 0;border:1px solid #dbe5ec;border-width:1px 0;justify-content:space-around;margin:18px 0}
+.flow>div{display:grid;gap:4px;text-align:center}.flow i,.links i{font-style:normal;color:#90a6ba;font-size:19px}
+.brand{font-weight:650;display:inline-flex;gap:7px;white-space:nowrap;color:#183650}
+.m0{--tone:#1768d5;--bg:#f1f6ff}.m1{--tone:#03846f;--bg:#effaf7}
+.brand i{height:9px;width:9px;background:var(--tone);border-radius:3px}
+.lines{margin:12px 0 18px}.lines>div{padding:9px 0;border-bottom:1px solid #e6edf2;display:flex;gap:16px;justify-content:space-between}
+.lines>div:last-child{border-bottom:0}.lines span{color:#61748b;flex-shrink:0}.lines b{font-weight:550;overflow-wrap:anywhere;text-align:right}
+.brief>div{padding:11px 0}.brief b{font-weight:500}
+.sources{font-size:12px;margin:16px 0 5px;color:#687d93}
+.note,.checked,.actionTip,.site,.receive,.quiz,.adjust{background:#ecf8f4;border-radius:10px;padding:16px 18px;margin:18px 0 0;color:#0b6259}
+.note p,.actionTip p{font-size:13px;color:#315650;margin-top:4px}
+.note.warn,.tag.warn{color:#9b5209;background:#fff4dc}.note.warn p{color:#704821}
+.tag,.role{display:inline-block;border-radius:6px;font-size:13px;padding:4px 9px;font-weight:570;color:#057466;background:#e9f7f3}
+.tag.muted{color:#627689;background:#eef3f7}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.channel{border:1px solid #d6e2ec;border-radius:10px;padding:17px 19px}
+.channel .row{border-bottom:2px solid var(--tone);padding-bottom:11px}
+.channel .primary{margin-top:0;font-size:13px;padding:10px 12px}
+.primary{background:#077c6b;color:#fff;border-color:#077c6b;font-weight:600;padding:11px 20px;margin-top:20px}
+.primary:hover{background:#056354;color:#fff;border-color:#056354}
+.do{box-shadow:0 0 0 3px #bceadd;scroll-margin:16px}
+.quick{gap:7px;flex-wrap:wrap;margin-top:12px}.quick button{font-size:13px}
+.textbtn{color:#087565;font-size:13px;padding:6px 8px;background:transparent;border-color:transparent}
+.scrolltab{margin:15px 0 10px;border-radius:7px;border:1px solid #dce6ef}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}
+td,th{padding:12px 13px;border-bottom:1px solid #e2eaf2;text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+th{background:#f1f5fa;color:#4f647a;font-weight:550}
+.total tr:last-child{background:#ecf8f4;color:#085c52;font-weight:650}
+.dense{height:min(50vh,460px)}.dense th{position:sticky;top:0;z-index:1}
+.split{margin-top:20px}
+.split .row>div{gap:10px;flex-wrap:wrap}
+.bar,.progress{background:#07977c;border-radius:6px;overflow:hidden;height:13px;margin-top:9px}
+.bar i,.progress i{display:block;background:#2572db;height:100%;transition:width .12s}
+.adjust,.receive,.quiz,.site{background:#f6f9fc;border:1px solid #dce6ee;color:#163549}
+.adjust strong{font-size:19px;color:#076d61}.adjust input{display:block;width:100%;accent-color:#007969;cursor:pointer;margin:12px 0}
+.creative{margin-top:14px;border-radius:6px;display:grid;gap:10px;background:var(--bg);color:var(--tone);padding:14px}
+.creative b{font-size:18px}.creative span{font-size:12px}
+.domain{font-size:12px;color:#627993;border-bottom:1px solid #dbe5ef;padding-bottom:8px}
+.trace{display:grid;gap:10px;margin:14px 0}
+.visit{border:1px solid #dae6ef;border-left:3px solid var(--tone);background:var(--bg);border-radius:9px;padding:12px 18px}
+.links{justify-content:space-between;margin-top:10px;gap:8px}
+.links span{display:grid;gap:3px}
+.quiz{scroll-margin:14px}
+.quiz h3{margin-top:0;font-size:16px}
+.quiz button{display:flex;align-items:center;gap:10px;padding:10px 12px;width:100%;margin:8px 0;text-align:left}
+.quiz button b{font-weight:650;color:#007660}
+#hint{font-size:13px;color:#ae411d}
+.quiz .error{border-color:#db855a;background:#fff4ee}
+input[type=search],input[type=number]{background:#fff;border:1px solid #becfdf;border-radius:7px;padding:10px 12px;width:100%;min-width:0;margin:9px 0}
+.receive>div{gap:8px}.receive .primary{flex-shrink:0;margin:0;padding:9px 14px}
+aside{background:white;border-left:1px solid #d4e1ed;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#guide{padding:22px 24px}.status{font-size:13px;color:#285472}.progress{background:#ecf2f8;height:5px;margin:12px 0 20px}.progress i{background:#0b9b80}
+.path{font-size:13px;color:#607990;margin:6px 0 16px}
+.actionTip{margin:16px 0;padding:13px 14px}
+.actionTip small{display:block;color:#0d7866;margin-bottom:4px}
+.actionTip.success b{font-weight:500}.tip{font-size:13px}.mini{color:#6b8098;font-size:12px;margin-top:14px}
+footer{padding:14px 20px 10px;border-top:1px solid #e1ebf4}
+.mainAction{width:100%;margin:0}footer .row{margin-top:7px}footer .row button{font-size:12px;border:0;color:#536c85;padding:6px 2px}
+dialog{color:inherit;width:min(930px,96vw);max-width:96vw;max-height:92dvh;border:1px solid #e3e8ed;padding:0;border-radius:12px;box-shadow:0 16px 80px #11263740}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+dialog::backdrop{background:#0b233e75}
+.head{padding:14px 22px;border-bottom:1px solid #dae6ee}.head h2{margin:0;font-size:20px}
+#inside{padding:18px 24px 28px;min-height:0}
+.hop{width:100%;display:flex;align-items:center;text-align:left;gap:17px;margin:7px 0;padding:12px}
+.hop b{color:#077764}.hop small{display:block;margin-top:4px}.hop i{font-style:normal;font-size:12px;color:#087869;margin-left:auto;white-space:nowrap}
+.hop.here{border-color:#8ad7c7;background:#effbf8}
+@media(max-width:1150px){
+.stats>div{padding:11px}.stats{gap:7px}.channel{padding:13px}.flow{gap:6px}.split .row>div{gap:4px}.split strong{font-size:21px}
+}
+@media(max-width:980px){
+header{padding:0 13px;gap:12px}header .name{display:none}nav{gap:21px;padding:0 14px}
+#left{padding:10px 12px 20px}#paper{padding:18px}.pair{gap:7px}.channel>div.row{flex-wrap:wrap}
+.stats[style*="4"]{grid-template-columns:1fr 1fr}
+.stats strong{font-size:19px}.lines>div{gap:5px;flex-wrap:wrap}.flow{font-size:12px}.flow i{font-size:16px}
+}
+@media(max-width:820px){
+:host{grid-template-rows:45px 39px minmax(0,1fr);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) min(36dvh,298px)}
+header .logo{display:none}nav button{font-size:12px;gap:5px}
+aside{border:0;border-top:1px solid #c7d7e4}
+#guide{padding:10px 15px 15px}.status{font-size:11px}.status small{font-size:11px}
+.progress{margin:5px 0 9px;height:3px}h1{font-size:17px;margin:5px 0}.role{font-size:11px;padding:2px 6px}
+.path{font-size:11px;margin:2px 0 4px}#guide p{font-size:12px}.actionTip{margin:8px 0;padding:8px 10px}
+footer{padding:8px 14px 5px}.mainAction{padding:9px 6px}footer .row{margin:1px 0 0}
+.crumb{font-size:11px;margin-bottom:6px}.crumb small{font-size:10px}
+.tools{gap:6px}.tools button,header .back{font-size:12px;padding:4px 7px}
+}
+@media(max-width:560px){
+header{gap:4px;padding:0 7px}.tools{gap:4px}header button,.tools button,header .back{font-size:11px;padding:4px 5px}
+nav{gap:16px;padding:0 10px}nav b{font-size:10px}
+#left{padding:8px}#paper{padding:16px 13px}h2{font-size:21px}.intro{font-size:13px}
+.over{font-size:11px}.stats{margin:15px 0;gap:5px}.stats>div{padding:8px}.stats small{font-size:10px}.stats strong{font-size:17px}.stats[style*="4"]{grid-template-columns:1fr 1fr}
+.flow{display:grid;grid-template-columns:1fr 21px 1fr;gap:8px}.flow>i:nth-child(4){display:none}.flow>div{justify-content:center}
+.lines>div{gap:7px}.brief>div{display:grid;gap:1px}.brief b{text-align:left}
+.pair{grid-template-columns:1fr}.channel .row{flex-wrap:nowrap}.split .row>div{display:grid}.split strong{font-size:20px}
+.trace .links{font-size:12px;gap:4px}.visit{padding:10px}.links small{font-size:11px}.links i{font-size:15px}
+td,th{padding:10px 9px;font-size:12px}.scrolltab{scrollbar-width:auto}
+.note,.site,.quiz,.adjust,.checked,.receive{padding:12px}.quiz button{padding:8px}
+.quick{gap:5px}.quick button{font-size:12px;padding:6px 8px}.receive>div{display:block}
+#inside{padding:11px 14px 18px}.head{padding:10px 14px}.head h2{font-size:17px}
+}
+@media(max-width:360px){
+.tools button:nth-child(2){display:none}
+.stats{grid-template-columns:1fr 1fr}.trace .links{font-size:11px}.links i{display:none}
+}
+@media(max-height:500px) and (max-width:820px){
+main{grid-template-rows:minmax(0,1fr) 105px}aside{grid-template-rows:minmax(0,1fr);grid-template-columns:1fr 44%}
+}
+
+</style>
+ <header>${cmd('exit','← 返回工作台','back')}<span class="logo">${teachingIcon4()} 品创 DSP <b>4.0</b></span><span class="name">实战教学 · 双媒体联投</span>
+ <div class="tools">${cmd('single','单媒体课')}${cmd('manual','岗位手册')}${cmd('statement','结算底稿')}${cmd('index','步骤目录 ☰')}</div></header>
+ <nav aria-label="教学阶段"></nav>
+ <main><section id="left"><div class="crumb"><span>双媒体实战　/　杭州栖木整装</span><small>教学模拟 · 独立数据</small></div><div id="paper"></div></section>
+ <aside><div id="guide"></div><footer id="footer"></footer></aside></main>
+ <dialog id="modal"><div class="row head"><h2 id="modalName"></h2>${cmd('close','关闭 ×')}</div><div id="inside"></div></dialog>`;
+ const dialog=$('modal');
+ function draw(reset=false){
+  step=lesson[k-1];chapter=phase(k);gate=null;done=part>=step[5].length;
+  state=dualTraining4(share,move,k,part);
+  const [title,role,path,intent,tip,actions]=step;
+  const pos=k<=8?startCase():k<=13?conversion():k<=19?optimize():financeCase();
+  
+  const hasButton=pos.includes('data-cmd="run"');
+  const line=done?'已完成':`操作 ${part+1} / ${actions.length}`;
+  $('paper').innerHTML=pos+(!done&&!gate&&!hasButton?primary():'')+(done?`<div class="checked">✓　${result()}</div>`:'');
+  q('nav').innerHTML=nav();q('.current').scrollIntoView({block:'nearest',inline:'nearest'});
+  $('guide').innerHTML=`<div class="row status"><b>${stages[chapter]}</b><small>第 ${pad(k)} / 24 步</small></div><div class="progress"><i style="width:${k/24*100}%"></i></div>
+  <div class="role">${role}</div><h1>${title}</h1><div class="path">${path}</div>
+  <p>${intent}</p><div class="actionTip ${done?'success':''}" aria-live="polite"><small>${done?'✓ 核对结果':line}</small><b>${done?result():actions[part]}</b>${!done&&gate?'<p>请在练习区选择答案，选错可以再试。</p>':''}</div>
+  <p class="tip">${tip}</p><div class="quick">${k>=9?cmd('leads','查线索明细','textbtn'):''}${k>=14?cmd('days','逐日数据','textbtn'):''}${cmd('manual','岗位分工','textbtn')}</div>
+  <p class="mini">独立模拟练习，进度保存在${team?'当前账号的标签页会话':'当前浏览器'}。从目录跳转会装入本案前置数据，未练的步骤不标记完成。</p>`;
+  const goTitle=!done?(gate?'定位到答题区':k===23&&!part?'填写到账金额':actions[part]):k===24?'查看完整结算底稿':'下一步　'+lesson[k][0]+'　›';
+  $('footer').innerHTML=cmd('guide',goTitle,'primary mainAction')+`<div class="row">${k>1?cmd('prev','‹ 上一步'):'<span></span>'}${cmd('redo','重做本步')}${k<24?cmd('skip','跳到下步 ›'):cmd('index','查漏补学')}</div>`;
+  if(reset)$('left').scrollTop=0;
+  $('guide').scrollTop=0;
+  if(!reset&&!done)(q('.quiz')||q('.do'))?.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(!reset&&done)q('.checked')?.scrollIntoView({block:'nearest'});if(!reset&&done)q('.actionTip')?.scrollIntoView({block:'nearest'});
+  route4();persist()
+ }
+ function goStep(i){
+  if(i<1||i>24)return;
+  if(dialog.open)dialog.close();k=i;part=0;draw(true)
+ }
+ function advance(){
+  if(done)return;
+  if(k===2||k===15){
+   const t=readPlan();
+   if(share!==t.share||move!==t.move)seen=new Set([...seen].filter(v=>v<=k));
+   share=t.share;move=t.move
+  }
+  part++;if(part===step[5].length)seen.add(k);draw()
+ }
+ function readPlan(){
+  const value=Number($('split').value);
+  return k===2?dualTerms4(value,move):dualTerms4(share,value)
+ }
+ function planLive(){
+  const t=readPlan();
+  $('choice').textContent=k===2?t.share+'%':cash(t.move);
+  $('scenario').innerHTML=budgetCard(t,k===15)
+ }
+ function open(mode,title,html){
+  modalMode=mode;$('modalName').textContent=title;$('inside').innerHTML=html;
+  if(!dialog.open)dialog.showModal();$('inside').scrollTop=0
+ }
+ function drawIndex(manual=false){
+  const roles=['全部','zy','许宁','秦悦','客户'];
+  const labels=step=>step[1].includes(filterRole)||filterRole==='全部';
+  const groups=stages.map((s,i)=>{
+   const opts=lesson.map((v,j)=>{const n=j+1;return phase(n)===i&&(!manual||labels(v))?`<button class="hop ${n===k?'here':''}" data-jump="${n}"><b>${pad(n)}</b><span>${v[0]}<small>${v[1]}　·　${v[2]}</small>${manual?`<small>${v[3]}</small>`:''}</span><i>${n===k?'当前':seen.has(n)?'已完成':'›'}</i></button>`:''}).join('');
+   return opts?`<h3>${s}</h3>${opts}`:''
+  }).join('');
+  const desc=manual?`<div class="quick">${roles.map((r,i)=>cmd('role'+i,r,filterRole===r?'selected':'')).join('')}</div>`:`<p>已完成 ${seen.size} / 24 步。可直接进入任何环节，系统按当前预算方案补齐前置单据。</p>`;
+  open(manual?'manual':'index',manual?'岗位手册 · 按职责查看':'双媒体实战 · 步骤目录',desc+groups);
+  if(!manual)q('.here')?.scrollIntoView({block:'center'})
+ }
+ function doRun(){
+  if(done||gate)return;
+  if(k===3){
+   const a=state.d.accounts[part];
+   open('auth',name[part]+' · 模拟外部授权',`<div class="site"><div class="domain">客户媒体后台 · 已模拟登录　${a.code}</div><h3>允许品创管理这个广告主账户？</h3>${lines([['广告主',a.client],['媒体账户',a.code],['授权邀请',a.invite],['申请方','品创 DSP'],['用途','管理广告、同步报表、回传有效预约']])}${cmd('confirm','同意授权并返回品创','primary')}</div><p class="small">不会连接真实媒体，无需提供账号密码。点击关闭可取消本次授权。</p>`);
+   return
+  }
+  if(k===23&&!part){
+   const e=$('amount'),v=e.value.trim();
+   if(!/^\d+(\.\d{1,2})?$/.test(v)||Number(v)!==state.tot('fee')){$('hint').textContent='金额与 SK-1231 不符。请填写两户服务费合计，不能再次收取消耗。';e.focus();return}
+  }
+  if(k===2||k===15){
+   const t=readPlan();
+   if((t.share!==share||t.move!==move)&&[...seen].some(i=>i>k)){
+    open('change','按新方案重算后续练习',note('仅影响双媒体练习','重新计算后，后续步骤将恢复为待练习，原运营数据和单媒体课程不变。')+cmd('confirm','确认重算','primary'));return
+   }
+  }
+  advance()
+ }
+ function fullStatement(){
+  const s=k>=19?state:dualTraining4(share,move,24,1);
+  const preview=k<19?'练习预览 · 用已提交的比例和调额方案推演期末，不计入进度。':'已按对平后的消耗汇总。';
+  const label=k<19?'示范底稿':'结算底稿';
+  open('statement','双媒体 · '+label,`<p class="small">${preview}</p><h3>01　客户应付与媒体余额</h3>${clientBill(s)}
+  <h3>02　代理商内部留存</h3>${internalBill(s)}
+  <h3>03　交付口径</h3>${metricsBox(s).replace(/<div class="quick">.*?<\/div>/,'')}<div class="quick">${cmd('customer','导出客户单 ↓')}${cmd('profit','导出内部底稿 ↓')}</div>`)
+ }
+ const leadHeader=['表单原号','标准业务单','表单来源','点击编号','表单携带的到访编号','去重结果','业务归属','线索编号','跟进结果','有效事件','尝试次数'];
+ function leadRows(){
+  const {d,forms}=state,relay=new Map(d.relay.filter(e=>e.stage==='有效').map(e=>[e.lead,e]));
+  return forms.map(x=>{
+   const e=relay.get(x.l.id),owner=x.lost?'待查':name[d.accounts.findIndex(a=>a.id===x.l.account)];
+   return [x.raw,x.order,name[x.i],x.lost?'—':x.v.click,x.lost?'缺失':x.v.no,x.repeat?(x.raw!==x.order?'异号合并':'重复拦截'):x.lost?'缺号待查':'首次受理',owner,x.l.id,x.repeat?'沿用原单':x.lost?'待查':x.l.stage,x.repeat?'不重复发送':e?.status||'不发送',x.repeat?0:e?.tries||0]
+  })
+ }
+ function leadList(){
+  const rows=leadRows().filter(r=>(kind==='全部'||kind==='重复'&&['重复拦截','异号合并'].includes(r[5])||kind==='待查'&&r[6]==='待查'||kind==='有效'&&r[8]==='有效'||kind==='重试'&&r[10]>1)&&r.join(' ').toLowerCase().includes(search.toLowerCase().trim()));
+  $('found').innerHTML=`<p class="small">符合 ${rows.length} 张表单。来源用于演练核对，归属以首张受理单为准。可横向滚动查看回传记录。</p>`+(rows.length?table([leadHeader,...rows],'dense'):'<p>当前没有匹配的表单。</p>')
+ }
+ function leadDialog(){
+  open('leads','表单与线索 · 逐条核验',`<div class="quick">${['全部','重复','待查','有效','重试'].map((v,i)=>cmd('kind'+i,v,v===kind?'selected':'')).join('')}${cmd('details','导出全部 ↓')}</div><input type="search" id="search" aria-label="筛选业务单号" placeholder="输入单号、线索号或媒体名称"><div id="found"></div>`);$('search').value=search;leadList()
+ }
+ function days(){
+  const {d}=state;
+  open('days','媒体日报 · 分日核对',`<p class="small">展示当前已同步的模拟日结数据，含客户去重后送达的有效事件。按日期倒序排列。</p>`+(!d.rows.length||k===14&&!part?note('待同步','完成首轮拉取后即可查看。'):table([['日期','来源','广告','曝光','点击','有效','消耗'],...d.rows.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(r=>[r.date.slice(5),unit(d.accounts.findIndex(v=>v.id===r.account)),r.campaign,fmt(r.impressions),fmt(r.clicks),r.conversions,cash(r.spend)])])))
+ }
+ function exportSheet(type){
+  const simulated=k<19,s=simulated?dualTraining4(share,move,24,1):state;
+  const label=simulated?'期末推演':k<23?'待核销':'客户已回签';
+  const prefix='模拟练习-栖木整装-202612-';
+  if(type==='details')return download(prefix+'全部表单.csv',[leadHeader,...leadRows()]);
+  if(type==='customer')return download(prefix+'客户对账单.csv',[[company,'QM-1201','2026.12',label,'教学模拟 · 金额单位元'],...clientRows(s),['预付款已抵扣',s.tot('spend')],['仍需另收服务费',k>23||k===23&&part?0:s.tot('fee')],['已核销服务费',k>23||k===23&&part?s.tot('fee'):0],['余额按原账户结转，未抵扣服务费']]);
+  download(prefix+'内部核算.csv',[['内部练习',label,'金额单位元'],['媒体','子单','消耗','服务费','返点率','预计返点','预估毛利','状态'],...s.stats.map((v,i)=>[name[i],simulated?'推演':s.bills[i]?.id||'未制单',v.spend,v.fee,v.rate+'%',v.rebate,v.commission,simulated?'推演':s.bills[i]?.state||'未出账']),['合计','',s.tot('spend'),s.tot('fee'),'',s.tot('rebate'),s.tot('commission')]])
+ }
+ zone.addEventListener('input',e=>{
+  if(e.target.id==='split')planLive();
+  if(e.target.id==='search'){search=e.target.value;leadList()}
+ });
+ zone.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const x=b.dataset,c=x.cmd;
+  if(x.jump)return goStep(+x.jump);
+  if(x.answer!==undefined&&gate){
+   if(Number(x.answer)===gate.right)return advance();
+   b.classList.add('error');$('hint').textContent=gate.hint;$('hint').scrollIntoView({block:'nearest'});return
+  }
+  if(!c)return;
+  if(c==='exit'||c==='single'){if(dialog.open)dialog.close();return go(c==='exit'?'desk':'training',true)}
+  if(c==='close')return dialog.close();
+  if(c==='index'||c==='manual'){filterRole='全部';return drawIndex(c==='manual')}
+  if(c.startsWith('role')){filterRole=['全部','zy','许宁','秦悦','客户'][+c.slice(4)];return drawIndex(true)}
+  if(c==='statement')return fullStatement();
+  if(c==='leads'){kind='全部';search='';return leadDialog()}
+  if(c.startsWith('kind')){kind=['全部','重复','待查','有效','重试'][+c.slice(4)];return leadDialog()}
+  if(c==='days')return days();
+  if(['customer','profit','details'].includes(c))return exportSheet(c);
+  if(c==='prev'||c==='skip'||c==='redo')return goStep(k+({prev:-1,skip:1,redo:0})[c]);
+  if(c==='confirm'&&dialog.open&&['change','auth'].includes(modalMode)){dialog.close();return advance()}
+  if(c.startsWith('set')){$('split').value=c.slice(3);planLive();return}
+  if(c==='guide'){
+   if(done)return k===24?fullStatement():goStep(k+1);
+   if(gate){q('.quiz').scrollIntoView({block:'center'});q('[data-answer]').focus({preventScroll:true});return}
+   if(k===23&&!part&&!$('amount').value){$('amount').scrollIntoView({block:'center'});$('amount').focus();return}
+  }
+  if(c==='guide'||c==='run')return doRun()
+ });
+ draw(true)
+
+
+}
 const teachingNonce4=document.currentScript?.nonce||'';
-const isTraining4=p=>/^training(?:-(?:0[1-9]|[12][0-9]|3[0-2]))?$/.test(p);
+const isDual4=p=>/^training-dual(?:-(?:0[1-9]|1[0-9]|2[0-4]))?$/.test(p);
+const isTraining4=p=>isDual4(p)||/^training(?:-(?:0[1-9]|[12][0-9]|3[0-2]))?$/.test(p);
 const trainingKey4=()=>team?'pc.team.learn4.'+user.name:'pc.cohort.QM1120';
 function studyRead4(k){
  try{return JSON.parse((team?sessionStorage:localStorage).getItem(trainingKey4()+'.'+k))}catch{return null}
@@ -4842,7 +5577,7 @@ function studyLink4(position){
  const info=studyProgress4(),done=info.done.size,first=!done&&info.step===1,completed=done===32;
  const sub=first?'32 步':completed?'已学完':done+'/32';
  if(position==='side')return `<button data-go="training" class="navitem pc-teach">${teachingIcon4()}实战教学<small>${sub}</small></button>`;
- if(position==='guide')return `<button data-go="training" class="pc-tutor-guide">${teachingIcon4()}<span><b>实战教学 · 家装获客</b><small>32 步练完签约、投放与财务结算，练习记录与业务数据分开。</small></span>${icon('next',16)}</button>`;
+ if(position==='guide')return `<button data-go="training" class="pc-tutor-guide">${teachingIcon4()}<span><b>实战教学 · 单媒体家装获客</b><small>32 步练完签约、投放与财务结算，练习记录与业务数据分开。</small></span>${icon('next',16)}</button>`;
  return link('training',teachingIcon4()+' 实战教学'+(first||completed?'':`<span>续学 ${info.step}/32</span>`),'pc-tutor-start')
 }
 function openTeaching4(page){
@@ -4852,6 +5587,15 @@ function openTeaching4(page){
  const host=document.getElementById('pc-teaching'),zone=host.attachShadow({mode:'open'});
  zone.innerHTML="<style>*{box-sizing:border-box} :host{margin:0;font:14px/1.6 'Segoe UI','Microsoft YaHei UI','PingFang SC',sans-serif;color:#182e47;height:100dvh;display:grid;grid-template-rows:56px 47px minmax(0,1fr);background:#f0f4f9}button{border:none;cursor:pointer;color:inherit;font:inherit;background:none}button:disabled{opacity:.53;cursor:default}p,h1,h2,h3{margin:0} a{color:#0b7186}button:hover:not(:disabled){color:#058472}button:focus-visible{outline:2px solid #4097e4;outline-offset:1px}header,.logo,.utilities,nav,nav button,main,.between,#who{display:flex;align-items:center}header{background:#0c2239;color:#fff;padding:0 24px;gap:23px}.logo{font-size:18px;gap:10px;font-weight:700;white-space:nowrap}.logo svg{width:32px}.logo b{font-size:12px;color:#8fe4ce;background:#194157;padding:1px 7px;border-radius:4px}.lead{border-left:1px solid #395268;padding-left:21px;color:#d5e1ec;font-size:15px}.utilities{margin-left:auto;gap:10px}.utilities button{border:1px solid #40546a;padding:5px 14px;border-radius:6px;white-space:nowrap;font-size:13px}.utilities button:hover{background:#264059;color:white}nav{background:white;border-bottom:1px solid #dfe5ee;gap:35px;padding:0 25px;overflow:auto}nav button{padding:0 0 1px;height:100%;border-bottom:3px solid transparent;color:#65758a;gap:9px;white-space:nowrap;font-weight:550}nav button.now{border-color:#078875;color:#087663}nav span{font-size:11px;font-weight:650;color:#7488a0}nav .now span{color:#0e8b77}main{min-height:0;align-items:stretch}.surface{flex:1;min-width:0;overflow:hidden}iframe,#paper{display:block;width:100%;height:100%;border:0;background:#edf2f7}[hidden],#paper[hidden]{display:none!important}#paper{overflow:auto;padding:clamp(14px,2vw,34px);background:radial-gradient(#cfd9e5 .7px,transparent .9px) 0 0/15px 15px,#eaf0f6}.document{max-width:890px;margin:auto;background:#fff;border-radius:12px;border:1px solid #d8e0e9;border-top:5px solid #148b78;padding:clamp(20px,3vw,42px);box-shadow:0 6px 28px #16344e09}.eyebrow{color:#0b8170;font-size:13px;font-weight:600;letter-spacing:1px}.heading{font-size:clamp(22px,2.4vw,33px);line-height:1.32;color:#122c46;margin:12px 0}.paperlead,.document p{font-size:14px;color:#52657b;line-height:1.8}.document .paperlead{max-width:690px;font-size:15px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:21px 0}.metrics>div{border-radius:8px;padding:12px 18px;background:#f1f6fa;color:#60748b}.metrics strong{display:block;font-weight:650;font-size:clamp(19px,2vw,27px);color:#133650;font-variant-numeric:tabular-nums}.terms>div{display:flex;gap:15px;border-top:1px solid #e2e9f1;padding:14px 0}.terms b{font-size:16px}.terms p{margin-top:3px}.terms em{color:#118573;font-weight:650;font-style:normal;padding-top:2px}.call,.todo,.done{padding:15px 17px;background:#eaf8f4;border-radius:9px;color:#086d60}.call p,.todo p,.done p{color:#285950;margin-top:4px;line-height:1.75}.document .cite{font-size:12px;margin-top:17px;color:#798696}.between{justify-content:space-between;gap:8px}aside{display:flex;flex-direction:column;background:#fff;width:clamp(310px,25vw,382px);box-shadow:-6px 0 18px #1a355608;border-left:1px solid #d7e1ec;z-index:2}#trail{padding:19px 22px 0;color:#48627a;font-size:13px}.track{height:4px;background:#e5eef6;margin-top:11px;border-radius:6px}.track i{display:block;background:#0fa98d;height:100%;border-radius:6px;transition:width .2s}.scrolly{padding:22px;overflow:auto;flex:1}#who{align-items:flex-start;flex-direction:column;gap:5px}#who strong{font-size:13px;font-weight:600;color:#13685f;background:#eaf6f2;border-radius:5px;padding:3px 8px}#who span{font-size:12px;color:#637991}h1{font-size:22px;font-weight:660;line-height:1.44;letter-spacing:-.4px;margin:16px 0 9px}#intent{color:#415772;line-height:1.83}#path:not(:empty){border-left:3px solid #cad9f4;padding:1px 0 1px 12px;margin:20px 0}#path span{display:block;color:#6b7e94;font-size:12px}#path strong{font-weight:550;color:#254e80}#prompt{margin:17px 0 12px;scroll-margin:16px}#prompt small{white-space:nowrap}#note{color:#687d93;font-size:13px;margin:15px 0 0;line-height:1.75}#error{margin-top:9px;color:#b03424}#buttons{padding:14px 19px;border-top:1px solid #e7ebf2}#buttons .between{margin:8px 0;color:#546a81}#buttons .between button{font-size:13px;padding:6px 1px}#buttons small{display:block;font-size:11px;text-align:center;color:#65758b}#act{border-radius:7px;background:#087d6b;color:white;width:100%;padding:12px 11px;font-weight:600;line-height:1.5}#act:hover:not(:disabled){background:#086658}#act:disabled{background:#e4ebf1;color:#526577;opacity:1}.done{background:#e3f5f0;border:1px solid #bde7d9}.ask button{display:block;width:100%;margin:9px 0;padding:10px 12px;border:1px solid #b2ccdf;border-radius:6px;text-align:left}.ask button.miss,#feedback{color:#b34b16}.ask button.miss{background:#fff6eb}.ask button:hover{background:#e9f7f3}dialog{border:none;border-radius:12px;padding:0;width:min(840px,95vw);max-height:92dvh;color:inherit}dialog::backdrop{background:#091d3680;backdrop-filter:blur(3px)}dialog>.between{padding:12px 23px;border-bottom:1px solid #d7e4ec;position:sticky;top:0;background:white}#close{font-size:24px}#trayBody{padding:8px 20px 24px}h3{margin:28px 0 8px}.hop{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:10px;border-bottom:1px solid #e7eef4}.hop.here,.hop:hover{background:#edfaf6}.hop b{font-size:13px;color:#65809a}.hop small{display:block;color:#688098}.hop i{font-size:12px;color:#0a7969;font-style:normal;margin-left:auto}.inner{padding:12px;border:0;box-shadow:none}.table-wrap{overflow:auto;margin:18px 0}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{font-size:14px;padding:11px 13px;text-align:right;border-bottom:1px solid #e2eaf0}th{background:#eff4f8;color:#415b76;font-size:13px}th:first-child,td:first-child{text-align:left}tr:last-child td{background:#eff9f6;font-weight:600;color:#006b5e}#trayTitle{font-size:19px}\r\n\n@media(max-width:1000px){nav{gap:23px}#trail{padding:15px 16px 0}.scrolly{padding:14px 16px}h1{font-size:20px}.metrics>div{padding:10px}.document{padding:18px}.terms>div{gap:8px}}\n@media(max-width:760px){\n:host{grid-template-rows:44px 36px minmax(0,1fr)}header{padding:0 10px;gap:10px}.logo{font-size:14px;gap:4px}.logo svg{width:23px}.logo b{font-size:10px;padding:1px 4px}.lead,#buttons small{display:none}.utilities{gap:5px}.utilities button{padding:3px 6px;font-size:12px}nav{padding:0 11px;gap:20px;font-size:12px;scrollbar-width:none}nav button{gap:4px}main{flex-direction:column}.surface{flex:1}aside{width:100%;height:min(39dvh,340px);border-top:1px solid #acc0d0}#trail{padding:7px 13px 0;font-size:11px}.track{margin-top:4px;height:3px}.scrolly{padding:9px 13px}.scrolly h1{font-size:16px;margin:5px 0}.scrolly p{font-size:13px}#who{flex-direction:row;align-items:center;justify-content:space-between}#who strong{font-size:11px;padding:2px 5px}#who span{font-size:10px}#path:not(:empty){margin:8px 0;font-size:12px}#path span{display:inline;margin-right:7px}.todo,.done{padding:9px 12px}#note{font-size:12px}#prompt{margin:8px 0}#buttons{padding:5px 13px 4px}#buttons .between{margin:2px 0 0}#buttons .between button{padding:2px 0;font-size:12px}#act{padding:8px;font-size:13px}.metrics{gap:5px}.metrics>div{padding:8px}.metrics small{font-size:10px}.metrics strong{font-size:16px}.document .paperlead,.document p{font-size:13px}.document{padding:14px}#paper{padding:10px}#trayBody{padding:8px}.ask button{padding:6px;font-size:12px}td,th{font-size:12px;padding:8px 7px}#trayBody .inner{padding:5px}\n}\r\n\n@media(max-width:480px){header{gap:3px;padding:0 8px}.utilities{gap:4px}.utilities #index{font-size:0}.utilities #index:before{content:'步骤目录';font-size:12px}.logo{font-size:13px}.logo svg{width:19px}.utilities button{padding:3px 5px;min-width:0}.scrolly{scroll-padding-top:6px}}\n@media(max-width:360px){.logo b{display:none}.utilities button{font-size:11px}.logo{font-size:12px}}.fieldmanual{max-width:920px;margin:0 auto;padding:18px 12px;color:#233953;line-height:1.75}.fieldmanual h2{font-size:25px;margin:2px 0 9px;letter-spacing:-.3px}.fieldmanual p{margin:4px 0 8px}.minilabel{font-size:12px;color:#077563;font-weight:600;letter-spacing:1px}.fieldmanual .cite,.fieldmanual .annot{font-size:12.5px;color:#687c91}.guideintro{padding:19px 23px;border:1px solid #cfe4e6;background:#f1f8f8;margin:20px 0;border-radius:10px}.guideintro>b{color:#036459}.rolefilter{display:flex;gap:7px;flex-wrap:wrap}.rolefilter button,.handtop button,.handtop a{background:#f1f5f9;color:#1e5879;border-radius:5px;padding:6px 12px;font-size:13px}.rolefilter .on,.rolefilter .on:hover{background:#067867;color:white}.fieldmanual .clip h3{color:#0b7568;margin-top:28px;padding-bottom:6px;border-bottom:2px solid #198878;font-size:19px}.entry{padding:16px 0;margin-top:6px;border-bottom:1px solid #d8e3ee;break-inside:avoid}.entry .handtop{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#56728b;font-size:13px}.entry h4{font-size:18px;color:#172e4d;margin:6px 0 0}.entry h4 span{color:#118674}.entry .owner{font-size:13px;color:#19735e;font-weight:550}.entry .handtop>*:last-child{flex:none}.entry .handtop a{text-decoration:none}.entry ol{margin:9px 0 13px;padding-left:21px}.entry li{margin:4px 0}.proof{padding:9px 14px;border-radius:6px;color:#25466c;background:#f1f6fb}.fieldmanual .annot{margin:8px 0 0}\n@media print{.handtop a,.handtop button,.rolefilter,.utilities{display:none}.entry{break-inside:avoid}.clip h3{break-after:avoid}.fieldmanual .clip h3{margin-top:14px}.entry .annot{font-size:11px}.entry{padding:8px 0;font-size:12px}}\n:host{min-width:0;width:100%;height:100vh;height:100dvh;overflow:hidden;color-scheme:light}\n.terms em{flex:0 0 2ch;white-space:nowrap}\nheader{gap:18px}#leave{display:flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid #527080;border-radius:6px;padding:5px 12px;font-size:13px;color:#fff;background:#193953}\n#leave:hover{background:#29506a}#leave svg{width:15px;height:15px}\n.lead{white-space:nowrap}.logo b{margin-right:2px}.utilities{flex-shrink:0}\n@media(max-width:980px){header{gap:12px;padding:0 14px}.lead{display:none}}\n@media(max-width:760px){header{gap:6px;padding:0 9px}#leave{font-size:12px;padding:3px 7px;gap:3px}.logo{font-size:13px}.logo b{display:none}}\n@media(max-width:560px){.logo{display:none}.utilities{gap:5px}#leave{min-height:27px}}\n@media(max-width:340px){header{padding:0 4px}.utilities{gap:3px}#leave{padding:3px 4px}.utilities button{padding:3px 4px}}\n</style><header><button id=\"leave\" title=\"返回运营工作台\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 4l-6 6 6 6M4 10h13\"/></svg>返回工作台</button><div class=\"logo\"><svg viewBox=\"0 0 32 32\" fill=\"none\"><path d=\"M2 27C8 14 15 7 30 3C19 8 14 13 11 16L29 10L17 20L27 28H20L13 22L6 26L13 17Z\" fill=\"#63e2c0\"/></svg>品创 DSP <b>4.0</b></div>\n<span class=\"lead\">实战教学 · 家装获客</span><div class=\"utilities\"><button id=\"handbook\">岗位手册</button><button id=\"book\">结算底稿</button><button id=\"index\">步骤目录　☰</button></div></header>\n<nav id=\"chapters\" aria-label=\"阶段\"></nav>\n<main><section class=\"surface\"><iframe id=\"desk\" title=\"品创 DSP 4.0 实际操作区\"></iframe><article id=\"paper\"></article></section>\n<aside id=\"rail\"><div id=\"trail\"></div>\n<div class=\"scrolly\"><div id=\"who\"></div><h1 id=\"title\"></h1><p id=\"intent\"></p><div id=\"path\"></div><div id=\"prompt\" aria-live=\"polite\"></div><div id=\"note\"></div><div id=\"error\" role=\"alert\" hidden></div></div>\n<div id=\"buttons\"><button id=\"act\">加载实训…</button><div class=\"between\"><button id=\"prev\">‹　上一步</button><button id=\"reset\">重做本步</button><button id=\"next\">下一步　›</button></div><small>独立练习 · 只记进度 · 无真实投放或收付款</small></div></aside></main>\n<dialog id=\"tray\"><div class=\"between\"><h2 id=\"trayTitle\"></h2><button id=\"close\" aria-label=\"关闭\">×</button></div><div id=\"trayBody\"></div></dialog>";
  zone.getElementById('leave').onclick=()=>go('desk',true);
+ 
+ zone.getElementById('act').disabled=true;
+ const dualSwitcher=document.createElement('button');
+ dualSwitcher.id='dualSwitch';dualSwitcher.textContent='双媒体实战';
+ dualSwitcher.onclick=()=>go('training-dual',true);
+ zone.querySelector('.utilities').prepend(dualSwitcher);
+ const extraStyles=document.createElement('style');
+ extraStyles.textContent='#dualSwitch{color:#8ff2d7;border-color:#4b8d8b}#dualSwitch:hover{background:#275574}@media(max-width:680px){.logo{display:none}}@media(max-width:465px){.utilities button,#leave{padding:3px 5px;font-size:11px}.utilities{gap:4px}header{padding:0 5px;gap:3px}#leave svg{display:none}}@media(max-width:359px){header{overflow-x:auto;scrollbar-width:none}#leave{flex-shrink:0}.utilities button{padding:3px 3px}}';
+ zone.append(extraStyles);
  const onStage=(n,finished,doneSet)=>{
   if(!host.isConnected)return;
   const k=n+1;

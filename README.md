@@ -4,7 +4,7 @@
 
 ## 打开工作台
 
-[打开运营工作台](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-training#desk)　·　[从签约开始练习](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-training#training-01)　·　[继续上次练习](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-training#training)
+[运营工作台](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-dual#desk)　·　[双媒体实战 · 24 步](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-dual#training-dual-01)　·　[继续双媒体练习](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-dual#training-dual)　·　[单媒体实战 · 32 步](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-dual#training-01)　·　[继续单媒体练习](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-dual#training)
 
 也可下载仓库 ZIP，解压后用新版浏览器打开 index.html。
 
@@ -16,13 +16,31 @@
 
 静态页面只在当前浏览器保存操作，其他人打开链接看不到你的操作。网页与本地文件分别保存。切换身份用于模拟分工，不能用于控制真实访问。清除站点数据、更换设备或文件位置后，原记录可能不可见。
 
-## 实战教学 · 家装获客
+## 实战教学 · 巨量引擎与腾讯广告联投
+
+点击工作台或原实战教学顶部的「双媒体实战」。杭州栖木整装委托品创在两个媒体为同一张量房表单获客。每步有对应岗位、操作任务和核对结果。可直接从「步骤目录」进入任意步骤，练习会按已提交方案提供前置数据。两门课程各自记录进度，与工作区的客户和账单分开。
+
+| 阶段 | 操作与核对 |
+| --- | --- |
+| [01–05 签约与资金](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-dual#training-dual-01) | 登记一笔 30,000 元来款，拆分额度，分别模拟媒体授权，首批充入 9,000 元和 6,000 元 |
+| [06–08 双端投放](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-dual#training-dual-06) | 提交两份计划，分别审批并送审，接收巨量审核通知，补查腾讯结果并开投 |
+| [09–13 去重与归因](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-dual#training-dual-09) | 比较同单重复、多次访问只填一次、换号复核、到访丢失及回传超时。打开线索明细按原始单号查询每次受理结果 |
+| [14–19 调额与对账](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-dual#training-dual-14) | 比较首轮有效成本，调整尚未划拨的额度，补充第二轮资金。补拉腾讯末日终值，对平 20 条日报 |
+| [20–24 结算与复盘](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-dual#training-dual-20) | 分账户出账、独立复核、客户合并回签、核销单笔服务费并逐户锁账。可分别导出客户单、内部底稿与线索明细 |
+
+本案默认给巨量 60% 额度、腾讯 40%，试投三天后将巨量尚未划拨的 3,000 元额度调给腾讯。两户最终均为 15,000 元。原始表单 400 张，剔除 40 张重复，360 条唯一预约中有 200 条有效、159 条无效、1 条缺到访待查。消耗合计 28,200 元，每条有效预约 141 元。预付款只抵消耗，余款 1,800 元分户结转。服务费 5% 单收 1,410 元，本期应结 29,610 元。
+
+首次受理的标准业务单绑定原始到访。客户系统核实同一业主、房源和需求后，才把不同单号映射到同一预约。每条有效预约只向归属媒体回传，点击至有效确认窗口设为 7 天。此处的 30 天复核范围、回传窗口、服务费与返点均为教学假设。变更已学过的预算方案会提示重算后续步骤。
+
+场景分别参考[巨量引擎的领匠装饰案例](https://agent.oceanengine.com/awardsDetail/17288)与[腾讯广告的东巴象家装案例](https://tencentads.com/case/detail?id=128)。两份公开案例只提供行业背景。演练客户、跨媒体合作、费率、效果和款项均为虚构。媒体操作与客户网站都在原型内模拟。
+
+## 实战教学 · 单媒体家装获客
 
 在运营工作台右上角、左侧导航或「业务流程」中点击「实战教学」。客户委托广告公司在杭州获客，预付 6,000 元媒体费，考核每条有效预约成本不超过 150 元。教学用 32 步演练一次完整交付，客户、金额、投放及回传结果均为模拟数据。
 
 1. 阅读委托书，核对有效预约标准、服务费和余额处理规则，点击「从空白账户开始」。
 2. 按提示操作绿色边框内的控件，或点击教学区的操作按钮。每步标明负责人和交接要求。「岗位手册」支持按角色筛选，「步骤目录」可跳至任意环节。
-3. 可直接练习[追踪点击和客户表单](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-training#training-19)、[分析广告成本](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-training#training-22)或[月末出账](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-training#training-28)。打开「结算底稿」核对消耗、服务费、媒体余额和预估毛利。
+3. 可直接练习[追踪点击和客户表单](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-dual#training-19)、[分析广告成本](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-dual#training-22)或[月末出账](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-dual#training-28)。打开「结算底稿」核对消耗、服务费、媒体余额和预估毛利。
 4. 点击「返回工作台」退出。练习使用独立的预设业务记录，不会写入工作区或发起真实投放、收付款。在线静态版在当前浏览器记住步骤和完成进度。团队版按账号在当前标签页会话中保存进度。每次进入步骤时会恢复该步的初始数据。
 
 ## 用一笔业务验收
