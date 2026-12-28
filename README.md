@@ -4,7 +4,7 @@
 
 ## 打开工作台
 
-[运营工作台](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#desk)　·　[手机号去重 · 7 步](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-match-01)　·　[双媒体实战 · 24 步](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-dual-01)　·　[继续双媒体练习](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-dual)　·　[单媒体实战 · 32 步](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-01)　·　[继续单媒体练习](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training)
+[无 CRM 客户 · 9 步](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-token-01)　·　[运营工作台](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#desk)　·　[手机号去重 · 7 步](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-match-01)　·　[双媒体实战 · 24 步](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-dual-01)　·　[继续双媒体练习](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-dual)　·　[单媒体实战 · 32 步](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-01)　·　[继续单媒体练习](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training)
 
 也可下载仓库 ZIP，解压后用新版浏览器打开 index.html。
 
@@ -16,9 +16,23 @@
 
 静态页面只在当前浏览器保存操作，其他人打开链接看不到你的操作。网页与本地文件分别保存。切换身份用于模拟分工，不能用于控制真实访问。清除站点数据、更换设备或文件位置后，原记录可能不可见。
 
+## 实战教学 · 客户没有 CRM，品创怎样跨媒体去重
+
+[从客户网站接入开始](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-token-01)　·　[现场生成号码匹配标记](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-token-03)　·　[核对网站发送字段](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-token-04)　·　[试做 10 种情况](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-token-09)　·　[继续练习](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-token)
+
+沿用杭州栖木整装量房场景。这次客户只经营一个官网，不向品创传手机号明文。入口在工作台左侧「无 CRM 去重」、「业务流程」、双媒体课第 12 步和手机号去重课。
+
+1. 客户开发选择已有表单后台或客户自管云函数。客户单独保管一把专用密钥。官网登记媒体点击，保存品创返回的到访编号。
+2. 小满从微信朋友圈和抖音分别填写预约。客户侧用同一规则规范化号码，使用同一版本的客户密钥计算 HMAC-SHA-256。打开「品创接收记录」对比两次外发的 7 项内容。勾选电话、密钥或备注会触发发送前拦截。
+3. 品创按广告主和原单号排除技术重试。不同原单在同一广告主、版本、业务及 30 天内匹配完整标记，标为疑似重复。客户按原单回访，选择同一次预约、两套房或尚未核实，观察品创保留的线索与回传对象。
+4. 本案采用首次受理归因，回传窗口为 7 天。同一预约只给腾讯广告模拟回传一次。两个独立需求分别归因，待核实的预约暂不回传。规则为案例假设，需按合同和媒体能力配置。
+5. 在对照实验里切换共用号码、换密钥、不同广告主、到访丢失等条件。展开客户侧输入，比较品创看到的标记和处理结果。点击「接入清单」可下载分工和验收要求。
+
+演练使用 Web Crypto、临时密钥和 000 开头的虚构占位号，刷新页面会重新生成演练密钥。请使用支持 Web Crypto 的新版浏览器，在线访问使用 HTTPS。仅保存学习进度，不上传号码、标记或密钥，未部署真实客户服务，也不会改动业务数据。正式接入由客户后端计算，密钥不能下发到浏览器。匹配标记仍有可关联性，需约定处理范围、访问权限和留存删除规则。
+
 ## 实战教学 · 跨媒体手机号去重
 
-[从两次提交开始](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-match-01)　·　[对照客户传给品创的字段](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-match-02)　·　[试做 7 种情况](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-match-07)　·　[继续上次练习](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-match)
+[从两次提交开始](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-match-01)　·　[对照客户传给品创的字段](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-match-02)　·　[试做 7 种情况](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-match-07)　·　[继续上次练习](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-match)
 
 从左侧「手机号去重」、工作台「业务流程」或双媒体实战第 12 步进入。使用同一组模拟到访，分别查看业主、客户网站、销售和品创能看到的信息。练习不会接收或保存真实号码。
 
@@ -38,11 +52,11 @@
 
 | 阶段 | 操作与核对 |
 | --- | --- |
-| [01–05 签约与资金](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-dual-01) | 登记一笔 30,000 元来款，拆分额度，分别模拟媒体授权，首批充入 9,000 元和 6,000 元 |
-| [06–08 双端投放](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-dual-06) | 提交两份计划，分别审批并送审，接收巨量审核通知，补查腾讯结果并开投 |
-| [09–13 去重与归因](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-dual-09) | 比较同单重复、多次访问只填一次、换号复核、到访丢失及回传超时。打开线索明细按原始单号查询每次受理结果 |
-| [14–19 调额与对账](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-dual-14) | 比较首轮有效成本，调整尚未划拨的额度，补充第二轮资金。补拉腾讯末日终值，对平 20 条日报 |
-| [20–24 结算与复盘](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-dual-20) | 分账户出账、独立复核、客户合并回签、核销单笔服务费并逐户锁账。可分别导出客户单、内部底稿与线索明细 |
+| [01–05 签约与资金](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-dual-01) | 登记一笔 30,000 元来款，拆分额度，分别模拟媒体授权，首批充入 9,000 元和 6,000 元 |
+| [06–08 双端投放](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-dual-06) | 提交两份计划，分别审批并送审，接收巨量审核通知，补查腾讯结果并开投 |
+| [09–13 去重与归因](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-dual-09) | 比较同单重复、多次访问只填一次、换号复核、到访丢失及回传超时。打开线索明细按原始单号查询每次受理结果 |
+| [14–19 调额与对账](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-dual-14) | 比较首轮有效成本，调整尚未划拨的额度，补充第二轮资金。补拉腾讯末日终值，对平 20 条日报 |
+| [20–24 结算与复盘](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-dual-20) | 分账户出账、独立复核、客户合并回签、核销单笔服务费并逐户锁账。可分别导出客户单、内部底稿与线索明细 |
 
 本案默认给巨量 60% 额度、腾讯 40%，试投三天后将巨量尚未划拨的 3,000 元额度调给腾讯。两户最终均为 15,000 元。原始表单 400 张，剔除 40 张重复，360 条唯一预约中有 200 条有效、159 条无效、1 条缺到访待查。消耗合计 28,200 元，每条有效预约 141 元。预付款只抵消耗，余款 1,800 元分户结转。服务费 5% 单收 1,410 元，本期应结 29,610 元。
 
@@ -56,7 +70,7 @@
 
 1. 阅读委托书，核对有效预约标准、服务费和余额处理规则，点击「从空白账户开始」。
 2. 按提示操作绿色边框内的控件，或点击教学区的操作按钮。每步标明负责人和交接要求。「岗位手册」支持按角色筛选，「步骤目录」可跳至任意环节。
-3. 可直接练习[追踪点击和客户表单](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-19)、[分析广告成本](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-22)或[月末出账](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-match#training-28)。打开「结算底稿」核对消耗、服务费、媒体余额和预估毛利。
+3. 可直接练习[追踪点击和客户表单](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-19)、[分析广告成本](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-22)或[月末出账](https://sakura1412.github.io/pinchuang-dsp/?v=4.0-token#training-28)。打开「结算底稿」核对消耗、服务费、媒体余额和预估毛利。
 4. 点击「返回工作台」退出。练习使用独立的预设业务记录，不会写入工作区或发起真实投放、收付款。在线静态版在当前浏览器记住步骤和完成进度。团队版按账号在当前标签页会话中保存进度。每次进入步骤时会恢复该步的初始数据。
 
 ## 用一笔业务验收
