@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fresh, apply } from './model.mjs';
+import { fresh, apply, visible4 } from './model.mjs';
 
 function fixture(){
   const data=fresh(), now='2026-06-30T03:00:00.000Z';
@@ -123,4 +123,96 @@ test('同步失败补偿、余额扣减、规则冷却和账户级锁账',()=>{
  assert.throws(()=>req({type:'fund',kind:'退款',value:100,memo:'退款'}),/已结算/);
  save({type:'sync4',kind:'报表同步',account:d.accounts[1].id});assert.ok(d.accounts[1].cash<2000)
 })
+
+
+function changeSuite(i=0){
+ const {d,save}=sandbox4(),a=d.accounts[i],account=a.id,g=d.groups[i],x=d.ads[i];
+ Object.assign(g,{name:'华东投放',device:'不限',area:'上海'});
+ Object.assign(x,{material:'图1',title:'原版',rev:1,reason:''});
+ for(const id of ['图1','图2'])d.lib.push({id,account,kind:'图片',name:'推广'+id,state:'可用'});
+ const run=(type,o={},role='operator')=>save({type,account,...o},role);
+ const edit=extra=>run('outsideEdit',{id:g.id,ad:x.id,revision:g.mediaVersion||0,actor:'zy',name:g.name,area:g.area,device:g.device,state:g.state,start:'2026-05-01',end:'2026-05-31',bid:x.bid,daily:x.daily,title:x.title,material:x.material,...extra});
+ const ticket=()=>d.mediaChanges[0],scan=(o={})=>run('scanMedia',o);
+ const handle=(type,o={},role)=>run(type,{id:ticket().id,note:'已核对客户指令',...o},role);
+ const ask=intent=>handle('requestChange',{intent}),judge=(approve=true)=>handle('reviewChange',{approve},'reviewer');
+ return {d,a,g,x,run,scan,ticket,handle,edit,ask,judge}
+}
+for(const [i,media] of ['巨量引擎','腾讯广告'].entries())test(media+' · 修改、发现、独立审批及素材历史分摊',()=>{
+ const {d,x,g,run,edit,scan,ticket,ask,judge,handle,a}=changeSuite(i);
+ run('sync4',{kind:'报表同步'});const paid=d.rows[0].spend;
+ edit({daily:480,bid:33,material:'图2',area:'北京',name:'京津新客',device:'安卓',end:'2026-05-24'});
+ assert.equal(x.daily,400);assert.equal(g.area,'上海');assert.equal(d.mediaChanges.length,0);
+ assert.equal(visible4(d,{name:'审',role:'reviewer'}).mediaEvents.length,0);
+ assert.throws(()=>run('adAction',{ids:[x.id],op:'修改日预算',value:300}),/未核对/);
+ scan();scan();assert.equal(d.mediaChanges.length,1);assert.ok(ticket().risk);
+ assert.equal(ticket().fields.find(t=>t.field==='state').after,'审核中');
+ assert.equal(ticket().actor,'广告主 · zy');assert.equal(ticket().source.length,1);
+ assert.throws(()=>handle('acceptChange'),/审批/);ask('采纳');scan();assert.equal(ticket().status,'待审批');
+ assert.throws(()=>handle('reviewChange',{approve:true}),/权限/);
+ assert.throws(()=>apply(d,{type:'reviewChange',account:a.id,id:ticket().id,note:'自己签',approve:true},{name:'operator',role:'reviewer'},'2026-05-14T09:10:00Z'),/权限/);
+ judge(false);assert.equal(x.daily,400);assert.equal(ticket().status,'已驳回');
+ ask('采纳');judge();assert.equal(ticket().status,'已采纳');assert.equal(x.review,'审核中');
+ assert.equal(x.material,'图2');assert.equal(x.daily,480);assert.equal(x.bid,33);assert.equal(g.name,'京津新客');assert.equal(g.mediaEnd,'2026-05-24');
+ assert.equal(d.plans[i].amount,5000);assert.equal(d.mediaCopies.length,0);assert.equal(g.area,'北京');
+ assert.equal(d.rows[0].creativeParts[0].spend,paid);assert.equal(d.rows[0].creativeParts[0].material,'图1');assert.equal(d.rows[0].spend,paid);
+ assert.throws(()=>judge(),/已关闭/);assert.ok(d.audit.some(v=>v.title==='通过采纳申请'));
+ run('adAction',{ids:[x.id],op:'媒体通过'});run('adAction',{ids:[x.id],op:'开启'});run('sync4',{kind:'报表同步'});
+ assert.ok(d.rows[0].spend>paid);assert.equal(d.rows[0].creativeParts[0].spend,paid);assert.equal(d.hours[0].material,'图2')
+});
+test('预算降低可直接采纳，超时不丢失成功快照，重试和轮询按账户执行',()=>{
+ const {d,x,g,run,edit,scan,ticket,a,handle}=changeSuite();
+ scan();const prev=a.lastChecked;edit({daily:250,unknown:true});scan({fault:true});
+ assert.equal(d.mediaChanges.length,0);assert.equal(a.lastChecked,prev);assert.equal(a.checkOK,false);
+ const id=d.jobs[0].id;run('retryJob',{id});assert.equal(a.checkOK,true);assert.equal(d.jobs[0].attempts,2);
+ assert.equal(ticket().actor,'媒体未提供操作人');assert.equal(ticket().risk,false);
+ assert.throws(()=>handle('acceptChange',{note:''}),/处理意见/);handle('acceptChange');assert.equal(x.daily,250);
+ assert.equal(ticket().status,'已采纳');assert.throws(()=>run('retryJob',{id}),/成功/);
+ edit({state:'暂停'});run('mediaTimer',{minutes:1});assert.throws(()=>scan({scheduled:true}),/尚未到/);
+ apply(d,{type:'scanMedia',account:a.id,scheduled:true},{role:'operator',name:'operator'},'2026-05-14T09:01:01Z');
+ assert.equal(d.mediaChanges.length,2);assert.equal(g.state,'启用');run('sync4',{kind:'报表同步'});assert.equal(d.rows.length,0);
+ handle('acceptChange');assert.equal(g.state,'暂停');assert.equal(x.state,'已暂停')
+});
+test('申请恢复与执行分离，未审批不可写回，写入失败支持重试',()=>{
+ const {d,edit,scan,ask,handle,judge,ticket,x,g}=changeSuite(1);
+ edit({daily:1500,material:'图2',area:'北京'});scan();ask('恢复');
+ assert.throws(()=>handle('restoreChange'),/审批/);handle('recallChange');assert.equal(ticket().status,'待处理');
+ ask('恢复');judge();assert.equal(ticket().status,'待恢复');assert.equal(d.mediaCopies[0].config.ads[0].daily,1500);
+ handle('restoreChange',{fault:true});assert.equal(ticket().status,'恢复失败');assert.equal(x.review,'已通过');
+ handle('restoreChange');assert.equal(ticket().status,'已恢复');assert.equal(g.mediaVersion,2);
+ assert.equal(g.area,'上海');assert.equal(x.material,'图1');assert.equal(x.daily,400);assert.equal(x.review,'审核中');
+ assert.match(d.jobs[0].detail,/回读确认/);assert.equal(d.mediaEvents[0].action,'恢复品创配置');
+ assert.equal(d.mediaEvents[0].changes.find(x=>x.field==='daily').after,400);scan();assert.equal(d.mediaChanges.length,1)
+});
+test('审批和写回前复核版本，客户再次修改会废止旧申请，改回原值自动关闭',()=>{
+ const {d,x,edit,scan,ask,judge,ticket,handle}=changeSuite();
+ edit({daily:470});scan();const first=ticket();ask('采纳');edit({daily:550});judge();
+ assert.equal(first.status,'已失效');assert.equal(x.daily,400);assert.equal(ticket().revision,2);
+ assert.equal(ticket().fields[0].after,550);assert.equal(ticket().source.length,2);
+ const second=ticket();ask('恢复');judge();edit({daily:620});handle('restoreChange');
+ assert.equal(second.status,'已失效');assert.equal(ticket().revision,3);assert.equal(d.mediaCopies[0].config.ads[0].daily,620);
+ edit({daily:400});scan();assert.equal(ticket().status,'已回退');assert.equal(d.mediaChanges.length,3);
+ assert.equal(d.mediaCopies.length,0);assert.ok(d.mediaEvents.every(v=>v.reported))
+});
+test('授权、超额度、超排期、账户隔离和规则保护各自生效',()=>{
+ const {d,a,x,run,edit,scan,ask,judge,ticket}=changeSuite();
+ edit({daily:5100});run('grant',{step:'revoke'});scan();assert.equal(a.checkOK,false);assert.equal(d.mediaChanges.length,0);
+ run('grant',{step:'invite'});run('grant',{step:'accept',code:a.code,invite:a.invite});scan();ask('采纳');
+ assert.throws(()=>judge(),/已批计划总额/);assert.equal(ticket().status,'待审批');assert.ok(!ticket().authorizedBy);
+ edit({end:'2026-06-01'});scan();ask('采纳');assert.throws(()=>judge(),/已批排期/);
+ const scoped={role:'operator',name:'外区',scoped:true};
+ d.staff.push({...scoped,clients:[],ids:[d.accounts[1].id],enabled:true});
+ const v=visible4(d,scoped);assert.equal(v.mediaChanges.length+v.mediaCopies.length+v.mediaEvents.length,0);
+ assert.throws(()=>apply(d,{type:'scanMedia',account:a.id},scoped,'2026-05-14T09:00:00Z'),/权限/);
+ assert.throws(()=>run('scanMedia',{},'finance'),/权限/);
+ d.rows.push({account:a.id,date:'2026-05-14',campaign:x.id,spend:120,conversions:0});
+ d.auto.push({id:'规则',account:a.id,kind:'zero',name:'止损',enabled:true,cool:10,max:10,threshold:40});
+ run('runRule',{id:'规则'});assert.equal(d.executions[0].status,'媒体配置待核对');assert.equal(x.state,'投放中')
+});
+test('外站先审核后同步，保留实际编辑人和审核操作，审批后手工开启',()=>{
+ const {g,x,run,edit,scan,ticket,ask,judge}=changeSuite();
+ edit({material:'图2'});run('outsideReview',{id:g.id,ad:x.id,revision:1,result:'已通过'});
+ scan();assert.equal(ticket().source.length,2);assert.equal(ticket().actor,'广告主 · zy');ask('采纳');judge();
+ assert.equal(x.state,'已通过');assert.equal(x.review,'已通过');assert.equal(x.material,'图2');
+ run('adAction',{ids:[x.id],op:'开启'});assert.equal(x.state,'投放中')
+});
 
