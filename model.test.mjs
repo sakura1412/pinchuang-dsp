@@ -667,3 +667,87 @@ test('原户未完成扫描、新旧户相同或授权未核实均不能进入�
  step('spAbort',{reason:'客户未授权'});edit({title:'客户临时调整'});
  assert.throws(()=>begin({code:'99880002'}),/媒体变更/)
 });
+
+function monthEndSuite(i=0){
+ const h=splitFixture(i),{a,d,x,begin,step}=h;
+ begin();const b=d.accounts.at(-1),t=d.splits[0];
+ step('spAuth',{code:b.code,invite:b.invite,separate:true,rights:true});
+ step('spAssets',{method:'原文件重传',rights:true,trace:true});step('spBuild');step('spReview');
+ const ad=t.entries[0].ads[0].id;
+ const send=(type,params={},role='operator',when=type==='roNext'||t.bridge?.forward?'2026-06-01T02:00:00Z':'2026-05-31T12:00:00Z')=>apply(d,{type,account:a.id,id:t.id,confirm:true,...params},{name:role,role},when);
+ send('startVisit',{id:x.id});const v=d.visits[0];send('register',{id:v.id});send('bindVisit',{id:v.id});
+ const request=()=>send('roRequest',{value:5000,reserve:200,limit:4000,basis:'合同附页',isolation:true});
+ const approve=()=>send('roReview',{memo:'查验签认和账户受限证明'},'reviewer');
+ const credit=(o={})=>send('roCredit',{value:5000,code:b.code,ref:'ADV',...o},'finance');
+ const refund=(value,ref)=>send('roRefund',{value,code:a.code,ref},'finance');
+ const start=()=>{
+  request();approve();credit();send('roSwitch');send('roSpend',{value:300,ad});
+  send('roNext',{value:2000,ad})
+ };
+ const charge=(value=50)=>send('roTail',{value,ref:'DELAY',ad:x.id});
+ const close=(month,due,early=false)=>{
+  const old=month===t.month;
+  const n=old?2000+(t.bridge.delta?.value||0):0;
+  const q={month,spent0:n,balance0:old?12000-n:a.cash,spent1:old?300:5000-300-b.cash,balance1:old?4700:b.cash,ref:'核单-'+month,early,lock:early};
+  send('roCheck',{...q,balance0:q.balance0+.01},'finance');assert.equal(d.bills.filter(y=>y.month===month).length,0);
+  send('roCheck',q,'finance');const list=d.bills.filter(y=>y.month===month);
+  assert.equal(list.length,2);assert.equal(list.reduce((s,y)=>s+y.due,0),due);
+  send('roVerify',{month,memo:'核对无误'},'reviewer');
+  const o={month,value:due,ref:'收款-'+month};
+  assert.throws(()=>send('roSettle',{...o,value:due+.01},'finance'),/合计/);send('roSettle',o,'finance')
+ };
+ return {...h,t,b,v,ad,send,request,approve,credit,refund,start,charge,close}
+}
+for(const [i,media] of ['巨量引擎','腾讯广告'].entries())test(media+' · 跨月垫资、切换、原广告尾量及回传、分批退款、双月收款仅计一次',()=>{
+ const {d,x,a,b,t,start,charge,close,send,refund,v}=monthEndSuite(i);
+ start();const h=t.bridge;
+ assert.equal(t.budget,2800);assert.equal(x.state,'已暂停');
+ assert.deepEqual([a.cash,b.cash,h.pending],[10000,2700,8000]);
+ assert.deepEqual(d.plans.filter(p=>p.account===b.id).map(p=>[p.start,p.amount]),[['2026-06-01',4000],['2026-05-31',2800]]);
+ if(i)close('2026-05',2415,true);
+ const locked=JSON.stringify(d.bills);charge();
+ assert.equal(JSON.stringify(d.bills),locked);assert.equal(h.delta.locked,!!i);
+ assert.equal(h.pending,7950);assert.throws(()=>charge(),/进度/);
+ assert.equal(d.rows.find(r=>r.account===a.id&&r.date==='2026-05-31').spend,50);
+ send('roVisit',{order:'late-order',fault:true});send('roVisit');
+ const evt=d.relay.find(y=>y.id===h.relay);
+ assert.equal(evt.account,a.id);assert.equal(evt.ad,x.id);assert.equal(evt.click,v.click);assert.equal(evt.status,'已送达');
+ assert.equal(d.rows.find(r=>r.account===a.id&&r.date==='2026-06-01').conversions,1);
+ assert.throws(()=>send('roVisit',{order:'repeat'}),/进度/);
+ assert.throws(()=>refund(7950.01,'超退'),/金额/);
+ refund(5000,'RF1');assert.throws(()=>refund(1000,'RF1'),/已使用/);
+ refund(2950,'RF2');
+ assert.deepEqual([a.cash,b.cash,h.pending],[2000,2700,0]);
+ if(!i)close('2026-05',2467.5);
+ close('2026-06',i?2152.5:2100);
+ const adj=d.bills.find(r=>r.month==='2026-06'&&r.account===a.id);
+ assert.equal(adj.adjust||0,i?50:0);assert.equal(adj.adjustFee||0,i?2.5:0);
+ assert.equal(adj.opening,9950);assert.equal(adj.endCash,2000);
+ assert.equal(t.stage,'已验收');assert.equal(h.receipts.reduce((v,r)=>v+r.value,0),4567.5);
+ assert.equal(d.bills.filter(y=>y.state==='已结算').length,4);
+ assert.ok(!a.rollBusy&&!b.rollBusy)
+});
+test('未到账和新户未开启时保留旧投放，拒绝重复垫资、越权及未核实的切换',()=>{
+ const {d,x,t,a,b,request,approve,credit,send}=monthEndSuite();
+ request();
+ assert.throws(()=>send('roReview',{memo:'本人审批'}),/权限/);
+ assert.throws(()=>send('spFreeze'),/跨月拆户/);
+ assert.throws(()=>send('roCredit',{value:5000,code:b.code,ref:'ADV'},'finance'),/进度/);
+ approve();credit({fail:true});assert.equal(b.cash,0);
+ assert.throws(()=>credit({code:a.code}),/到账/);credit();
+ assert.throws(()=>credit(),/进度/);assert.throws(()=>send('roCancel',{reason:'已到账'}),/垫资到账/);
+ send('roSwitch',{fail:true});send('roSwitch',{stopFail:true});
+ assert.equal(x.state,'投放中');assert.ok(!d.ads.some(y=>y.account===b.id&&y.state==='投放中'));
+ assert.deepEqual([a.cash,b.cash,t.payments.length],[10000,5000,1]);
+ send('roSwitch');assert.equal(d.ads.filter(y=>y.account===b.id&&y.state==='投放中').length,1);
+ assert.throws(()=>send('roNext',{value:2000}));send('roSpend',{value:300,ad:t.entries[0].ads[0].id});
+ assert.throws(()=>send('roNext',{value:100,ad:t.entries[0].ads[0].id},'operator','2026-05-31T14:00:00Z'),/次月/)
+});
+test('退款在途期间可核销上月账款并续投，次月新增消耗幂等',()=>{
+ const {a,b,t,ad,start,send,charge,refund,close}=monthEndSuite();start();charge();send('roVisit',{order:'LT-88'});
+ const add=()=>send('roAdd',{ad,value:100,ref:'CD1'});add();
+ assert.throws(add,/重复/);assert.equal(b.cash,2600);assert.equal(t.bridge.pending,7950);
+ close(t.month,2467.5,true);assert.equal(t.stage,'待收退款');
+ refund(7950,'RF');close(t.bridge.next,2205);
+ assert.deepEqual([a.cash,b.cash],[2000,2600])
+})
