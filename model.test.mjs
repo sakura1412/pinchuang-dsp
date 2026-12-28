@@ -581,3 +581,89 @@ test('两套独立账户需权限和资金核验，自投实扣止于独立余�
  assert.throws(()=>run('requestIntake',{id:t.id}),/专户禁止/)
 });
 
+function splitFixture(i=0){
+ const h=mixedFixture(i),{d,a,x,g,run,recharge}=h;
+ recharge(2000);
+ Object.assign(g,{page:'报名主页',identity:'品牌号',event:'预约成功',objective:'线索收集',age:'18 岁以上',audience:'不限'});
+ Object.assign(d.plans[i],{title:'户外拉新',goal:'到店'});x.cta='立即预约';
+ const begin=(opts={})=>run('spStart',{consent:true,basis:'签认01',name:'独立代投账户',code:'99880001',...opts});
+ const step=(type,o={},role)=>run(type,{id:d.splits[0].id,...o},role);
+ const prepare=()=>{
+  begin();const t=d.splits[0],b=d.accounts.at(-1);
+  step('spAuth',{code:b.code,invite:b.invite,separate:true,rights:true});
+  step('spAssets',{rights:true,trace:true,method:i?'原文件重传':'授权绑定'});
+  step('spBuild');step('spReview');step('spFreeze',{confirm:true});
+  return {b,t}
+ };
+ const approval=(extra={},role='reviewer')=>step('spApprove',{confirm:true,route:i?'退回重充':'账户划转',memo:'核实现金',balance:a.cash,value:d.splits[0].amount,...extra},role);
+ const pay=(code,ref,extra={},role='finance')=>step('spPay',{code,ref,value:d.splits[0].amount,confirm:true,...extra},role);
+ return {...h,prepare,begin,step,approval,pay}
+}
+for(const [i,media] of ['巨量引擎','腾讯广告'].entries())test(media+' · 代投拆分，资金核平、预算与历史数据不重复，两户分别出账',()=>{
+ const {a,x,d,prepare,step,run,approval,pay}=splitFixture(i);
+ const {t,b}=prepare();
+ assert.equal(t.stage,'待复核');assert.equal(x.state,'已暂停');assert.equal(b.cash,0);
+ assert.equal(t.assets.length,4);assert.ok(t.assets.every(k=>k.id!==k.old&&d.lib.some(l=>l.account===b.id&&l.id===k.id)));
+ assert.throws(()=>approval({value:8000.01}),/可迁金额/);
+ assert.throws(()=>approval({},'operator'),/权限/);
+ if(i)assert.throws(()=>approval({route:'账户划转'}),/选项/);
+ approval();
+ assert.throws(()=>pay(b.code,'凭证',{},'operator'),/权限/);
+ assert.throws(()=>pay('错误账户','误入'),/收付/);
+ if(i){
+  pay(a.code,'原路退款');
+  assert.deepEqual([a.cash,b.cash,t.stage],[2000,0,'待重充']);
+  assert.throws(()=>step('spLive',{confirm:true}),/进度/);
+  assert.throws(()=>pay(b.code,'原路退款'),/已使用/);
+  pay(b.code,'重新入账')
+ }else pay(b.code,'同媒体划转');
+ assert.throws(()=>pay(b.code,'重复到账'),/进度/);
+ assert.throws(()=>step('spAbort',{reason:'已付款'}),/已有实付/);
+ assert.deepEqual([a.cash,b.cash,t.payments.length],[2000,8000,2]);
+ step('spLive',{confirm:true});
+ assert.deepEqual([a.cap,b.cap,a.guard.side,b.guard.side,t.budget],[4000,6000,'客户','公司',3000]);
+ assert.throws(()=>run('adAction',{op:'开启',ids:[x.id]}),/归档/);
+ const ad=d.ads.find(y=>y.account===b.id);
+ assert.equal(ad.fromAd,x.id);assert.equal(ad.state,'投放中');assert.equal(ad.carry.limit,2000);
+ const spend=increment=>run('sync4',{account:b.id,kind:'报表同步',targetAd:ad.id,increment});
+ assert.throws(()=>spend(1000.01));spend(300);
+ assert.equal(d.rows.find(r=>r.account===a.id).spend,2000);assert.equal(b.cash,7700);
+ step('spFinish',{confirm:true,memo:'回读无误'});assert.equal(t.stage,'已验收');
+ for(const [r,spent] of [[a,2000],[b,300]]){
+  run('sharedCheck',{account:r.id,ref:'核对'+r.code,month:t.month,balance:r.cash,spent},'finance');
+  assert.ok(d.sharedChecks[0].ok);
+  run('bill',{account:r.id,month:t.month},'finance');const bill=d.bills[0];
+  assert.equal(bill.endCash,r.cash);assert.equal(bill.principal,spent);assert.equal(bill.fee,spent*.05);
+  assert.equal(bill.moved||0,i?0:r===a?-8000:8000);
+  run('checkBill',{account:r.id,id:bill.id,ok:true,comment:'金额无误'},'reviewer');
+  run('closeBill',{account:r.id,id:bill.id,memo:'完成结算'},'finance');
+ }
+});
+test('拆户审批只对新旧两户都有权限的人员可见，失败回执不扣款，尾量触发重审',()=>{
+ const {a,d,x,step,prepare,approval,pay}=splitFixture();
+ const {t,b}=prepare();
+ d.staff.push({name:'局部查看',enabled:true,clients:[],ids:[a.id]});
+ const restricted={name:'局部查看',role:'reviewer'};
+ assert.equal(visible4(d,restricted).splits.length,0);
+ assert.throws(()=>apply(d,{type:'spApprove',account:a.id,id:t.id},restricted,'2026-05-14T11:00:00Z'),/权限/);
+ assert.throws(()=>apply(d,{type:'spApprove',account:a.id,id:t.id},{name:t.by,role:'reviewer'},'2026-05-14T11:00:00Z'),/权限/);
+ approval();
+ step('spTail',{ad:x.id,value:50,ref:'扣款记录01'});
+ assert.deepEqual([t.stage,a.cash,t.amount],['待复核',9950,7950]);
+ assert.throws(()=>step('spTail',{ad:x.id,value:50,ref:'扣款记录01'}),/已登记/);
+ approval();pay(b.code,'不支持划转',{fail:true,fallback:true});assert.equal(t.stage,'待复核');
+ assert.throws(()=>approval(),/选项/);
+ approval({route:'退回重充'});pay(a.code,'退款失败',{fail:true});
+ assert.deepEqual([a.cash,b.cash,t.payments.length],[9950,0,0]);
+ step('spAbort',{reason:'暂缓',resume:true});
+ assert.equal(t.stage,'已撤销');assert.equal(x.state,'投放中');assert.ok(!a.sepLock&&!b.sepLock)
+});
+test('原户未完成扫描、新旧户相同或授权未核实均不能进入拆户下一步',()=>{
+ const {a,d,x,edit,begin,step}=splitFixture();
+ assert.throws(()=>begin({code:a.code}),/空账户/);assert.throws(()=>begin({consent:false}),/授权/);
+ begin();const b=d.accounts.at(-1);
+ assert.throws(()=>step('spAuth',{code:b.code,invite:b.invite,separate:false,rights:true}),/独立扣费/);
+ assert.equal(x.state,'投放中');assert.equal(b.cash,0);
+ step('spAbort',{reason:'客户未授权'});edit({title:'客户临时调整'});
+ assert.throws(()=>begin({code:'99880002'}),/媒体变更/)
+});
