@@ -122,7 +122,7 @@ function coreApply(data,action,user,now){
  }else fail('不支持的操作')
 }
 
-const v4accountLists=['lib','ads','groups','templates','flows','jobs','auto','executions','visits','leads','relay','bills','hours','mediaCopies','mediaChanges','mediaEvents','outsidePool','intakes','sharedChecks'];
+const v4accountLists=['lib','ads','groups','templates','flows','jobs','auto','executions','visits','leads','relay','bills','hours','mediaCopies','mediaChanges','mediaEvents','outsidePool','intakes','sharedChecks','mixEntries'];
 const cent=v=>Math.round(v*100),amount=v=>cent(v)/100;
 const v4Day=at=>new Date(new Date(at).getTime()+28800000).toISOString().slice(0,10);
 const planKeys=p=>[...new Set([p.campaign,...p.channels||[]].filter(Boolean))];
@@ -246,7 +246,7 @@ function apply(d,q,u,at){
   return
  }
  if(['moneyDecision','checkBill','reviewChange','reviewIntake','sharedApprove'].includes(type)){if(!review)deny()}
- else if(['fund','bill','closeBill','pricing','priceIntake','sharedReceipt','sharedCheck','sharedVoid'].includes(type)){if(!op&&u.role!=='finance')deny()}
+ else if(['fund','bill','closeBill','pricing','priceIntake','sharedReceipt','sharedCheck','sharedVoid','mixFund','mixRefund','mixCancel','mixPolicy'].includes(type)){if(!op&&u.role!=='finance')deny()}
  else if(!op)deny();
  const a=own(q.account),account=a.id,client=d.customers.find(c=>c.name===a.client);
  const one=(k,id=q.id)=>d[k].find(x=>x.account===account&&x.id===id)||fail('记录不存在或不属于当前账户');
@@ -257,6 +257,8 @@ function apply(d,q,u,at){
  const auth=()=>{if(!ready())fail('请先完成媒体授权或续期')};
  const eligible=()=>{auth();if(client?.qualification!=='已通过'||!client.contract||client.end<today)fail('请先在客户中心核验资质并登记有效合同')};
  const c={d,q,u,a,by,at,month,today,client,account,type,op,review,fail,deny,txt,num,date,pick,next,one,add,audit,task,ready,auth,eligible};
+ if(['mixFund','mixRefund','mixCancel','mixPolicy'].includes(type)||type==='moneyDecision'&&one('flows').mixed)return mxAction4(c);
+ if(a.mix&&type==='fund'&&q.kind==='公司垫资充值')return mxAction4({...c,type:'mixFund'});
  if(['sharedPolicy','sharedStop','sharedAssign','sharedApprove','sharedDispute','sharedReceipt','sharedCheck','sharedVoid'].includes(type))return shAction4(c);
  if(['outsideCreate','outsideAdvance','watchIntake','requestIntake','withdrawIntake','reviewIntake','priceIntake'].includes(type))return handleIntake4(c);
  if(['mediaTimer','scanMedia','outsideEdit','outsideReview','acceptChange','requestChange','reviewChange','restoreChange','recallChange'].includes(type))return handleMedia4(c);
@@ -403,13 +405,15 @@ function deliver4(c){
 function billStats(d,a,month){
  const rows=d.rows.filter(r=>r.account===a.id&&monthOf(r.date)===month);
  const spend=spendC(rows)/100,external=intakeBill4(d,a,month);
- const principal=amount(spend-external.excluded-external.unpriced),feeBase=amount(principal-external.withoutFee);
+ const mixed=mxActive4(a,month)?mxReport4(d,a,month):null;
+ const gross=amount(spend-external.excluded-external.unpriced),feeBase=amount(gross-external.withoutFee);
+ const principal=amount(gross-(mixed?.customerOffset||0));
  const rebate=amount(feeBase*a.rebate/100),fee=amount(feeBase*a.fee/100);
  const commission=amount(fee+rebate),shared=shAccountBill4(d,a,month);
  const paid=d.flows.filter(x=>x.account===a.id&&x.state==='通过'&&monthOf(v4Day(x.done))===month);
  const net=amount(paid.reduce((s,r)=>s+(r.kind==='客户充值'?r.value:r.kind==='退款'?-r.value:0),0));
  const revenue=amount(d.leads.filter(l=>l.account===a.id&&l.stage==='成交'&&monthOf(v4Day(l.updated))===month).reduce((s,l)=>s+l.value,0));
- return {spend,fee,rebate,commission,total:amount(principal+fee),...shared,...(a.shared&&shared.received!=null?{due:amount(principal+fee-shared.received)}:{}),net,revenue,rate:a.rebate,service:a.fee,count:rows.length,...(external.external||external.managed?{...external,principal,feeBase}:{})}
+ return {spend,fee,rebate,commission,total:amount(principal+fee),...(mixed?{clientSource:mixed.customerOffset,clientTopup:mixed.client.charge,companyReturn:mixed.company.refund,clientReturn:mixed.client.refund,companyLeft:mixed.company.closing,clientLeft:mixed.client.closing,agencyForSelf:mixed.company.self,clientForDSP:mixed.client.dsp,principal,feeBase,mixKey:mixed.ledger}:{}),...shared,...(a.shared&&shared.received!=null?{due:amount(principal+fee-shared.received)}:{}),net,revenue,rate:a.rebate,service:a.fee,count:rows.length,...(external.external||external.managed?{...external,principal,feeBase}:{})}
 }
 function finance4(c){
  const {d,q,a,account,type,by,at,month,one,add,audit,task,num,txt,pick,auth,fail,deny}=c;
@@ -448,7 +452,7 @@ function finance4(c){
   if(prev&&prev.state!=='退回')fail('该月已有账单');
   checkIntakeBill4(d,a,m,fail);
   const info=billStats(d,a,m);
-  if(!info.count&&!info.net)fail('该月暂无可核对数据');
+  if(!info.count&&!info.net&&!(a.mix&&(info.clientTopup||info.companyTopup||info.companyReturn||info.clientReturn)))fail('该月暂无可核对数据');
   if(prev)Object.assign(prev,{...info,by,at,state:'待核对',comment:'',checker:''});
   else add('bills','BILL',{...info,month:m,state:'待核对'});
   audit('生成对账单',m+' · 结算额 ¥'+info.total);return
@@ -658,6 +662,7 @@ function optimize4(c){
    if(delta>free)fail('本次金额超过余额、日限或计划可用额度，当前最多 ¥'+free/100);
    const clicks=Math.floor(delta/(115+n%20)),impressions=clicks*(32+n%14)+48,conversions=n%4===0?0:Math.floor(clicks/32);
    r.spend=(cent(r.spend)+delta)/100;r.clicks+=clicks;r.impressions+=impressions;r.conversions+=conversions;
+   if(a.mix)mxUse4(c,'代投',x.id,delta/100);
    a.cash=(cent(a.cash)-delta)/100;total+=delta;changed++;
    if(free===delta&&live===x)x.state='已暂停';
    add('hours','H',{ad:x.id,material:live.material,group:g.id,area:active.area,device:active.device,audience:g.audience,spend:delta/100,clicks,impressions,conversions,hour:new Date(Date.parse(at)+288e5).toISOString().slice(0,13).replace('T',' ')+':00'})
@@ -956,7 +961,7 @@ function intakeLive4(c){
 
  if(!day){day={date:today,value:0};item.days.push(day)}
  day.value=amount(day.value+spend);item.status=status;item.revision++;
- item.events.push({at,actor,spend,status,revision:item.revision});
+ item.events.push({at,actor,spend,status,revision:item.revision,...(a.mix?{order:++d.seq}:{})});
 }
 function intakeRow4(d,a,ad,date){
  return d.rows.find(r=>r.account===a.id&&r.campaign===ad&&r.date===date)
@@ -967,6 +972,7 @@ function intakeUnseen4(d,a,month){
 function discover4(c){
  const {d,a,account,at,add,fail}=c;
  let count=0,delta=0,updated=0;
+ mxPostExternal4(c);
  for(const x of d.outsidePool.filter(x=>x.account===account&&!x.managed)){
   let t=d.intakes.find(v=>v.account===account&&v.ad===x.ad);
   if(t&&t.revision===x.revision)continue;
@@ -1010,7 +1016,8 @@ function intakeCost4(d,t){
  const rows=d.rows.filter(r=>r.account===t.account&&r.campaign===t.ad&&monthOf(r.date)===monthOf(t.start));
  const total=spendC(rows)/100,before=t.before,after=amount(total-before),pending=before&&!t.basis?before:0;
  const base=amount(after+(t.basis==='按代投计费'?before:0)),separate=t.basis==='已另结'?before:0;
- return {before,after,total,pending,base,separate,principal:amount(total-separate-pending)}
+ const customerPaid=d.mixEntries.filter(e=>e.account===t.account&&e.ad===t.ad&&e.kind==='消耗'&&(e.source==='代投'||!pending)).reduce((s,e)=>s+e.cuts.filter(k=>k.owner==='客户').reduce((n,x)=>n+cent(x.value),0),0)/100;
+ return {before,after,total,pending,base,separate,customerPaid,principal:amount(total-separate-pending-customerPaid)}
 }
 function intakeBill4(d,a,m){
  const list=d.intakes.filter(t=>t.account===a.id&&monthOf(t.start)===m);
@@ -1127,18 +1134,20 @@ function shMonth4(d,a,m,today=''){
  const credit=fs.filter(r=>monthOf(v4Day(r.done))===m).reduce((n,r)=>n+cent(r.value),0);
  const past=fs.filter(r=>monthOf(v4Day(r.done))<m).reduce((n,r)=>n+cent(r.value),0);
  const opening=past-spendC(d.rows.filter(r=>r.account===a.id&&monthOf(r.date)>=p.since&&monthOf(r.date)<m));
- const cash=opening+credit-all,items=shTickets4(d,a,m);
+ const mx=mxActive4(a,m)?mxReport4(d,a,m):null;
+ const initial=mx?cent(mx.company.open)+cent(mx.client.open):opening;
+ const cash=initial+credit-all+(mx?cent(mx.client.charge)-cent(mx.refund):0),items=shTickets4(d,a,m);
  let paid=0,confirmed=0,owed=0,disputed=0;
  for(const t of items){
   const got=cent(shPaid4(d,t));paid+=got;
-  if(shConfirmed4(t)){confirmed+=cent(t.before);owed+=cent(t.before)-got}
-  if(t.responsibility?.state==='争议中')disputed+=cent(t.before)-got
+  if(shConfirmed4(t)){confirmed+=cent(t.before);owed+=cent(mxClaim4(d,t))-got}
+  if(t.responsibility?.state==='争议中')disputed+=cent(mxClaim4(d,t))-got
  }
  if(shDone4(d,a,m)?.state==='已结算')owed=0;
  const over=Math.max(0,external-cent(p.self)),pending=external-confirmed;
  const rec=d.sharedChecks.find(r=>r.account===a.id&&r.month===m);
- const key=[opening,credit,managed,external,cash,confirmed,paid,...d.flows.filter(r=>r.account===a.id&&r.kind==='自投回款'&&r.state==='通过'&&items.some(t=>t.id===r.link)).map(r=>r.id)].join('/');
- return {opening:opening/100,charged:credit/100,managed:managed/100,external:external/100,daySpend:daySpend/100,all:all/100,cash:cash/100,paid:paid/100,owed:owed/100,confirmed:confirmed/100,pending:pending/100,disputed:disputed/100,over:over/100,rec,key,matched:!!rec&&rec.key===key&&rec.ok}
+ const key=[initial,credit,managed,external,cash,confirmed,paid,...(mx?[mx.ledger]:[]),...d.flows.filter(r=>r.account===a.id&&r.kind==='自投回款'&&r.state==='通过'&&items.some(t=>t.id===r.link)).map(r=>r.id)].join('/');
+ return {opening:initial/100,charged:credit/100,clientCharged:mx?.client.charge||0,returned:mx?.refund||0,managed:managed/100,external:external/100,daySpend:daySpend/100,all:all/100,cash:cash/100,paid:paid/100,owed:owed/100,confirmed:confirmed/100,pending:pending/100,disputed:disputed/100,over:over/100,rec,key,matched:!!rec&&rec.key===key&&rec.ok}
 }
 function shLimit4(d,a,today){
  if(!shActive4(a,monthOf(today)))return Infinity;
@@ -1206,6 +1215,11 @@ function shAccountBill4(d,a,m){
 function shBeforeBill4(d,a,m,fail){
  if(!shActive4(a,m))return;
  const z=shMonth4(d,a,m);
+ if(mxActive4(a,m)){
+  if(d.flows.some(r=>r.account===a.id&&mxPending4(r)&&monthOf(v4Day(r.at))<=m))fail('仍有待办充值或媒体退款，请先核实到账状态');
+  const report=mxReport4(d,a,m);
+  if(!report.balanced||cent(report.cash)!==cent(z.cash))fail('批次余额与媒体余额不一致，请先核对');
+ }
  if(shTickets4(d,a,m).some(t=>t.before&&!shConfirmed4(t)))fail('自投费用归属待复核或有争议，请到共用账户处理');
  if(d.flows.some(r=>r.account===a.id&&r.kind==='公司垫资充值'&&r.state==='待审批'&&monthOf(v4Day(r.at))===m))fail('尚有公司垫资充值未审批');
  if(!z.matched)fail('请先在共用账户完成媒体对账，消耗或回款变化后须重新核对')
@@ -1234,6 +1248,7 @@ function shAction4(c){
   if(intakeUnseen4(d,a,m))fail('存在未同步的媒体消耗，请运营先扫描媒体');
   if(m===month)auth();
   const z=shMonth4(d,a,m,today),balance=num(q.balance,0,1e10),spent=num(q.spent,0,1e10),ref=txt(q.ref,120,'媒体对账单编号');
+  if(mxActive4(a,m)&&!mxReport4(d,a,m).balanced)fail('双方资金批次与投放明细存在差异，请先核实');
   const gap=amount(balance-z.cash),delta=amount(spent-z.all),ok=!gap&&!delta&&(m!==month||cent(a.cash)===cent(z.cash));
   add('sharedChecks','CK',{month:m,ref,spent,balance,delta,gap,key:z.key,ok});
   audit(ok?'媒体对账一致':'媒体对账差异',m+' · '+ref+' · 消耗差额 ¥'+delta+' · 余额差额 ¥'+gap);
@@ -1261,7 +1276,7 @@ function shAction4(c){
   if(!['finance','admin'].includes(u.role))deny();
   if(!shConfirmed4(t))fail('先由独立审批人确认费用归属');
   const value=num(q.value,.01),ref=txt(q.ref,90,'回款凭证'),way=pick(q.way,['银行收款','预付款抵扣']);
-  if(cent(value)+cent(shPaid4(d,t))>cent(t.before))fail('收款不能超过本广告剩余应收本金');
+  if(cent(value)+cent(shPaid4(d,t))>cent(mxClaim4(d,t)))fail('收款不能超过本广告剩余应收本金');
   if(d.flows.some(r=>r.account===account&&r.kind==='自投回款'&&r.reference===ref))fail('该收款凭证已登记，请勿重复核销');
   if(way==='预付款抵扣'&&cent(a.credit)<cent(value))fail('客户预付款不足');
   if(way==='预付款抵扣')a.credit=amount(a.credit-value);
@@ -1290,6 +1305,196 @@ function shAction4(c){
  const mode=pick(q.mode,['仅收媒体费','按代投计费']);
  t.responsibility={state:'待复核',mode,by,at,proof:note,value:t.before};
  intakeAudit4(c,t,'提交自投归属',mode+' · ¥'+t.before+' · '+note)
+}
+
+
+
+// 账户现金由模拟媒体维护。下面的批次归属只用于双方合同分账，金额按分计算。
+const mxOwners4=['公司','客户'];
+const mxRules4=['本方优先','先充先用'];
+const mxActive4=(a,m)=>!!a?.mix&&m>=a.mix.since;
+const mxPending4=r=>r.mixed&&['待审批','待媒体退款'].includes(r.state);
+function mxLots4(d,a,m='9999-12'){
+ const lots=new Map();
+ for(const e of d.mixEntries.slice().reverse()){
+  if(e.account!==a.id||e.month>m)continue;
+  if(['充值','期初承接'].includes(e.kind)){
+   lots.set(e.lot,{id:e.lot,ref:e.ref,at:e.at,owner:e.owner,amount:e.value,used:0,refunded:0,hold:0,rest:e.value,opening:e.kind==='期初承接'});
+  }else for(const cut of e.cuts){
+   const lot=lots.get(cut.lot);
+   const k=e.kind==='退回余额'?'refunded':'used';
+   lot[k]=amount(lot[k]+cut.value);lot.rest=amount(lot.rest-cut.value)
+  }
+ }
+ for(const r of d.flows.filter(r=>r.account===a.id&&mxPending4(r)&&r.lot&&monthOf(v4Day(r.at))<=m)){
+  const lot=lots.get(r.lot);if(lot)lot.hold=amount(lot.hold+r.value)
+ }
+ return [...lots.values()].map(x=>({...x,available:Math.max(0,amount(x.rest-x.hold))}))
+}
+function mxUse4(c,source,ad,value,eventAt=c.at){
+ const {a,d,add,fail}=c;
+ if(!a.mix||!value)return;
+ const month=monthOf(v4Day(eventAt)),owner=source==='代投'?'公司':'客户',rule=a.mix.rule;
+ let left=cent(value);
+ const lots=mxLots4(d,a),cuts=[];
+ if(rule==='本方优先')lots.sort((x,y)=>Number(y.owner===owner)-Number(x.owner===owner));
+ // 已发生的消耗优先入账，退款待处理的额度只在其他可用余额不足时占用。
+ for(const held of [false,true]){
+  for(const lot of lots){
+   const free=held?Math.min(cent(lot.hold),cent(lot.rest)):cent(lot.available);
+   const n=Math.min(left,free);if(n<=0)continue;
+   const existing=cuts.find(x=>x.lot===lot.id);
+   if(existing)existing.value=amount(existing.value+n/100);
+   else cuts.push({lot:lot.id,owner:lot.owner,value:n/100});
+   left-=n;
+   if(!left)break
+  }
+  if(!left)break
+ }
+ if(left)fail('资金批次与媒体扣款不符，请先核对充值和余额');
+ const row=add('mixEntries','MX',{month,kind:'消耗',source,ad,owner,rule,agreement:a.mix.agreement,value,cuts,eventAt});
+ for(const r of d.flows.filter(x=>x.account===a.id&&mxPending4(x)&&x.lot)){
+  const lot=mxLots4(d,a).find(b=>b.id===r.lot);
+  if(lot&&lot.hold>lot.rest){
+   r.state='退款失效';r.done=c.at;r.comment='媒体已发生消耗，原批次余额不足，请重新申请';
+   c.audit('退款额度失效',r.id+' · '+r.comment)
+  }
+ }
+ const cross=cuts.filter(x=>x.owner!==owner).reduce((n,x)=>n+cent(x.value),0);
+ c.audit('消耗分账',row.id+' · '+ad+' · '+source+' ¥'+value+' · '+rule+' · '+cuts.map(b=>b.owner+' '+b.lot+' ¥'+b.value).join(' / '));
+ if(cross)c.task('跨方用款提醒',ad+' · '+source+'使用'+(owner==='公司'?'客户':'公司')+'资金 ¥'+cross/100)
+}
+function mxPostExternal4(c){
+ const {d,a,account}=c;
+ if(!a.mix)return;
+ const events=[];
+ for(const x of d.outsidePool.filter(x=>x.account===account&&!x.managed)){
+  const rev=d.intakes.find(t=>t.account===account&&t.ad===x.ad)?.revision||0;
+  for(const e of x.events.filter(r=>r.revision>rev&&r.spend>0))events.push({...e,ad:x.ad})
+ }
+ events.sort((a,b)=>a.order-b.order);
+ for(const e of events)mxUse4(c,'自投',e.ad,e.spend,e.at)
+}
+function mxSelfCover4(d,t){
+ if(!t)return 0;
+ return d.mixEntries.filter(e=>e.account===t.account&&e.ad===t.ad&&e.source==='自投'&&e.kind==='消耗').reduce((s,e)=>s+e.cuts.reduce((n,x)=>n+(x.owner==='客户'?cent(x.value):0),0),0)/100
+}
+const mxClaim4=(d,t)=>amount(t.before-mxSelfCover4(d,t));
+function mxReport4(d,a,m){
+ const rows=d.rows.filter(r=>r.account===a.id&&monthOf(r.date)===m);
+ const self=rows.reduce((s,r)=>s+cent(r.preExternal||0),0),managed=spendC(rows)-self;
+ const lots=mxLots4(d,a,m),tx=d.mixEntries.filter(e=>e.account===a.id&&e.month===m);
+ const side=owner=>{
+  let charge=0,refund=0,end=0,paidDSP=0,paidSelf=0;
+  for(const b of lots)if(b.owner===owner)end+=cent(b.rest);
+  for(const e of tx){
+   if(e.owner===owner&&e.kind==='充值')charge+=cent(e.value);
+   if(e.owner===owner&&e.kind==='退回余额')refund+=cent(e.value);
+   for(const part of e.cuts||[])if(e.kind==='消耗'&&part.owner===owner){
+    if(e.source==='代投')paidDSP+=cent(part.value);else paidSelf+=cent(part.value)
+   }
+  }
+  return {charge:charge/100,refund:refund/100,closing:end/100,dsp:paidDSP/100,self:paidSelf/100}
+ };
+ const company=side('公司'),client=side('客户');
+ // 单方模式转入时，切换前的全部支出由原公司资金承担，不改写原账单或原充值凭据。
+ const first=a.mix.since===m,priorDSP=first?cent(a.mix.previous.dsp):0,priorSelf=first?cent(a.mix.previous.self):0;
+ company.dsp=amount(company.dsp+priorDSP/100);company.self=amount(company.self+priorSelf/100);
+ if(a.mix.since===m)company.charge=d.flows.filter(r=>r.account===a.id&&r.kind==='公司垫资充值'&&r.state==='通过'&&monthOf(v4Day(r.done))===m).reduce((s,r)=>s+cent(r.value),0)/100;
+ company.open=first?a.mix.previous.open:0;client.open=0;
+ if(!first){
+  const previous=new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7)-1,0)).toISOString().slice(0,7);
+  for(const lot of mxLots4(d,a,previous)){
+   const side=lot.owner==='公司'?company:client;
+   side.open=amount(side.open+lot.rest)
+  }
+ }
+ for(const x of [company,client])x.spend=amount(x.dsp+x.self);
+ const balanced=managed===cent(company.dsp)+cent(client.dsp)&&self===cent(company.self)+cent(client.self)&&
+  [company,client].every(x=>cent(x.open)+cent(x.charge)-cent(x.spend)-cent(x.refund)===cent(x.closing));
+ const unfixed=shTickets4(d,a,m).filter(t=>t.before&&!shConfirmed4(t)).reduce((n,t)=>n+cent(mxSelfCover4(d,t)),0)/100;
+ return {company,client,balanced,managed:managed/100,self:self/100,spend:(managed+self)/100,customerOffset:amount(client.spend-unfixed),refund:amount(company.refund+client.refund),cash:amount(company.closing+client.closing),carried:amount((priorDSP+priorSelf)/100),ledger:tx.map(e=>e.id).join(',')}
+}
+function mxNeedSync4(d,a){
+ return d.outsidePool.some(x=>x.account===a.id&&!x.managed&&x.days.some(v=>cent(v.value)!==cent(intakeRow4(d,a,x.ad,v.date)?.preExternal||0)))
+}
+function mxAction4(c){
+ const {d,a,q,by,at,account,month,type,auth,one,add,audit,task,txt,num,pick,fail,deny}=c;
+ if(!a.shared)fail('请先启用共用账户');
+ if(type==='mixPolicy'){
+  auth();if(shDone4(d,a,month))fail('本月已出账，不能修改分账约定');
+  if(mxNeedSync4(d,a))fail('请先扫描外部投放，补记历史消耗再切换');
+  const rule=pick(q.rule,mxRules4),agreement=txt(q.agreement,130,'双方确认的分账依据');
+  if(!a.mix){
+   if(d.flows.some(r=>r.account===account&&r.state==='待审批'&&r.kind==='公司垫资充值'))fail('请先处理原有的充值申请');
+   const fs=d.flows.filter(r=>r.account===account&&r.state==='通过'&&r.kind==='公司垫资充值');
+   let n=cent(a.cash);
+   const carried=[];
+   for(const r of fs){
+    if(n<=0)break;
+    const used=Math.min(n,cent(r.value));n-=used;
+    carried.unshift({lot:r.id,owner:'公司',ref:r.memo,value:used/100})
+   }
+   if(n)fail('存量余额缺少对应的充值单，需先核实资金来源');
+   for(const lot of carried)add('mixEntries','MX',{kind:'期初承接',month,...lot});
+   const start=shMonth4(d,a,month);
+   a.mix={since:month,enabledAt:at,previous:{dsp:start.managed,self:start.external,open:start.opening}}
+  }
+  Object.assign(a.mix,{rule,agreement,by,at});
+  audit('双方分账约定',rule+' · '+agreement+' · 仅适用于之后发生的消耗');return
+ }
+ if(!a.mix)fail('尚未启用双方充值');
+ const guard=()=>{
+  auth();if(shDone4(d,a,month))fail('当前账期已出账，请退回重算或使用下一账期');
+  if(mxNeedSync4(d,a))fail('存在未同步的外部扣款，请先扫描媒体，再调整资金')
+ };
+ if(type==='mixFund'){
+  guard();
+  const kind=pick(q.kind,['公司垫资充值','客户直接充值','媒体余额退款']),value=num(q.value,.01);
+  const memo=txt(q.memo,140,'充值凭证或退款用途'),refund=kind==='媒体余额退款';
+  let owner=kind==='客户直接充值'?'客户':'公司',lot='';
+  if(refund){
+   const b=mxLots4(d,a).find(x=>x.id===q.lot);
+   if(!b||cent(value)>cent(b.available))fail('退款超出该充值批次的可退余额');
+   owner=b.owner;lot=b.id
+  }else if(d.flows.some(r=>r.account===account&&(r.mixed||r.kind==='公司垫资充值')&&!r.lot&&r.memo===memo&&['待审批','通过'].includes(r.state)))fail('该充值凭证已登记，不能重复入账');
+  const r=add('flows','F',{kind,mixed:true,owner,lot,value,memo,state:'待审批'});
+  audit('申请'+kind,r.id+' · '+owner+' ¥'+value+' · '+memo);return
+ }
+ const r=one('flows');
+ if(!r.mixed)fail('请核对双方资金单');
+ const end=(state,comment)=>{
+  Object.assign(r,{state,done:at,comment,balance:a.cash,remaining:a.credit});
+  audit(r.kind+' · '+state,r.id+' · '+r.owner+' ¥'+r.value+' · '+comment)
+ };
+ if(type==='mixCancel'){
+  if(!mxPending4(r)||r.by!==by||r.state!=='待审批')deny();end('已撤回',txt(q.note,130,'撤回原因'));return
+ }
+ if(type==='moneyDecision'){
+  if(r.state!=='待审批'||r.by===by)deny();
+  if(typeof q.ok!=='boolean')fail('请确认审批结论');
+  const comment=txt(q.comment,150,'审批意见');
+  if(q.ok)guard();
+  r.checker=by;r.reviewed=at;r.reviewNote=comment;
+  if(!q.ok){end('已驳回',comment);return}
+  if(r.lot){end('待媒体退款',comment);return}
+  a.cash=amount(a.cash+r.value);
+  add('mixEntries','MX',{kind:'充值',month,lot:r.id,ref:r.memo,owner:r.owner,value:r.value});
+  task(r.kind,r.owner+'直接充入媒体 ¥'+r.value+' · '+r.id);
+  end('通过',comment);return
+ }
+ if(r.state!=='待媒体退款'||!r.lot)fail('该退款没有待确认的媒体结果');
+ if(typeof q.failed!=='boolean')fail('请核实媒体退款结果');
+ const ref=txt(q.ref,100,'退款回执或失败原因');
+ if(q.failed===true){end('退款失败',ref);return}
+ guard();
+ if(d.flows.some(x=>x.account===account&&x.refundRef===ref))fail('这张媒体退款回执已登记');
+ const b=mxLots4(d,a).find(x=>x.id===r.lot);
+ if(!b||b.owner!==r.owner||cent(b.rest)<cent(r.value)||cent(a.cash)<cent(r.value))fail('原充值单余额不足，请重新核对');
+ a.cash=amount(a.cash-r.value);r.refundRef=ref;r.returnedBy=by;
+ add('mixEntries','MX',{month,kind:'退回余额',owner:r.owner,value:r.value,lot:b.id,ref,cuts:[{lot:b.id,owner:r.owner,value:r.value}],flow:r.id});
+ task('媒体退款已确认',r.id+' · 按原充值批次退回'+r.owner+' ¥'+r.value);
+ end('通过',ref);shGuard4(c)
 }
 
 

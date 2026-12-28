@@ -383,3 +383,102 @@ test('共用账户不混用客户资金，零自投限额即时检查，接管�
  const b=d.bills[0];assert.equal(b.byClient,10);assert.equal(b.byDSP,2090);assert.equal(b.fee,104.5);assert.equal(b.total,2204.5);assert.equal(a.cash,7900)
 });
 
+function mixedFixture(i=0){
+ const base=sharedFixture(i),{d,a,run}=base;
+ const policy=(rule='本方优先')=>run('mixPolicy',{rule,agreement:'双方签认-01'});
+ policy();
+ const submit=(kind,value,memo,lot)=>{run('mixFund',{kind,value,memo,lot},'finance');return d.flows[0]};
+ const decide=(r,ok=true)=>run('moneyDecision',{id:r.id,ok,comment:'查验凭证'},'reviewer');
+ const recharge=(value,memo='直充-01',kind='客户直接充值')=>{const r=submit(kind,value,memo);decide(r);return r};
+ const refund=(value,lot)=>submit('媒体余额退款',value,'未花完的余额',lot);
+ const done=(r,ref='媒体退款-01',failed=false)=>run('mixRefund',{id:r.id,ref,failed},'finance');
+ return {...base,policy,submit,decide,recharge,refund,done,opening:d.mixEntries[0].lot}
+}
+for(const [i,media] of ['巨量引擎','腾讯广告'].entries())test(media+' · 同一笔自投先扣客户再扣公司，按批次退余款，剔除直充本金后核销与结算',()=>{
+ const {d,a,run,policy,create,scan,assign,approve,receive,check,bill,verify,close,recharge,refund,decide,done,opening}=mixedFixture(i);
+ assert.equal(d.mixEntries[0].value,8000);assert.equal(d.mixEntries[0].kind,'期初承接');
+ const direct=recharge(5000);assert.equal(a.cash,13000);assert.equal(a.credit,0);
+ create({spend:6000,daily:7000});assert.throws(policy,/扫描/);assert.throws(()=>refund(1,opening),/未同步/);
+ scan();scan();assert.equal(a.cash,7000);
+ assert.deepEqual(d.mixEntries[0].cuts,[{lot:direct.id,owner:'客户',value:5000},{lot:opening,owner:'公司',value:1000}]);
+ assert.equal(d.mixEntries.filter(e=>e.kind==='消耗').length,1);
+ assert.throws(()=>refund(.01,direct.id),/余额/);assert.throws(()=>refund(7000.01,opening),/余额/);
+ assign();approve();assert.throws(()=>receive(1000.01,'多收'),/剩余/);
+ receive(1000,'补款');assert.equal(a.cash,7000);check();
+ const back=refund(1500,opening);assert.equal(a.cash,7000);assert.throws(bill,/待办/);
+ decide(back);assert.equal(back.state,'待媒体退款');assert.throws(bill,/待办/);done(back);
+ assert.equal(a.cash,5500);assert.throws(()=>done(back),/待确认/);assert.throws(bill,/重新核对/);
+ check();bill();const b=d.bills[0];
+ assert.equal(b.clientTopup,5000);assert.equal(b.opening,0);assert.equal(b.companyTopup,10000);assert.equal(b.companyReturn,1500);
+ assert.equal(b.agencyForSelf,1000);assert.equal(b.clientSource,5000);assert.equal(b.endCash,5500);assert.equal(b.companyLeft,5500);
+ assert.equal(b.clientLeft,0);assert.equal(b.spend,8000);assert.equal(b.principal,3000);assert.equal(b.feeBase,2000);
+ assert.equal(b.total,3100);assert.equal(b.due,2100);assert.equal(b.net,0);verify();close();
+ assert.throws(()=>recharge(150,'新单'),/已出账/);assert.throws(()=>run('mixPolicy',{rule:'先充先用',agreement:'另一条款'}),/已出账/)
+});
+test('代投使用客户两笔直充，服务费按代投全额，客户剩余只退回原批次',()=>{
+ const {d,a,recharge,refund,decide,done,opening,rules,own,check,bill}=mixedFixture();
+ rules({floor:0});
+ const one=recharge(100.01),two=recharge(999.99,'客户-02');
+ const returnCompany=refund(8000,opening);decide(returnCompany);done(returnCompany);own(650.05);
+ assert.deepEqual(d.mixEntries[0].cuts,[{lot:one.id,owner:'客户',value:100.01},{lot:two.id,owner:'客户',value:550.04}]);
+ const back=refund(299.94,two.id);decide(back);assert.throws(()=>done(back),/已登记/);done(back,'媒体退款-02');
+ assert.equal(a.cash,150.01);check();bill();const b=d.bills[0];assert.equal(b.feeBase,2650.05);assert.equal(b.principal,2000);
+ assert.equal(b.due,2132.5);assert.equal(b.clientReturn,299.94);assert.equal(b.clientLeft,150.01);assert.equal(b.clientForDSP,650.05)
+});
+test('拒绝重复凭证、跨账户读写、自审和重复退款，撤回、驳回、失败均释放预留',()=>{
+ const {d,a,run,submit,recharge,refund,decide,done}=mixedFixture(1);
+ const first=submit('客户直接充值',500.15,'外部001');
+ assert.throws(()=>recharge(500.15,'外部001'),/重复/);assert.throws(()=>apply(d,{type:'moneyDecision',account:a.id,id:first.id,ok:true,comment:'自己批'},{role:'reviewer',name:first.by},'2026-05-14T09:00:00Z'),/权限/);
+ decide(first);assert.throws(()=>recharge(500.15,'外部001'),/重复/);assert.equal(a.cash,8500.15);
+ assert.equal(visible4(d,{role:'operator',name:'other',scoped:true}).mixEntries.length,0);
+ assert.throws(()=>run('mixFund',{kind:'媒体余额退款',lot:d.accounts[0].id,memo:'错误批次',value:10}),/余额/);
+ const x=refund(400,first.id);assert.throws(()=>refund(100.16,first.id),/余额/);
+ assert.throws(()=>run('mixCancel',{id:x.id,note:'越权'}),/权限/);run('mixCancel',{id:x.id,note:'改金额'},'finance');assert.equal(x.state,'已撤回');
+ const y=refund(500.15,first.id);decide(y,false);assert.equal(y.state,'已驳回');
+ const z=refund(500.15,first.id);decide(z);done(z,'媒体未通过',true);assert.equal(z.state,'退款失败');assert.equal(a.cash,8500.15);
+ const final=refund(500.15,first.id);decide(final);done(final);assert.equal(a.cash,8000)
+});
+test('更改分账规则不修改旧分摊，按媒体实际发生顺序补记，未确认的归属不能开单',()=>{
+ const {d,recharge,opening,create,scan,policy,bill}=mixedFixture(1);
+ const direct=recharge(200);create({spend:80});scan();const prev=d.mixEntries[0];
+ assert.equal(prev.cuts[0].lot,direct.id);policy('先充先用');create({spend:150});create({spend:90});scan();
+ assert.deepEqual(d.mixEntries.filter(e=>e.kind==='消耗').map(e=>e.value),[90,150,80]);
+ assert.equal(d.mixEntries[0].cuts[0].lot,opening);assert.equal(prev.rule,'本方优先');assert.equal(prev.cuts[0].lot,direct.id);
+ assert.throws(bill,/复核/)
+});
+test('模拟余额被媒体消耗时先使用未预留资金，退款不足时作废，保留真实消耗',()=>{
+ const {a,d,create,scan,opening,refund,decide,done}=mixedFixture();
+ const back=refund(7800,opening);decide(back);create({spend:300});scan();
+ assert.equal(a.cash,7700);assert.equal(back.state,'退款失效');assert.throws(()=>done(back),/待确认/);
+ assert.equal(d.mixEntries[0].cuts[0].value,300)
+});
+test('共用广告接管前客户出资，接管后公司出资，同日两阶段费用分开',()=>{
+ const {a,d,recharge,create,scan,latest,req,allow,run,assign,approve,check,bill,receive}=mixedFixture();
+ recharge(500);create({spend:20});scan();const t=latest();req();allow();assign();approve();
+ assert.throws(()=>receive(.01,'已直充'),/剩余/);
+ assert.equal(d.ads.find(x=>x.id===t.ad).state,'投放中');run('sync4',{kind:'报表同步',targetAd:t.ad,increment:80});check();bill();
+ const b=d.bills[0];assert.equal(b.clientSource,20);assert.equal(b.byClient,20);assert.equal(b.byDSP,2080);
+ assert.equal(b.principal,2080);assert.equal(b.fee,104);assert.equal(b.due,2184);assert.equal(a.cash,8400);
+ assert.deepEqual(d.mixEntries.filter(e=>e.ad===t.ad).map(e=>e.source),['代投','自投'])
+});
+
+
+test('跨月资金分别结转，次月按上月原单退款，新账期没有消耗也能对账',()=>{
+ const {a,d,recharge,check,bill,verify,close}=mixedFixture();
+ const r=recharge(818.26);check();bill();verify();close();
+ const last=structuredClone(d.bills[0]);a.until='2026-08-01';
+ const june=(type,o,role='finance')=>apply(d,{type,account:a.id,...o},{role,name:role},'2026-06-12T04:30:00Z');
+ june('mixFund',{kind:'媒体余额退款',lot:r.id,value:18.26,memo:'退客户'});const id=d.flows[0].id;
+ june('moneyDecision',{id,ok:true,comment:'核对原充值凭据'},'reviewer');
+ june('mixRefund',{id,ref:'次月-余额退回',failed:false});assert.equal(a.cash,8800);
+ june('sharedCheck',{month:'2026-06',ref:'对账02',spent:0,balance:8800});june('bill',{month:'2026-06'});
+ const b=d.bills[0];assert.equal(b.opening,8818.26);assert.equal(b.companyLeft,8000);assert.equal(b.clientLeft,800);assert.equal(b.due,0);
+ assert.equal(b.clientReturn,18.26);assert.equal(b.clientTopup,0);assert.deepEqual(d.bills[1],last)
+});
+test('已核对后若出资批次和消耗不一致，拦截核对与月结',()=>{
+ const {d,recharge,own,check,bill}=mixedFixture();
+ recharge(1000);own(500);check();
+ d.mixEntries[0].cuts[0].value=499;
+ assert.throws(check,/明细存在差异/);assert.throws(bill,/批次余额/)
+});
+
