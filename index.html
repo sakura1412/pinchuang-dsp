@@ -454,6 +454,54 @@ dialog{border:0;border-radius:16px;color:var(--ink);padding:0;width:550px;max-wi
 .mc-media .mc-enter{font-size:13px}
 
 
+
+.io-card .between+.between{margin-top:11px}
+.io-card{padding:16px 19px}
+.io-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:15px 0;background:white}
+.io-summary>div{display:grid;padding:0 22px;gap:6px;min-width:0}
+.io-summary>div+div{border-left:1px solid #e3eaf3}
+.io-summary small,.io-object small,.io-record small,.io-limit>div,.io-price small{font-size:12px;color:#61738c;font-weight:400}
+.io-summary strong{font-size:20px;color:#172f4f;line-height:1.3}
+.io-summary>div:last-child strong{color:#a7510a}
+.io-caption{color:#63768e;font-size:12px}
+.io-empty{display:grid;justify-items:center;gap:10px;text-align:center;padding:32px 20px 38px}
+.io-empty div{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;color:#275ef2;background:#eef5ff}
+.io-empty b{color:#193456;font-size:16px}
+.io-empty p{font-size:13px;color:#526c89;margin-bottom:5px}
+.io-object{max-width:196px;white-space:normal;overflow-wrap:anywhere;font-size:13px}
+.io-object small{display:block;line-height:1.5}
+.io-object span{display:block;margin-top:4px}
+.io-record{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start;padding:14px;background:#f5f8fc;border:1px solid #e1e8f4;border-radius:10px;font-size:13px}
+.io-record>div{display:grid;gap:7px;min-width:0;overflow-wrap:anywhere}
+.io-record small{letter-spacing:.1px}.io-record span{font-size:12px;color:#52647a}
+.io-mini{border:1px solid #e1e9f1;border-radius:9px;padding:13px 0}
+.io-mini>div{padding:0 16px}
+.io-mini strong{font-size:17px}
+.io-mini>div:last-child strong{color:#1f55d7}
+.io-line{font-size:13px;gap:12px;overflow-wrap:anywhere}
+.io-limit{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:end}
+.io-limit>div{line-height:2}
+.io-price{padding:13px 16px;border-radius:8px;background:#f1f6ff;color:#25456a;font-size:13px;line-height:1.7}
+.io-price p{margin:4px 0}
+.io-price strong{font-size:16px;color:#235ccc}
+.io-detail .note,.io-detail .mc-request{overflow-wrap:anywhere;line-height:1.6}
+.io-detail .mc-history p{margin-top:7px}
+.io-detail .note{padding:10px 14px}
+.io-portal .vx-form input:disabled{background:#f1f3f7}
+.io-bill{padding:12px 15px;border:1px solid #dce7f7;border-radius:8px;font-size:13px;line-height:1.75;color:#344d69;background:#f7faff}
+.io-bill p{margin-top:3px}
+.io-bill summary{font-weight:600;color:#275bca;cursor:pointer}
+.io-bill p.io-due{color:#a7500a}
+.io-bill .between{gap:6px}
+
+
+.io-calculation small{display:block;margin-top:2px}
+.io-calculation{padding:9px 13px}
+#sheet:has(.io-bill){width:740px;max-height:93vh}
+#sheet:has(.io-bill) .foot{position:sticky;bottom:0;background:white;z-index:2}
+.io-bill{overflow-wrap:anywhere}
+
+
 </style></head><body><div id="app"></div><dialog id="sheet"></dialog><div id="toast" role="status" hidden></div><script>
 "use strict";
 const root=document.querySelector('#app'),modal=document.querySelector('#sheet'), $=id=>document.getElementById(id);
@@ -614,7 +662,7 @@ function coreApply(data,action,user,now){
  }else fail('不支持的操作')
 }
 
-const v4accountLists=['lib','ads','groups','templates','flows','jobs','auto','executions','visits','leads','relay','bills','hours','mediaCopies','mediaChanges','mediaEvents'];
+const v4accountLists=['lib','ads','groups','templates','flows','jobs','auto','executions','visits','leads','relay','bills','hours','mediaCopies','mediaChanges','mediaEvents','outsidePool','intakes'];
 const cent=v=>Math.round(v*100),amount=v=>cent(v)/100;
 const v4Day=at=>new Date(new Date(at).getTime()+28800000).toISOString().slice(0,10);
 const planKeys=p=>[...new Set([p.campaign,...p.channels||[]].filter(Boolean))];
@@ -649,7 +697,7 @@ function scopeFor(d,u){
 }
 function visible4(d,u){
  const p=scopeFor(d,u);
- if(!['admin','operator'].includes(u.role))d={...d,mediaCopies:[],mediaEvents:d.mediaEvents.filter(r=>r.reported)};
+ if(!['admin','operator'].includes(u.role))d={...d,mediaCopies:[],outsidePool:[],mediaEvents:d.mediaEvents.filter(r=>r.reported)};
  if(!p)return u.role==='admin'?d:{...d,staff:[],departments:[]};
  const accounts=d.accounts.filter(a=>p.clients.includes(a.client)||p.ids.includes(a.id)),ids=new Set(accounts.map(a=>a.id));
  const subset={...d,companyCap:null,accounts,staff:[],departments:[],customers:d.customers.filter(x=>p.clients.includes(x.name)||accounts.some(a=>a.client===x.name))};
@@ -720,12 +768,14 @@ function apply(d,q,u,at){
    for(const r of q.rows){
     own(r?.account);
     if(d.bills.some(b=>b.account===r.account&&b.month===r.date?.slice?.(0,7)&&b.state==='已结算'))fail('所选月份已结算，不能覆盖数据');
-    if(d.ads.some(x=>x.account===r.account&&x.id===r.campaign&&x.simulated))fail('不能用手工报表覆盖模拟广告数据')
+    if(d.outsidePool.some(x=>x.account===r.account&&x.ad===r.campaign))fail('外部投放消耗已由媒体同步，请勿重复导入');
+   if(d.ads.some(x=>x.account===r.account&&x.id===r.campaign&&x.simulated))fail('不能用手工报表覆盖模拟广告数据')
    }
   }else{
    const account=['decision','withdraw'].includes(type)?d.requests.find(x=>x.id===q.id)?.account:['cancelPlan','linkAd','planDecision'].includes(type)?d.plans.find(x=>x.id===q.id)?.account:q.account;
    const a=own(account);
    if(type==='decision'&&q.approve)ceiling(a.client,a.id,d.requests.find(x=>x.id===q.id).after);
+   if(type==='linkAd'&&d.outsidePool.some(x=>x.account===a.id&&x.ad===q.campaign))fail('请从外部投放申请接管');
    if(type==='linkAd'&&d.ads.some(x=>x.account===a.id&&x.id===q.campaign))fail('这条广告已经归属其他计划')
   }
   coreApply(d,q,u.role==='admin'?{...u,role:'operator'}:u,at);
@@ -734,8 +784,8 @@ function apply(d,q,u,at){
   if(u.role==='admin')d.audit[0].role='admin';
   return
  }
- if(['moneyDecision','checkBill','reviewChange'].includes(type)){if(!review)deny()}
- else if(['fund','bill','closeBill','pricing'].includes(type)){if(!op&&u.role!=='finance')deny()}
+ if(['moneyDecision','checkBill','reviewChange','reviewIntake'].includes(type)){if(!review)deny()}
+ else if(['fund','bill','closeBill','pricing','priceIntake'].includes(type)){if(!op&&u.role!=='finance')deny()}
  else if(!op)deny();
  const a=own(q.account),account=a.id,client=d.customers.find(c=>c.name===a.client);
  const one=(k,id=q.id)=>d[k].find(x=>x.account===account&&x.id===id)||fail('记录不存在或不属于当前账户');
@@ -746,6 +796,7 @@ function apply(d,q,u,at){
  const auth=()=>{if(!ready())fail('请先完成媒体授权或续期')};
  const eligible=()=>{auth();if(client?.qualification!=='已通过'||!client.contract||client.end<today)fail('请先在客户中心核验资质并登记有效合同')};
  const c={d,q,u,a,by,at,month,today,client,account,type,op,review,fail,deny,txt,num,date,pick,next,one,add,audit,task,ready,auth,eligible};
+ if(['outsideCreate','outsideAdvance','watchIntake','requestIntake','withdrawIntake','reviewIntake','priceIntake'].includes(type))return handleIntake4(c);
  if(['mediaTimer','scanMedia','outsideEdit','outsideReview','acceptChange','requestChange','reviewChange','restoreChange','recallChange'].includes(type))return handleMedia4(c);
  if(type==='retryJob'){
   const job=one('jobs');
@@ -876,7 +927,7 @@ function deliver4(c){
    else if(action==='修改日预算')r.daily=num(q.value,1,p.amount);
    else{
     const newId=next('AD');
-    add('ads','X',{...r,by,at,id:newId,name:r.name.slice(0,48)+' · 副本 '+newId,state:'审核中',review:'审核中',reason:'',rev:1,simulated:true});
+    add('ads','X',{...r,origin:'',by,at,id:newId,name:r.name.slice(0,48)+' · 副本 '+newId,state:'审核中',review:'审核中',reason:'',rev:1,simulated:true});
     (p.channels??=[]).push(newId)
    }
   }
@@ -888,12 +939,14 @@ function deliver4(c){
 
 function billStats(d,a,month){
  const rows=d.rows.filter(r=>r.account===a.id&&monthOf(r.date)===month);
- const spend=spendC(rows)/100,rebate=amount(spend*a.rebate/100),fee=amount(spend*a.fee/100);
+ const spend=spendC(rows)/100,external=intakeBill4(d,a,month);
+ const principal=amount(spend-external.excluded-external.unpriced),feeBase=amount(principal-external.withoutFee);
+ const rebate=amount(feeBase*a.rebate/100),fee=amount(feeBase*a.fee/100);
  const commission=amount(fee+rebate);
  const paid=d.flows.filter(x=>x.account===a.id&&x.state==='通过'&&monthOf(v4Day(x.done))===month);
  const net=amount(paid.reduce((s,r)=>s+(r.kind==='客户充值'?r.value:r.kind==='退款'?-r.value:0),0));
  const revenue=amount(d.leads.filter(l=>l.account===a.id&&l.stage==='成交'&&monthOf(v4Day(l.updated))===month).reduce((s,l)=>s+l.value,0));
- return {spend,fee,rebate,commission,total:amount(spend+fee),net,revenue,rate:a.rebate,service:a.fee,count:rows.length}
+ return {spend,fee,rebate,commission,total:amount(principal+fee),net,revenue,rate:a.rebate,service:a.fee,count:rows.length,...(external.external||external.managed?{...external,principal,feeBase}:{})}
 }
 function finance4(c){
  const {d,q,a,account,type,by,at,month,one,add,audit,task,num,txt,pick,auth,fail,deny}=c;
@@ -926,6 +979,7 @@ function finance4(c){
   if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)||m>month)fail('请选择当月或历史月份');
   const prev=d.bills.find(x=>x.account===account&&x.month===m);
   if(prev&&prev.state!=='退回')fail('该月已有账单');
+  checkIntakeBill4(d,a,m,fail);
   const info=billStats(d,a,m);
   if(!info.count&&!info.net)fail('该月暂无可核对数据');
   if(prev)Object.assign(prev,{...info,by,at,state:'待核对',comment:'',checker:''});
@@ -933,6 +987,11 @@ function finance4(c){
   audit('生成对账单',m+' · 结算额 ¥'+info.total);return
  }
  const b=one('bills');
+ if(type==='closeBill'||q.ok===true){
+  checkIntakeBill4(d,a,b.month,fail);
+  const cur=billStats(d,a,b.month);
+  if(Object.keys(cur).some(k=>cur[k]!==b[k]))fail('账期数据已变化，请退回重算')
+ }
  if(type==='checkBill'){
   if((b.state!=='待核对'&&!(b.state==='已核对'&&q.ok===false))||by===b.by)fail('需要另一名审批人复核待核对账单');
   b.comment=txt(q.comment,160,'核对意见');b.checker=by;b.state=q.ok===true?'已核对':'退回'
@@ -940,8 +999,7 @@ function finance4(c){
   if(b.state!=='已核对')fail('请先复核账单');
   b.state='已结算';b.closedAt=at;b.ref=txt(q.memo,120,'结算凭据')
  }
- const cur=billStats(d,a,b.month);
- if(b.state!=='退回'&&Object.keys(cur).some(k=>cur[k]!==b[k]))fail('账期数据已变化，请退回重算');
+
  audit('月度结算 · '+b.state,b.month+' · ¥'+b.total)
 }
 function policy4(a){return a.policy||{stage:'报名',ratio:100,window:7}}
@@ -1114,7 +1172,11 @@ function optimize4(c){
  a.lastSync=at;
  if(ok){
   let reviews=0,total=0,hit=0,changed=0;
+  const incoming=['报表同步','定时同步','余额核对'].includes(kind)?discover4(c):null;
+  const single=kind==='报表同步'&&type==='sync4'&&q.targetAd?one('ads',q.targetAd):null;
+  if(single&&!single.origin)fail('请选择已接管广告');
   for(const x of d.ads.filter(x=>x.account===account)){
+   if(single&&single!==x)continue;
    const group=one('groups',x.group),effective=liveMedia4(d,group,x),live=effective.ad,active=effective.plan;
    if(live===x&&(kind==='审核同步'||kind==='定时同步'&&a.pollReview)&&x.state==='审核中'&&x.review!=='审核中'){x.state=x.review;reviews++}
    if(!['报表同步','定时同步'].includes(kind)||live.state!=='投放中')continue;
@@ -1122,27 +1184,32 @@ function optimize4(c){
    if(today<(active.mediaStart||active.start||p.start)||today>(active.mediaEnd||active.end||p.end)||active.state!=='启用'){continue}
    if(client.qualification!=='已通过'||!client.contract||client.end<today){if(live===x)x.state='已暂停';continue}
    const r=metricRow(c,x),free=Math.min(cent(p.amount)-spendC(d.rows.filter(t=>covers(p,t))),cashLimit4(d,a,month),cent(live.daily)-cent(r.spend),cent(a.cash));
-   if(free<=0){if(live===x)x.state='已暂停';continue}
+   if(free<=0){if(single)fail('当前没有可用预算或余额');if(live===x)x.state='已暂停';continue}
    const n=(a.tick||0)+changed+Number(x.id.replace(/\D/g,'').slice(-4)||1);
-   const delta=Math.min(free,3200+n*359%8000),clicks=Math.floor(delta/(115+n%20)),impressions=clicks*(32+n%14)+48,conversions=n%4===0?0:Math.floor(clicks/32);
+   const delta=single?cent(num(q.increment,.01)):Math.min(free,3200+n*359%8000);
+   if(delta>free)fail('本次模拟金额超过媒体余额、日预算或可用计划额度，当前最多 ¥'+free/100);
+   const clicks=Math.floor(delta/(115+n%20)),impressions=clicks*(32+n%14)+48,conversions=n%4===0?0:Math.floor(clicks/32);
    r.spend=(cent(r.spend)+delta)/100;r.clicks+=clicks;r.impressions+=impressions;r.conversions+=conversions;
    a.cash=(cent(a.cash)-delta)/100;total+=delta;changed++;
    if(free===delta&&live===x)x.state='已暂停';
    add('hours','H',{ad:x.id,material:live.material,group:g.id,area:active.area,device:active.device,audience:g.audience,spend:delta/100,clicks,impressions,conversions,hour:new Date(Date.parse(at)+288e5).toISOString().slice(0,13).replace('T',' ')+':00'})
   }
   if(['报表同步','定时同步'].includes(kind)){
+   if(single&&!changed)fail('请检查媒体启停、排期、资质及可用预算');
    a.tick=(a.tick||0)+1;
-   if(a.runAuto!==false)for(const rule of d.auto.filter(x=>x.account===account&&x.enabled))hit+=executeRule4(c,rule)
+   if(!single&&a.runAuto!==false)for(const rule of d.auto.filter(x=>x.account===account&&x.enabled))hit+=executeRule4(c,rule)
   }
-  detail=kind==='审核同步'?'更新 '+reviews+' 条审核结果':kind==='余额核对'?'媒体余额 ¥'+a.cash:`${changed} 条广告 · 消耗 +¥${total/100} · 审核更新 ${reviews} · 规则命中 ${hit}`
+  detail=kind==='审核同步'?'更新 '+reviews+' 条审核结果':kind==='余额核对'?'媒体余额 ¥'+a.cash:`${changed} 条广告 · 消耗 +¥${total/100} · 审核更新 ${reviews} · 规则命中 ${hit}`;
+  if(incoming&&(incoming.count||incoming.updated))detail+=' · '+incoming.text
  }
+ if(q.targetAd&&!ok)fail(detail);
  if(old){Object.assign(old,{detail,ok,at,by,attempts:old.attempts+1})}else task(kind,detail,ok,kind);
  audit(old?'任务重试':kind,detail)
 }
 
 
 // 每组广告在没有外部修改时共用已确认配置。模拟媒体写入独立快照，只有成功拉取才产生差异单。
-const mediaFields4={name:'媒体计划名称',area:'投放地域',device:'设备',start:'投放开始',end:'投放结束',state:'投放状态',daily:'日预算',bid:'出价',material:'广告素材',title:'创意文案',review:'审核结果'};
+const mediaFields4={outsideName:'媒体广告名称',outsideSpend:'新增消耗（元）',name:'媒体计划名称',area:'投放地域',device:'设备',start:'投放开始',end:'投放结束',state:'投放状态',daily:'日预算',bid:'出价',material:'广告素材',title:'创意文案',review:'审核结果'};
 const openChange4=t=>['待处理','待审批','已驳回','待恢复','恢复失败'].includes(t.status);
 const external4=(d,g)=>d.mediaCopies.find(t=>t.account===g.account&&t.group===g.id);
 const changeFor4=(d,g)=>d.mediaChanges.find(t=>t.account===g.account&&t.group===g.id&&openChange4(t));
@@ -1250,7 +1317,7 @@ function scanAccount4(c,old){
   let count=0;
   for(const g of groups)count+=scanGroup4(c,g);
   const open=d.mediaChanges.filter(e=>e.account===account&&openChange4(e)).length;
-  detail=`核对 ${groups.length} 个计划、${d.ads.filter(x=>x.account===account).length} 条广告，新增 ${count} 张差异单，未关闭 ${open} 张`;
+  detail=`核对 ${groups.length} 个计划、${d.ads.filter(x=>x.account===account).length} 条广告，新增 ${count} 张差异单，未关闭 ${open} 张 · ${discover4(c).text}`;
   a.lastChecked=at
  }
  a.lastCheck=at;a.checkOK=ok;a.checkNote=detail;
@@ -1374,6 +1441,200 @@ function creativeParts4(row,material){
 }
 function preserveCreative4(d,x){
  for(const row of d.rows)if(row.account===x.account&&row.campaign===x.id)row.creativeParts=creativeParts4(row,x.material)
+}
+
+
+
+// 广告主自建记录只存在模拟媒体账本中，发现后再按账户和媒体广告编号登记。
+const extPolicies4=['仅收媒体费','按代投计费','已另结'];
+function intakeAudit4(c,t,action,note){
+ const {by,at,u}=c;
+ t.history.push({by,at,role:u.role,action,note});
+ c.audit(action,t.id+' · '+t.mediaPlan+' / '+t.ad+' · '+note)
+}
+function intakeLive4(c){
+ const {d,q,at,today,a,account,one,num,txt,fail,add,next,month,pick}=c;
+ if(d.bills.some(b=>b.account===account&&b.month===month&&b.state==='已结算'))fail('当月已锁账，原型不再追加本月模拟投放');
+ let item,spend=num(q.spend,0),status,actor='广告主 · '+txt(q.actor,30,'媒体经办人');
+ const unposted=d.outsidePool.filter(r=>r.account===account&&!r.managed).reduce((s,r)=>s+r.days.reduce((m,v)=>m+cent(v.value)-cent(intakeRow4(d,a,r.ad,v.date)?.preExternal||0),0),0);
+ if(cent(spend)+unposted>cent(a.cash))fail('媒体可用余额不足，请先充值');
+ if(q.type==='outsideCreate'){
+  const g=q.group?one('groups',q.group):null,p=g&&one('plans',g.plan),m=one('lib',q.material);
+  if(!['图片','视频'].includes(m.kind)||m.state!=='可用')fail('请选择本账户审核通过的素材');
+  if(g&&(g.state!=='启用'||(g.mediaStart||p.start)>today||(g.mediaEnd||p.end)<today||external4(d,g)))fail('请选择排期内已启用且配置已核对的媒体计划');
+  const daily=num(q.daily,1),bid=num(q.bid,.01);
+  if(spend>daily)fail('模拟首笔消耗不能超过日预算');
+  const name=g?.name||txt(q.name,60,'媒体计划名称'),area=g?.area||txt(q.area,52,'地域'),adName=txt(q.adName,55,'广告名称'),title=txt(q.title,80,'创意文案');
+  const end=g?(g.mediaEnd||p.end):new Date(Date.UTC(+today.slice(0,4),+today.slice(5,7),0)).toISOString().slice(0,10);
+  const k=a.media==='巨量引擎'?'JL':'TX',mediaPlan=g?.id||next(k+'P');
+  let ad;
+  do{ad=next(k+'A')}while(d.rows.some(r=>r.account===account&&r.campaign===ad)||d.plans.some(p=>p.account===account&&planKeys(p).includes(ad))||d.ads.some(r=>r.id===ad));
+  item=add('outsidePool','EXTAD',{mediaPlan,existing:!!g,ad,adName,name,area,material:m.id,title,daily,bid,start:today,end,actor,revision:0,days:[],events:[]});
+  status='投放中'
+ }else{
+  item=one('outsidePool');
+  if(item.managed)fail('广告已接管，请使用媒体变更或广告管理');
+  if(item.end<today)fail('该计划已过排期');
+  status=pick(q.status,['投放中','已暂停']);
+  if(item.status==='已暂停'&&status==='已暂停'&&spend)fail('请先启用广告');
+  if(!spend&&item.status===status)fail('请修改状态或录入本次新增消耗');
+  const g=d.groups.find(g=>g.account===account&&g.id===item.mediaPlan);
+  const active=g&&(external4(d,g)?.config||g);
+  if(active&&(active.state!=='启用'||(active.start||active.mediaStart||item.start)>today||(active.end||active.mediaEnd||item.end)<today)&& (spend||status==='投放中'))fail('所属媒体计划已暂停或不在排期内')
+ }
+ let day=item.days.find(e=>e.date===today);
+ if((day?cent(day.value):0)+cent(spend)>cent(item.daily))fail('累计消耗不能超过当日预算');
+
+ if(!day){day={date:today,value:0};item.days.push(day)}
+ day.value=amount(day.value+spend);item.status=status;item.revision++;
+ item.events.push({at,actor,spend,status,revision:item.revision});
+}
+function intakeRow4(d,a,ad,date){
+ return d.rows.find(r=>r.account===a.id&&r.campaign===ad&&r.date===date)
+}
+function intakeUnseen4(d,a,month){
+ return d.outsidePool.some(x=>x.account===a.id&&!x.managed&&x.days.some(v=>monthOf(v.date)===month&&cent(v.value)!==cent(intakeRow4(d,a,x.ad,v.date)?.preExternal||0)))
+}
+function discover4(c){
+ const {d,a,account,at,add,fail}=c;
+ let count=0,delta=0,updated=0;
+ for(const x of d.outsidePool.filter(x=>x.account===account&&!x.managed)){
+  let t=d.intakes.find(v=>v.account===account&&v.ad===x.ad);
+  if(t&&t.revision===x.revision)continue;
+  if(!t){
+   const {mediaPlan,ad,adName,existing,name,material,title,start,end,daily,bid,area,actor}=x;
+   t=add('intakes','IN',{mediaPlan,ad,adName,existing,name,material,title,start,end,daily,bid,area,actor,source:x.id,created:x.at,before:0,stage:'待认领',history:[],revision:0});
+   count++;intakeAudit4(c,t,'发现外部投放',existing?'在已有媒体计划发现新增广告':'新增媒体计划与首条广告')
+  }else updated++;
+  if(t.stage==='待审批'){
+   t.stage='待认领';
+   intakeAudit4(c,t,'原接管申请失效','媒体状态或消耗已变化，请重新核对并提交')
+  }
+  for(const v of x.days){
+   let r=intakeRow4(d,a,x.ad,v.date);
+   if(r&&r.outside!==t.id)fail('该媒体广告已存在其他来源日报，请先核对');
+   const addC=cent(v.value)-cent(r?.preExternal||0);
+   if(addC<0)fail('媒体累计值回落，需要核对原日报');
+   if(!addC)continue;
+   if(d.bills.some(b=>b.account===account&&b.month===monthOf(v.date)&&b.state==='已结算'))fail('该月账单已锁定');
+   if(!r){
+    r={account,campaign:x.ad,name:x.adName,date:v.date,batch:'媒体自建',outside:t.id,spend:0,preExternal:0,clicks:0,impressions:0,conversions:0};
+    d.rows.push(r)
+   }
+   r.spend=(cent(r.spend)+addC)/100;r.preExternal=v.value;
+   r.clicks=Math.floor(v.value/2);r.impressions=r.clicks*48;r.conversions=Math.floor(r.clicks/30);
+   a.cash=(cent(a.cash)-addC)/100;delta+=addC;
+   t.before=(cent(t.before)+addC)/100;
+   if(t.basis){intakeAudit4(c,t,'费用待重核','外部消耗发生变化，原凭据 '+t.proof);t.basis='';t.proof='';t.financeBy=''}
+  }
+  for(const event of x.events.filter(e=>e.revision>t.revision)){
+   add('mediaEvents','EXT',{group:x.mediaPlan,ad:x.ad,actor:event.actor,revision:event.revision,action:event.revision===1?'新建外部广告':'更新外部投放',reported:true,found:at,at:event.at,changes:[{ad:x.ad,field:'outsideName',before:'',after:x.adName},{ad:x.ad,field:'outsideSpend',before:0,after:event.spend},{ad:x.ad,field:'state',before:t.status||'—',after:event.status}]});
+  }
+  t.revision=x.revision;t.status=x.status;t.lastSync=at;
+  intakeAudit4(c,t,'同步外部投放',t.status+' · 接管前累计 ¥'+t.before+' · 媒体版本 '+t.revision)
+ }
+ return {count,updated,delta:delta/100,text:'新发现 '+count+' 条外部投放，更新 '+updated+' 条，补记消耗 ¥'+delta/100}
+}
+function intakeCost4(d,t){
+ const rows=d.rows.filter(r=>r.account===t.account&&r.campaign===t.ad&&monthOf(r.date)===monthOf(t.start));
+ const total=spendC(rows)/100,before=t.before,after=amount(total-before),pending=before&&!t.basis?before:0;
+ const base=amount(after+(t.basis==='按代投计费'?before:0)),separate=t.basis==='已另结'?before:0;
+ return {before,after,total,pending,base,separate,principal:amount(total-separate-pending)}
+}
+function intakeBill4(d,a,m){
+ const list=d.intakes.filter(t=>t.account===a.id&&monthOf(t.start)===m);
+ const lines=[],out={external:0,managed:0,excluded:0,unpriced:0,withoutFee:0};
+ for(const t of list){
+  const o=intakeCost4(d,t);
+  if(o.total)lines.push({ad:t.ad,adName:t.adName,before:t.before,basis:t.basis,proof:t.proof,after:o.after,principal:o.principal,base:o.base});
+  out.external=amount(out.external+o.before);out.managed=amount(out.managed+o.after);
+  out.excluded=amount(out.excluded+o.separate);out.unpriced=amount(out.unpriced+o.pending);
+  if(t.basis==='仅收媒体费')out.withoutFee=amount(out.withoutFee+t.before)
+ }
+ if(lines.length)out.extSnapshot=JSON.stringify(lines);
+ return out
+}
+function checkIntakeBill4(d,a,m,fail){
+ if(intakeUnseen4(d,a,m))fail('媒体有未拉取的消耗，请先在外部投放中扫描媒体');
+ if(d.intakes.some(t=>t.account===a.id&&monthOf(t.start)===m&&(t.stage==='待审批'||t.before&&!t.basis)))fail('有待审批或未核定费用的外部投放，请先在外部投放中处理')
+}
+function intakeRoom4(d,a,t){
+ const plan=t.existing?d.plans.find(p=>p.account===a.id&&p.group===t.mediaPlan):null;
+ const current=plan?spendC(d.rows.filter(r=>covers(plan,r))):0;
+ const free=allocation(d,a,monthOf(t.start)).free;
+ return {plan,remaining:plan?(cent(plan.amount)-current-cent(t.before))/100:free/100,max:plan?plan.amount:(free+cent(t.before))/100}
+}
+function checkTake4(c,t,cap){
+ const {d,a,eligible,fail,today,one}=c;eligible();
+ const {plan,remaining,max}=intakeRoom4(d,a,t);
+ if(t.end<today||t.start>today)fail('媒体排期已过或尚未开始，请改为仅同步并核对费用');
+ if(t.existing){
+  const g=one('groups',t.mediaPlan);remoteGuard4(c,g);
+  if(!plan||!['approved','linked'].includes(plan.state)||g.state!=='启用'||(g.mediaStart||plan.start)>t.start||(g.mediaEnd||plan.end)<today)fail('请核对所属项目的排期和启停状态');
+  if(remaining<0||plan.amount<t.daily)fail('原计划额度不足以容纳该广告的消耗或日预算');
+  if(allocation(d,a,monthOf(t.start)).free+cent(t.before)<0)fail('接管后仍超过账户月预算，请先调额')
+ }else{
+  if(cap<t.daily||cap<t.before)fail('批准总额不能低于日预算和已消耗金额');
+  if(cent(cap)>cent(max))fail('账户可分配预算不足，请先在预算中心申请调额后重新提交')
+ }
+ if(one('lib',t.material).state!=='可用')fail('素材不可用');
+ if(d.ads.some(x=>x.id===t.ad&&x.account===t.account))fail('已接管该广告，不能重复导入')
+}
+function attachIntake4(c,t,x){
+ const {d,add,one,by,at,task,a}=c;
+ let p;
+ if(!t.existing){
+  p=add('plans','P',{by:t.applicant,at:t.applied,decidedBy:by,decidedAt:at,comment:t.opinion,linkedAt:at,linkedBy:by,start:t.start,end:t.end,title:t.name,amount:t.cap,goal:'外部计划接管 · '+t.reason,state:'linked',campaign:t.ad,channels:[t.ad],group:t.mediaPlan,origin:t.id});
+  add('groups','G',{id:t.mediaPlan,plan:p.id,name:t.name,state:'启用',objective:'线索收集',area:t.area,device:'不限',age:'18 岁以上',audience:'不限',page:a.client+'预约页',event:'预约成功',identity:a.client+'官方号',exclude:'',origin:t.id})
+ }else{
+  const g=one('groups',t.mediaPlan);
+  p=one('plans',g.plan);(p.channels??=[]).push(t.ad);p.campaign??=t.ad;p.state='linked'
+ }
+ add('ads','AD',{id:t.ad,group:t.mediaPlan,name:t.adName,material:t.material,title:t.title,cta:'立即预约',bid:t.bid,daily:t.daily,state:t.status,review:'已通过',rev:1,simulated:true,reason:'',origin:t.id});
+ t.plan=p.id;t.stage='已接管';t.taken=at;t.owner=t.applicant;x.managed=true;
+ task('接管媒体广告',t.mediaPlan+' / '+t.ad+' · 沿用原媒体编号');
+ intakeAudit4(c,t,'接管生效','沿用原广告 '+t.ad+'，接管前消耗 ¥'+t.before+'，计划 '+p.id+' · '+t.opinion)
+}
+function handleIntake4(c){
+ const {q,type,d,at,one,a,account,auth,fail,by,pick,txt,num,deny}=c;
+ if(type==='outsideCreate'||type==='outsideAdvance')return intakeLive4(c);
+ const t=one('intakes'),x=one('outsidePool',t.source),m=monthOf(t.start);
+ const bill=d.bills.find(b=>b.account===account&&b.month===m&&b.state!=='退回');
+ if(bill)fail(bill.state==='已结算'?'账期已锁定':'已有对账单，请先退回重算');
+ if(type==='priceIntake'){
+  if(!['已接管','仅同步'].includes(t.stage)||!t.before)fail('请先确定接管方式，并核对接管前消耗');
+  if(x.revision!==t.revision)fail('仍有媒体变动，请同步后再核对费用');
+  const basis=pick(q.basis,extPolicies4),proof=txt(q.proof,150,'合同依据或结算凭证');
+  t.basis=basis;t.proof=proof;t.financeBy=by;t.priced=at;
+  intakeAudit4(c,t,'确认外部费用',basis+' · ¥'+t.before+' · '+proof);return
+ }
+ if(t.stage==='已接管')fail('该广告已接管，不能重复操作');
+ const note=txt(q.note,180,'处理意见');
+ if(type==='withdrawIntake'){
+  if(t.applicant!==by||t.stage!=='待审批')deny();
+  t.stage='待认领';intakeAudit4(c,t,'撤回接管',note);return
+ }
+ if(type==='reviewIntake'){
+  if(t.stage!=='待审批'||t.applicant===by)deny();
+  if(typeof q.ok!=='boolean')fail('请确认审批结论');
+  if(!q.ok){t.stage='已驳回';t.opinion=note;intakeAudit4(c,t,'驳回接管',note);return}
+ }
+ if(type!=='watchIntake')auth();
+ if(x.revision!==t.revision){
+  auth();discover4(c);c.task('接管前复核','配置或消耗变化，待重新核对');return
+ }
+ if(type==='reviewIntake'){
+  checkTake4(c,t,t.cap);t.reviewer=by;t.opinion=note;
+  attachIntake4(c,t,x);return
+ }
+ if(t.stage==='待审批')fail('请等待审批或先撤回');
+ if(type==='watchIntake'){
+  t.stage='仅同步';intakeAudit4(c,t,'保持广告主自投',note);return
+ }
+ const cap=t.existing?intakeRoom4(d,a,t).max:num(q.cap,1);
+ checkTake4(c,t,cap);
+ Object.assign(t,{stage:'待审批',applicant:by,applied:at,cap,reason:note,opinion:''});
+ intakeAudit4(c,t,'申请接管',note+' · '+(t.existing?'沿用原计划':'含已消耗的计划总额 ¥'+cap))
 }
 
 
@@ -2283,6 +2544,7 @@ function paint(){
  ${tabs4(p)}
  ${networkError?`<div class="note warn">${esc(networkError)}</div>`:''}
  ${!['imports','audit','clients4','staff4'].includes(p)&&data.accounts.length?filters(s):''}
+ ${['desk','plans','project4','flight4','statements4','changes4','budget','sync4'].includes(p)?ioBanner4(s):''}
  ${['desk','plans','project4','flight4','audit4','rules4'].includes(p)?mcIntro4(s):''}
  ${main()}
  <div class="between pc-foot"><span>${team?'团队数据':'本地数据'} · 北京时间 · 导入与模拟数据按账户汇总</span><span>媒体与资金操作均为模拟，不发生真实投放或扣款</span></div>
@@ -2662,9 +2924,9 @@ function seedFour(d,when){
  return d
 }
 const sections4=[
- ['运营工作台','desk',['desk']],['客户中心','accounts',['clients4']],['媒体中心','auth',['accounts','media4']],['投放管理','ads',['plans','project4','flight4','audit4','changes4','templates4']],['素材中心','assets',['creative4','wear4']],['资产中心','projects',['lib4']],['智能投放','setup',['rules4','runs4']],['数据中心','insights',['insights','break4','imports']],['转化中心','hub',['crm4','attrib4','trace4','return4','mapping4']],['预算中心','budget',['budget','limits4','risks']],['财务中心','report',['cash4','statements4']],['任务中心','clock',['jobs4','sync4']],['审批中心','approve',['queue4','approve']],['系统管理','audit',['staff4','audit']]
+ ['运营工作台','desk',['desk']],['客户中心','accounts',['clients4']],['媒体中心','auth',['accounts','media4']],['投放管理','ads',['plans','project4','flight4','audit4','changes4','intake4','templates4']],['素材中心','assets',['creative4','wear4']],['资产中心','projects',['lib4']],['智能投放','setup',['rules4','runs4']],['数据中心','insights',['insights','break4','imports']],['转化中心','hub',['crm4','attrib4','trace4','return4','mapping4']],['预算中心','budget',['budget','limits4','risks']],['财务中心','report',['cash4','statements4']],['任务中心','clock',['jobs4','sync4']],['审批中心','approve',['queue4','approve']],['系统管理','audit',['staff4','audit']]
 ];
-Object.assign(pages,{limits4:'预算分配',clients4:'客户与合同',media4:'授权与分组',project4:'投放项目',changes4:'媒体变更',flight4:'广告管理',audit4:'媒体审核',templates4:'投放模板',creative4:'创意素材库',wear4:'素材表现',lib4:'投放资产',rules4:'自动规则',runs4:'执行与提醒',break4:'细分报表',crm4:'线索管理',attrib4:'归因分析',trace4:'点击与到访',return4:'回传记录',mapping4:'回传策略',cash4:'资金与流水',statements4:'对账与利润',jobs4:'任务记录',sync4:'同步设置',queue4:'待办审批',staff4:'团队与权限',accounts:'媒体账户'});
+Object.assign(pages,{limits4:'预算分配',clients4:'客户与合同',media4:'授权与分组',project4:'投放项目',changes4:'媒体变更',intake4:'外部投放',flight4:'广告管理',audit4:'媒体审核',templates4:'投放模板',creative4:'创意素材库',wear4:'素材表现',lib4:'投放资产',rules4:'自动规则',runs4:'执行与提醒',break4:'细分报表',crm4:'线索管理',attrib4:'归因分析',trace4:'点击与到访',return4:'回传记录',mapping4:'回传策略',cash4:'资金与流水',statements4:'对账与利润',jobs4:'任务记录',sync4:'同步设置',queue4:'待办审批',staff4:'团队与权限',accounts:'媒体账户'});
 Object.assign(pathIcons,{mcOe:'M2 13a10 10 0 0 1 20 0M4 16a8 8 0 1 1 16 0M7 19a6 6 0 1 1 10 0M12 20v-6',mcTx:'M4 6Q4 3 7 5l12 6q2 1 0 3L7 20q-3 2-3-2z M9 9l6 3-6 3z',mcCompare:'M3 7h17l-4-4m5 14H4l4 4M6 10v4m12-4v4'});
 const section4=p=>sections4.find(x=>x[2].includes(p));
 const rows4=(key,s=scope())=>data[key].filter(x=>s.ids.has(x.account));
@@ -2729,8 +2991,8 @@ function role4(){
  ${people.filter(m=>m.enabled).map(m=>action4(`<div><b>${esc(m.name)}</b>　${roles[m.role]}<small>${m.all?'全部客户':m.clients.length+' 个客户 · '+m.ids.length+' 个指定账户'}</small></div>${m.name===user.name?tag('使用中'):icon('next',16)}`,()=>{user={name:m.name,role:m.role};data=visible4(master,user);PcImport.reset();current='';f=resetRange();modal.close();render();toast('已切换至'+m.name)},'vx-role')).join('')}`)
 }
 function nav4(p,s){
- const inbox=rows4('mediaChanges',s).filter(x=>x.status==='待审批').length+s.tasks.length+rows4('plans',s).filter(x=>x.state==='pending').length+rows4('flows',s).filter(x=>x.state==='待审批').length+rows4('bills',s).filter(x=>x.state==='待核对').length;
- const counts={plans:mcCount4(s),queue4:inbox,jobs4:rows4('jobs',s).filter(j=>!j.ok).length,budget:s.risks.length};
+ const inbox=rows4('intakes',s).filter(t=>t.stage==='待审批').length+rows4('mediaChanges',s).filter(x=>x.status==='待审批').length+s.tasks.length+rows4('plans',s).filter(x=>x.state==='pending').length+rows4('flows',s).filter(x=>x.state==='待审批').length+rows4('bills',s).filter(x=>x.state==='待核对').length;
+ const counts={plans:mcCount4(s)+ioCount4(s),queue4:inbox,jobs4:rows4('jobs',s).filter(j=>!j.ok).length,budget:s.risks.length};
  return `<div class="vx-nav">${sections4.map(([title,key,links],i)=>`${i===1?'<div class="railgroup">客户与投放</div>':i===7?'<div class="railgroup">运营与管理</div>':''}<button class="navitem ${links.includes(p)?'on':''}" data-go="${links[0]}">${icon(key,17)}${title}${counts[links[0]]?`<small>${counts[links[0]]}</small>`:''}</button>`).join('')}</div>`
 }
 function tabs4(p){
@@ -2759,13 +3021,14 @@ function guide4(){
  pop4('广告代理业务流程',`<div class="note">每一步共用同一客户和账户。媒体、外站、充值及回传为模拟操作。示例中可直接使用已有在投广告。${team?'':'点击右上角姓名可切换审批人或系统管理员。'}</div><div class="vx-guide">${pages.map(([title,desc,key],i)=>`<button data-go="${key}"><i>${i+1}</i><div><b>${title}</b><small>${desc}</small></div>${icon('next',15)}</button>`).join('')}</div>`)
 }
 function top4(p,s){
+ if(p==='intake4')return (!team?b4('切换角色',role4):'')+b4(icon('download',14)+' 导出明细',()=>ioExport4(s))+act4(()=>prime(icon('refresh',15)+' 扫描媒体',()=>mcSync4(null,true)));
  if(p==='changes4')return (!team?b4('切换角色',role4):'')+(mcTab4==='issues'?b4(icon('download',15)+' 导出变更',()=>mcExport4(s)):'')+act4(()=>prime(icon('refresh',16)+' 同步配置',()=>mcSync4()));
  const create={
   clients4:['新增客户',()=>customer4()],project4:['新建项目',()=>selectA(project4)],flight4:['批量建广告',()=>selectA(newAds4)],templates4:['新建模板',()=>selectA(template4)],creative4:['上传素材',()=>selectA(upload4)],lib4:['新增资产',()=>selectA(asset4)],rules4:['新建规则',()=>selectA(rule4)],crm4:['模拟广告点击',()=>tryVisit4()],staff4:['权限配置',()=>staffIntro4()],cash4:['新建资金单',()=>selectA(fund4)],statements4:['生成对账单',()=>selectA(bill4)],media4:['新增账户',()=>editAccount()],sync4:['批量同步',()=>batchSync4()],audit4:['同步审核',()=>selectA(a=>syncOne4(a,'审核同步'))]
  };
  const c=create[p],can=p==='staff4'?user.role==='admin':['cash4','statements4'].includes(p)?finance():isOp();
  if(p==='attrib4')return b4(icon('download',15)+' 导出明细',()=>attrExport4(s))+act4(()=>prime('模拟广告点击',()=>tryVisit4()));
- if(p==='desk')return link('changes4',icon('mcCompare',15)+' 媒体变更'+(mcCount4(s)?' '+mcCount4(s):''),'sm')+link('attrib4',icon('attrib',15)+' 归因分析','sm')+b4('业务流程',guide4)+btn('export',icon('download',15)+' 导出报表')+(isOp()?prime(icon('plus',15)+' 新建广告',()=>selectA(newAds4)):'');
+ if(p==='desk')return link('intake4','外部投放'+(ioCount4(s)?' '+ioCount4(s):''),'sm')+link('changes4',icon('mcCompare',15)+' 媒体变更'+(mcCount4(s)?' '+mcCount4(s):''),'sm')+link('attrib4',icon('attrib',15)+' 归因分析','sm')+b4('业务流程',guide4)+btn('export',icon('download',15)+' 导出报表')+(isOp()?prime(icon('plus',15)+' 新建广告',()=>selectA(newAds4)):'');
  if(!is4(p))return topActions(p);
  return (p==='queue4'&&!team?b4('切换角色',role4):'')+(c&&can?prime(icon('plus',15)+' '+c[0],c[1]):'')+(p==='break4'?prime(icon('download',15)+' 导出',()=>detailReport4(s,true)):'')
 }
@@ -2782,6 +3045,7 @@ function page4(p,s){
  if(p==='staff4')return staff4();
  if(p==='queue4')return inbox4(s);
  if(!s.accounts.length)return sectionBox('账户范围',hint(data.accounts.length?'当前条件下没有可用账户，请清除筛选':'还没有分配媒体账户'));
+ if(p==='intake4')return ioPage4(s);
  if(p==='changes4')return mcPage4(s);
  if(p==='media4')return media4(s);
  if(['lib4','creative4','wear4'].includes(p))return library4(s,p);
@@ -2853,7 +3117,7 @@ function staff4(){
  const rows=admin?members:[{...user,unit:'当前身份',enabled:true,ids:data.accounts.map(a=>a.id),clients:[]}];
  return `<div class="note between">${admin?'管理员可以按客户或单个账户授权，操作记录保留在审计页。':'成员管理仅对管理员开放。当前只显示你的身份和可访问范围。'}${team?'':b4('切换角色',role4)}</div>`+
  sectionBox('成员权限',grid(['成员','部门','角色','授权范围','状态','操作'],rows,m=>[esc(m.name),esc(m.unit),roles[m.role],m.all?'全部客户':line(esc([...m.clients,...m.ids.map(id=>findA(id)?.name)].join('、')||'未分配')),v4tag(m.enabled?'启用':'已停用'),admin&&m.role!=='admin'&&!m.cliDisabled?action4('分配权限',()=>staffForm4(m)):'—']),admin?cells4([b4('新增部门',()=>form4('新增部门',[['name','部门名称','text','',true]],'保存',o=>change4({...o,type:'department'}))),!team&&b4('新增成员',()=>staffForm4())]):'')+
- sectionBox('角色权限',`<div class="vx-roles">${Object.entries({operator:'建档、投放、调额申请、日报、线索与资金申请',reviewer:'审批投放、媒体变更、调额、资金和账单，禁止审批本人申请',finance:'提交资金申请、出具账单、登记结算',viewer:'查看授权范围内的记录与导出',admin:'运营权限、组织与数据授权，审批仍需独立人员'}).map(([k,d])=>`<div><b>${roles[k]}</b><p>${d}</p></div>`).join('')}</div>`)
+ sectionBox('角色权限',`<div class="vx-roles">${Object.entries({operator:'建档、投放、调额申请、日报、线索与资金申请',reviewer:'审批投放、媒体变更、外部接管、调额、资金和账单，禁止审批本人申请',finance:'提交资金申请、出具账单、登记结算',viewer:'查看授权范围内的记录与导出',admin:'运营权限、组织与数据授权，审批仍需独立人员'}).map(([k,d])=>`<div><b>${roles[k]}</b><p>${d}</p></div>`).join('')}</div>`)
 }
 function checks4(list,current,kind){
  return `<div class="vx-checks">${list.map(([id,title])=>`<label><input type="checkbox" data-kind="${kind}" value="${esc(id)}" ${current.includes(id)?'checked':''}>${esc(title)}</label>`).join('')||'<small>暂无数据</small>'}</div>`
@@ -2995,7 +3259,7 @@ function actionAd4(op,list){
 }
 function showAd4(x){
  const g=find4('groups',x.group),m=find4('lib',x.material);
- pop4(x.name,`${mat4(m)}${info([['广告编号',x.id],['所属项目',esc(g.name)],['投放状态',v4tag(x.state)],['媒体审核',v4tag(x.review)],['素材版本','第 '+x.rev+' 版'],['按钮',esc(x.cta)],['日预算',yuan(x.daily)],['出价',yuan(x.bid)]])}<div class="note">${esc(x.title)}${x.reason?'<br>驳回原因　'+esc(x.reason):''}</div>`,act4(()=>cells4([x.state==='投放中'?b4('模拟点击',()=>tryVisit4(x)):b4('修改重审',()=>actionAd4('修改重审',[x])),b4('保存模板',()=>template4(an(x),x)),b4('修改日预算',()=>actionAd4('修改日预算',[x])),b4('修改出价',()=>actionAd4('修改出价',[x])),prime('复制',()=>actionAd4('复制',[x]))])))
+ pop4(x.name,`${mat4(m)}${info([['广告编号',x.id],...(x.origin?[['来源',action4('外部接管 · '+x.origin,()=>ioDetail4(find4('intakes',x.origin)))]]:[]),['所属项目',esc(g.name)],['投放状态',v4tag(x.state)],['媒体审核',v4tag(x.review)],['素材版本','第 '+x.rev+' 版'],['按钮',esc(x.cta)],['日预算',yuan(x.daily)],['出价',yuan(x.bid)]])}<div class="note">${esc(x.title)}${x.reason?'<br>驳回原因　'+esc(x.reason):''}</div>`,act4(()=>cells4([x.state==='投放中'?b4('模拟点击',()=>tryVisit4(x)):b4('修改重审',()=>actionAd4('修改重审',[x])),b4('保存模板',()=>template4(an(x),x)),b4('修改日预算',()=>actionAd4('修改日预算',[x])),b4('修改出价',()=>actionAd4('修改出价',[x])),prime('复制',()=>actionAd4('复制',[x]))])))
 }
 function ads4(s,p){
  if(p==='project4')return sectionBox('媒体项目',grid(['项目名称','媒体账户','目标 / 定向','计划预算 / 消耗','广告数','状态','操作'],rows4('groups',s).filter(x=>searchHit(x.id,x.name,x.area)),x=>{
@@ -3014,7 +3278,7 @@ function ads4(s,p){
   const ticket=changeFor4(data,g);
   const ops=audit?x.review==='审核中'?cmd('媒体通过')+cmd('媒体拒绝'):x.state==='审核中'?cmd('同步审核'):x.state==='已拒绝'?cmd('修改重审'):x.state==='已通过'?cmd('开启'):'':x.state==='审核中'?action4('去审核',()=>{jump4('audit4',an(x));query=x.id;render()}):cmd(x.state==='投放中'?'暂停':x.state==='已拒绝'?'修改重审':'开启');
   const spent=sum(s.all.filter(r=>r.account===x.account&&r.date===today&&r.campaign===x.id)).spend;
-  return [...select?[box(x.id,selected4.has(x.id))]:[],line(esc(x.name),x.id),acct(x),line(esc(g.name),esc(m.name)),...audit?[v4tag(x.review),v4tag(x.state),esc(x.reason||'—')]:[line(cost(x.daily),yuan(x.bid)),yuan(spent),v4tag(x.state)],cells4([action4('详情',()=>showAd4(x)),ticket?action4('核对差异',()=>mcDetail4(ticket)):isOp()&&ops])]
+  return [...select?[box(x.id,selected4.has(x.id))]:[],line(esc(x.name),x.id+(x.origin?' · 外部接管':'')),acct(x),line(esc(g.name),esc(m.name)),...audit?[v4tag(x.review),v4tag(x.state),esc(x.reason||'—')]:[line(cost(x.daily),yuan(x.bid)),yuan(spent),v4tag(x.state)],cells4([action4('详情',()=>showAd4(x)),ticket?action4('核对差异',()=>mcDetail4(ticket)):isOp()&&ops])]
  }),tools4(['审核中','已通过','已拒绝','投放中','已暂停'],'搜索广告、项目、账户'))+(audit?`<div class="note">用“媒体通过”或“媒体拒绝”模拟审核。通知丢失时点击“同步审核”，或启用定时补查。审核通过后需手动开启。</div>`:'')
 }
 function tryVisit4(ad){
@@ -3162,7 +3426,7 @@ function fund4(a){
  form4('新建资金单',[['',esc(acc4(a))+'<br>可用预付款 '+yuan(a.credit)+'　媒体余额 '+yuan(a.cash),'hint'],['kind','业务类型',['客户充值','媒体充值','退款']],['value','金额（元）','number'],['memo','业务摘要或凭证号','text','',true],['','客户充值增加账户预付款，媒体充值从预付款转入媒体余额，退款退回未划拨的预付款。均需独立审批且仅作模拟记账。','hint']],'提交审批',o=>change4({...o,type:'fund',account:a.id},'资金单已提交，可在审批中心处理'))
 }
 function pricing4(a){
- form4('编辑结算费率',[['',esc(acc4(a))+' · 费率按实际消耗计算。已结算账单不会改变。','hint'],['fee','客户服务费（%）','number',a.fee],['rebate','媒体返点（%）','number',a.rebate]],'保存费率',o=>change4({...o,type:'pricing',account:a.id}))
+ form4('编辑结算费率',[['',esc(acc4(a))+' · 费率按纳入代投的消耗计算。已结算账单不会改变。','hint'],['fee','客户服务费（%）','number',a.fee],['rebate','媒体返点（%）','number',a.rebate]],'保存费率',o=>change4({...o,type:'pricing',account:a.id}))
 }
 function decideFund4(x){
  const a=an(x),can=x.state==='待审批'&&reviewer()&&x.by!==user.name;
@@ -3172,12 +3436,12 @@ function decideFund4(x){
 }
 function bill4(a,month=monthOf(today)){
  form4('生成月度对账单',[['',esc(acc4(a)),'hint'],['month','账期','month',month,true],['','<div id="vx-totals"></div>','html'],['','对账单由另一位审批人核对。核对期间消耗或费率发生变化时，需要退回重算。','hint']],'生成并送审',o=>change4({...o,type:'bill',account:a.id},'已生成待核对账单'),()=>{
-  getv('month').onchange=()=>getv('totals').innerHTML=billInfo4(billStats(data,a,getv('month').value));getv('month').onchange()
+  getv('month').onchange=()=>getv('totals').innerHTML=billInfo4(billStats(data,a,getv('month').value),a,getv('month').value);getv('month').onchange()
  })
 }
-const billInfo4=b=>info([['账期消耗',yuan(b.spend)],['应结金额',yuan(b.total)],['服务费 · '+b.service+'%',yuan(b.fee)],['媒体返点 · '+b.rate+'%',yuan(b.rebate)],['预估毛利',yuan(b.commission)],['客户净充值',yuan(b.net)],['线索成交金额',yuan(b.revenue)],['日报条目',fmt(b.count)]]);
+const billInfo4=(b,a,m)=>info([['媒体实际消耗',yuan(b.spend)],['应结金额',yuan(b.total)],['服务费 · '+b.service+'%',yuan(b.fee)],['媒体返点 · '+b.rate+'%',yuan(b.rebate)],['预估毛利',yuan(b.commission)],['客户净充值',yuan(b.net)],['线索成交金额',yuan(b.revenue)],['日报条目',fmt(b.count)]])+ioBillInfo4(b,a,m);
 function statement4(b){
- const a=an(b),detail=`<p>${esc(acc4(a))}　${v4tag(b.state)}</p>${billInfo4(b)}<div class="note">制单人　${esc(b.by)}${b.comment?'<br>核对人　'+esc(b.checker)+' · '+esc(b.comment):''}${b.ref?'<br>结算凭据　'+esc(b.ref):''}</div>`;
+ const a=an(b),detail=`<p>${esc(acc4(a))}　${v4tag(b.state)}</p>${billInfo4(b,a,b.month)}<div class="note">制单人　${esc(b.by)}${b.comment?'<br>核对人　'+esc(b.checker)+' · '+esc(b.comment):''}${b.ref?'<br>结算凭据　'+esc(b.ref):''}</div>`;
  const obj={account:a.id,id:b.id},title=b.month+' · '+b.id;
  if(reviewer()&&b.by!==user.name&&['待核对','已核对'].includes(b.state))return form4('核对账单 '+title,[['',detail,'html'],['decision','核对结论',b.state==='已核对'?['退回']:['已核对','退回']],['comment','核对意见','text','已核对消耗及费率']],'确认处理',o=>change4({...obj,type:'checkBill',ok:o.decision==='已核对',comment:o.comment},'核对意见已登记'));
  if(finance()&&b.state==='已核对')return form4('登记结算 '+title,[['',detail,'html'],['memo','结算凭据或备注','text','',true],['','登记后将锁定该账户本月报表。模拟消耗、回传计数和导入均不能再写入已结算月份。','hint']],'确认结算并锁账',o=>change4({...obj,...o,type:'closeBill'},'结算完成'));
@@ -3191,11 +3455,183 @@ function financePage4(s,p){
  }
  const bs=rows4('bills',s).filter(b=>searchHit(b.month,b.id,an(b).client)&&(!category4||category4===b.state));
  const totals=s.accounts.map(a=>data.bills.find(b=>b.month===monthOf(today)&&b.state==='已结算'&&b.account===a.id)||billStats(data,a,monthOf(today)));
- const head=['账期','账户','消耗','服务费','返点','应结金额','预估毛利','状态'];
+ const head=['账期','账户','媒体消耗','服务费','返点','应结金额','预估毛利','状态'];
  return `<div class="vx-summary">${[['本月消耗','spend'],['本月应结金额','total'],['本月预估毛利','commission'],['本月线索成交','revenue']].map(([n,k])=>stat4(n,yuan(totals.reduce((s,x)=>s+x[k],0)))).join('')}</div>`+
- sectionBox('月度账单',grid([...head,'操作'],bs,b=>[b.month,acct(b),yuan(b.spend),yuan(b.fee),yuan(b.rebate),yuan(b.total),yuan(b.commission),v4tag(b.state),action4(finance()&&b.state==='已核对'?'结算':reviewer()&&b.state==='待核对'?'核对':b.state==='退回'&&finance()?'重算':'详情',()=>statement4(b))],'暂无账单，选择账户生成月度对账单'),cells4([tools4(['待核对','已核对','退回','已结算'],'账期、客户或账单号'),b4('导出账单',()=>download('月度账单.csv',[[...head,'凭据'],...bs.map(b=>[b.month,acc4(an(b)),b.spend,b.fee,b.rebate,b.total,b.commission,b.state,b.ref||''])]))]))+
- '<div class="note">应结金额为消耗加客户服务费。预估毛利按服务费加媒体返点计算，未扣人工、税费及其他成本。客户的线索成交额单独统计。</div>'
+ ioStatement4(s)+sectionBox('月度账单',grid([...head,'操作'],bs,b=>[b.month,acct(b),yuan(b.spend),yuan(b.fee),yuan(b.rebate),yuan(b.total),yuan(b.commission),v4tag(b.state),action4(finance()&&b.state==='已核对'?'结算':reviewer()&&b.state==='待核对'?'核对':b.state==='退回'&&finance()?'重算':'详情',()=>statement4(b))],'暂无账单，选择账户生成月度对账单'),cells4([tools4(['待核对','已核对','退回','已结算'],'账期、客户或账单号'),b4('导出账单',()=>download('月度账单.csv',[[...head,'凭据','接管前及自投','接管后','只收媒体费','已另结','客户应结本金','服务费基数'],...bs.map(b=>[b.month,acc4(an(b)),b.spend,b.fee,b.rebate,b.total,b.commission,b.state,b.ref||'',b.external||0,b.managed||0,b.withoutFee||0,b.excluded||0,b.principal??b.spend,b.feeBase??b.spend])]))]))+
+ '<div class="note">客户应结金额为应结本金加服务费。已另结与未核定部分剔除，仅收媒体费部分只计本金。预估毛利按代投消耗的服务费加媒体返点计算，未扣人工和税费。</div>'
 }
+
+
+const ioTag4=t=>tag(t.stage,t.stage==='已接管'?'good':t.stage==='仅同步'?'gray':t.stage==='已驳回'?'bad':'warn');
+const ioPriceTag4=t=>!t.before?tag('无历史费用','gray'):t.basis?tag(t.basis,'good'):tag('待确认','warn');
+const ioOpen4=t=>!['已接管','仅同步'].includes(t.stage)||!!(t.before&&!t.basis);
+const ioCount4=s=>rows4('intakes',s).filter(ioOpen4).length;
+const ioGo4=()=>jump4('intake4');
+function ioBanner4(s){
+ const n=ioCount4(s);
+ return n?`<div class="note warn between"><span>已发现 ${n} 条外部投放待处理，请核对接管范围与费用归属。</span>${b4('查看外部投放',ioGo4)}</div>`:''
+}
+function ioList4(s){
+ return rows4('intakes',s).filter(t=>{
+  const a=an(t);
+  return (!category4||category4===t.stage||category4==='费用待确认'&&t.before&&!t.basis)&&searchHit(t.id,t.name,t.mediaPlan,t.adName,t.ad,t.actor,a.code,a.name,a.client,a.media,t.applicant)
+ })
+}
+function ioCard4(s,media){
+ const aa=s.accounts.filter(a=>a.media===media),tx=media==='腾讯广告',rows=rows4('intakes',s).filter(t=>an(t).media===media);
+ const latest=aa.map(a=>a.lastChecked).filter(Boolean).sort().at(-1),failed=aa.filter(a=>a.checkOK===false).length;
+ return `<div class="mc-media card io-card ${tx?'mc-tx':''}"><div class="between"><div class="row"><span class="mc-logo">${icon(tx?'mcTx':'mcOe',21)}</span><b>${media}</b>${tag(aa.filter(authOK).length+' / '+aa.length+' 已授权','gray')}</div><small>${failed?tag(failed+' 个扫描失败','bad'):'上次扫描　'+mcWhen4(latest)}</small></div>
+ <div class="between"><div><strong>${rows.length}</strong> 条外部广告 <small>　${rows.filter(ioOpen4).length} 条待处理</small></div>${act4(()=>action4('进入'+media+'后台 '+icon('out',13),()=>ioPortal4(media),'sm mc-enter'))}</div></div>`
+}
+function ioPage4(s){
+ const list=ioList4(s),rows=rows4('intakes',s),stats=rows.map(t=>intakeCost4(data,t));
+ const sum=k=>amount(stats.reduce((v,o)=>v+o[k],0));
+ const failed=s.accounts.filter(a=>a.checkOK===false);
+ const cards=`<div class="mc-grid">${[...new Set(s.accounts.map(a=>a.media))].map(m=>ioCard4(s,m)).join('')}</div>`;
+ const metrics=`<div class="card io-summary">${[['待认领 / 待审批',rows.filter(t=>['待认领','已驳回'].includes(t.stage)).length+' / '+rows.filter(t=>t.stage==='待审批').length],['接管前及自投消耗',yuan(sum('before'))],['接管后消耗',yuan(sum('after'))],['待确认费用',yuan(sum('pending'))]].map(([k,v])=>stat4(k,v)).join('')}</div>`;
+ const nav=`<div class="between io-caption"><span>按媒体账户和广告编号核对，消耗按日累计。${isOp()?'扫描与「媒体变更」共用检查周期。':''}</span><div class="row">${b4('配置同步',()=>mcJump4('sync'))}${link('statements4','对账与利润','sm')}</div></div>`;
+ const guide=`<div class="io-empty"><div>${icon('search',29)}</div><b>尚未发现外部投放</b><p>${isOp()?'在上方模拟媒体后台新建计划和广告，保存后点击「扫描媒体」。':'运营完成媒体扫描后，外部计划和广告会列在这里。'}</p>${act4(()=>b4('扫描已授权账户',()=>mcSync4(null,true)))}</div>`;
+ const table=sectionBox('外部计划与广告　'+list.length,!rows.length?guide:grid(['客户 / 媒体账户','媒体计划 / 广告','发现时间','接管状态','接管前 / 后消耗','历史费用','操作'],list,t=>{
+  const a=an(t),cost=intakeCost4(data,t);
+  return [line(esc(a.client),a.media+' · '+esc(a.code)),`<div class="io-object"><b>${esc(t.name)}</b><small>${esc(t.mediaPlan)} · ${t.existing?'已有计划':'新增计划'}</small><span>${esc(t.adName)}</span><small>${esc(t.ad)}</small></div>`,line(mcWhen4(t.at),t.id),line(ioTag4(t),t.stage==='已接管'?esc(t.owner):esc(t.actor)),line(yuan(t.before),yuan(cost.after)),ioPriceTag4(t),action4(t.stage==='待审批'&&reviewer()?'审批':isOp()&&['待认领','已驳回'].includes(t.stage)?'认领处理':'查看详情',()=>ioDetail4(t),'sm')]
+ },'未找到符合条件的外部广告'),rows.length?tools4(['待认领','待审批','已驳回','已接管','仅同步','费用待确认'],'客户、计划或广告编号'):'');
+ return cards+(failed.length?`<div class="note warn between">${failed.length} 个账户扫描失败。请检查授权或重试，当前保留上次同步结果。${b4('查看任务',()=>mcJump4('sync'))}</div>`:'')+metrics+table+nav
+}
+function ioExport4(s){
+ const rows=ioList4(s);if(!rows.length)return toast('没有可导出的外部投放记录');
+ download('外部投放核对-'+today+'.csv',[['发现单','客户','媒体','账户','媒体计划','计划编号','广告名称','广告编号','发现时间','状态','责任人','接管时间','接管前及自投消耗','接管后消耗','待确认费用','历史计费','依据','应结本金','参与计费消耗','内部计划','轨迹'],...rows.map(t=>{
+  const a=an(t),z=intakeCost4(data,t);
+  return [t.id,a.client,a.media,a.code,t.name,t.mediaPlan,t.adName,t.ad,stamp(t.at),t.stage,t.owner||'',t.taken?stamp(t.taken):'',t.before,z.after,z.pending,t.basis||(t.before?'待确认':'无'),t.proof||'',z.principal,z.base,t.plan||'',t.history.map(e=>stamp(e.at)+' '+e.by+' '+e.action+' '+e.note).join(' / ')]
+ })])
+}
+function ioPortal4(media,aid,group=''){
+ const aa=scope().accounts.filter(a=>a.media===media),a=aa.find(x=>x.id===aid)||aa.find(authOK)||aa[0];
+ if(!a)return toast('请先添加媒体账户');
+ const gs=data.groups.filter(g=>g.account===a.id),g=gs.find(x=>x.id===group),tx=media==='腾讯广告';
+ const materials=items4(a,x=>art4(x)&&x.state==='可用'),floating=data.outsidePool.filter(x=>x.account===a.id&&!x.managed);
+ const free=allocation(data,a,monthOf(today)).free/100,dayCap=g?300:Math.min(300,Math.max(1,Math.floor(free*.65)));
+ const initial=Math.min(120,Math.floor(dayCap*.4));
+ const split=spec4(['account','广告主账户',aa.map(v=>[v.id,v.client+' / '+v.name+' · '+v.code]),a.id])+spec4(['group','创建位置',[['','新建媒体计划和首条广告'],...gs.map(v=>[v.id,'已有计划 · '+v.name+' / '+v.id])],g?.id||'']);
+ const fields=[
+  ['name',tx?'推广计划名称':'媒体项目名称','text',g?.name||a.client+' · 周末拉新',true],['area','投放地域','text',g?.area||(tx?'苏州':'杭州')],['actor','媒体操作人','text','zy'],
+  ['adName','广告名称','text',a.client+(tx?' · 朋友圈预约':' · 短视频预约'),true],
+  ['material','广告素材',materials.map(x=>[x.id,x.kind+' · '+x.name]),materials[0]?.id,true],
+  ['title','创意文案','text','周末体验开放预约，查看活动详情',true],
+  ['daily','日预算（元）','number',dayCap],['bid','出价（元）','number',a.target||35],
+  ['spend','模拟截至目前已消耗（元）','number',initial,true]
+ ];
+ const body=`<div class="mc-window io-portal ${tx?'mc-tx':''}"><div class="mc-bar">${icon(tx?'mcTx':'mcOe',23)}<b>${media}</b><span>${tx?'推广管理':'竞价推广'}</span>${tag('模拟外站','gray')}<strong>广告主　${esc(a.client)}</strong></div>
+ <div class="vx-form">${split}</div><div class="mc-columns"><div><h3>${g?'现有计划':'新建计划'} <small>${g?esc(g.id):'即日起至本月末'}</small></h3><div class="vx-form">${fields.slice(0,3).map(spec4).join('')}${fields.slice(6).map(spec4).join('')}</div></div>
+ <div><h3>新建广告 <small>模拟已过审并投放</small></h3><div class="vx-form">${fields.slice(3,5).map(spec4).join('')}<div class="vx-wide mc-material" id="io-material"></div>${spec4(fields[5])}</div></div></div>
+ <div class="note">保存后由${media}生成编号并记录消耗。品创需要在授权范围内扫描才能发现这条广告。${authOK(a)?'':'此账户当前未授权，需先在品创完成授权才能同步。'}</div></div>`;
+ const submit=async()=>{
+  const payload={account:a.id,group:g?.id||'',type:'outsideCreate'};
+  for(const [k,,type] of fields)payload[k]=type==='number'?Number(getv(k).value):getv(k).value.trim();
+  if(!await send(payload))return;
+  const item=data.outsidePool.find(t=>t.account===a.id);modal.close();render();ioReceipt4(item)
+ };
+ pop4('模拟广告主后台 · '+media,body,(floating.length?b4('自建投放记录 '+floating.length,()=>ioLedger4(a)):'')+(materials.length?prime('在媒体创建并投放',submit):prime('去准备素材',()=>jump4('creative4',a))));
+ if(g){getv('area').disabled=true;getv('name').disabled=true}
+ getv('account').onchange=e=>ioPortal4(media,e.target.value);
+ getv('group').onchange=e=>ioPortal4(media,a.id,e.target.value);
+ getv('material').onchange=()=>{$('io-material').innerHTML=materials.length?mat4(materials.find(t=>t.id===getv('material').value)):'请先在素材中心准备已通过审核的图片或视频'};
+ getv('material').onchange()
+}
+
+
+function ioReceipt4(x){
+ const a=an(x),n=x.days.reduce((v,r)=>v+r.value,0);
+ pop4(a.media+' · '+(x.revision===1?'创建成功':'媒体记录已更新'),`<div class="stack"><div class="note good">广告主在${a.media}保存成功。返回后可扫描该账户，或等待定时同步。</div>`+
+ info([['计划名称',esc(x.name)],['媒体计划编号',x.mediaPlan],['广告名称',esc(x.adName)],['媒体广告编号',x.ad],['投放状态',v4tag(x.status)],['累计媒体消耗',yuan(n)]])+`<small class="muted">仅更新模拟媒体。品创尚未拉取本次变动。</small></div>`,b4('自建投放记录',()=>ioLedger4(a))+b4('返回品创，稍后扫描',ioGo4)+prime('返回品创并扫描',()=>{ioGo4();mcSync4(a,true)}))
+}
+function ioLedger4(a){
+ const items=data.outsidePool.filter(r=>r.account===a.id&&!r.managed);
+ pop4(a.media+' · 自建投放记录',`<div class="mc-wide"><div class="note">这里只列出广告主仍自行管理的广告。已接管广告可从「媒体变更」进入媒体后台修改。</div>`+items.map(x=>`<div class="between mc-log"><div><b>${esc(x.name)} / ${esc(x.adName)}</b>　${v4tag(x.status)}<small>${x.mediaPlan}　·　${x.ad}　·　累计消耗 ${yuan(x.days.reduce((n,r)=>n+r.value,0))}</small></div>${b4('追加消耗或启停',()=>ioAdvance4(x))}</div>`).join('')+'</div>',prime('新建计划或广告',()=>ioPortal4(a.media,a.id)))
+}
+function ioAdvance4(x){
+ const remaining=amount(x.daily-(x.days.find(v=>v.date===today)?.value||0));
+ form4(an(x).media+' · 广告主自投',[['',esc(x.adName)+' · '+x.ad+'　今日剩余日预算 '+yuan(remaining),'hint'],['status','广告状态',['投放中','已暂停'],x.status],['spend','新增消耗（元）','number',x.status==='投放中'?Math.min(50,remaining):0],['actor','媒体经办人','text','zy',true],['','模拟自投期间新增的消耗。品创下次扫描会补记差额，并重新核对尚未完成的审批和费用。','hint']],'保存到媒体后台',o=>change4({...o,account:x.account,type:'outsideAdvance',id:x.id},'',()=>ioReceipt4(find4('outsidePool',x.id))))
+}
+function ioPrice4(t){
+ const a=an(t),o=intakeCost4(data,t);
+ const apply=async x=>{
+  if(!await send({...x,type:'priceIntake',account:a.id,id:t.id}))return;
+  modal.close();render();ioDetail4(find4('intakes',t.id))
+ };
+ form4('确认接管前及自投费用',[['',esc(a.client)+' · '+a.media+' · '+esc(t.adName)+'<br>接管前或自投 '+yuan(t.before)+'　接管后 '+yuan(o.after),'hint'],['basis','历史费用处理方式',extPolicies4,t.basis||extPolicies4[0],true],['','<div id="io-pricing"></div>','html'],['proof','合同条款或另结凭据','text',t.proof||'',true],['','同一媒体账户全部消耗均扣减媒体余额。已另结的部分不再向客户收取。服务费和返点按代投消耗在账户月度汇总后计算。','hint']],'确认费用归属',apply,()=>{
+  const preview=()=>{
+   const choice=getv('basis').value,cost=intakeCost4(data,{...t,basis:choice}),fee=amount(cost.base*a.fee/100);
+   $('io-pricing').innerHTML=`<div class="io-price"><b>${['仅向客户结算历史消耗本金','历史消耗纳入代投，收取服务费','历史费用已另行结清，本单剔除'][extPolicies4.indexOf(choice)]}</b><p>本广告预计应结　${yuan(cost.principal)} 本金 ＋ ${yuan(fee)} 服务费 ＝ <strong>${yuan(amount(cost.principal+fee))}</strong></p><small>接管后按账户服务费率 ${a.fee}% 计费。媒体返点不计入客户应结额。</small></div>`
+  };
+  getv('basis').onchange=preview;preview()
+ })
+}
+function ioSimSpend4(t){
+ const a=an(t),x=find4('ads',t.ad),p=find4('plans',t.plan),paid=intakeRow4(data,a,t.ad,today)?.spend||0;
+ const available=Math.max(0,Math.min(cent(x.daily)-cent(paid),cent(p.amount)-spendC(data.rows.filter(r=>covers(p,r))),cent(a.cash),cashLimit4(data,a,monthOf(today))))/100;
+ form4('模拟接管后消耗',[['',esc(t.adName)+' · '+t.ad+'<br>今日已消耗 '+yuan(paid)+'　可继续消耗 '+yuan(available),'hint'],['increment','新增消耗（元）','number',Math.min(60,available),true],['','仅为本广告模拟新增一期投放并同步日报，受余额、日预算和计划额度约束。账单按接管后代投口径计算。','hint']],'模拟消耗并同步',o=>change4({...o,type:'sync4',kind:'报表同步',targetAd:t.ad,account:a.id},'',()=>ioDetail4(find4('intakes',t.id))))
+}
+function ioDetail4(t){
+ const a=an(t),z=intakeCost4(data,t),bill=data.bills.find(b=>b.account===a.id&&b.month===monthOf(t.start)&&b.state!=='退回');
+ const managed=t.stage==='已接管',review=t.stage==='待审批',canDecide=review&&reviewer()&&user.name!==t.applicant,recall=review&&isOp()&&user.name===t.applicant;
+ const canApply=!managed&&!review&&isOp()&&!bill,history=t.history.slice().reverse(),linked=managed?find4('ads',t.ad):null;
+ const {max,plan,remaining}=intakeRoom4(data,a,t),target=Math.max(t.daily,t.before,Math.min(500,max)),priceable=managed||t.stage==='仅同步';
+ const command=async(type,params={})=>{
+  if(!await send({type,id:t.id,account:a.id,note:$('io-note')?.value.trim()||'',...params}))return;
+  modal.close();render();
+  const latest=find4('intakes',t.id);ioDetail4(latest);
+  if(latest.revision!==t.revision)toast('发现新的媒体消耗或状态，已刷新数据，请重新核对')
+ };
+ let buttons='',form='';
+ if(canApply){
+  form=t.existing?`<div class="note">广告将归入原计划「${esc(plan?.title||t.name)}」，不新增额度。扣除本次历史消耗后，计划可用 ${yuan(remaining)}。</div>`:
+  `<div class="io-limit"><label>申请计划总额（元，含已消耗）<input type="number" min="1" step="0.01" id="io-cap" value="${target}"></label><div>可申请上限 ${yuan(max)}<br>账户可新增占用 ${yuan(remaining)} ${max<target?b4('申请调额',()=>adjustment(a.id)):''}</div></div>`;
+  buttons=(t.stage==='仅同步'?'':b4('仅同步，不接管',()=>command('watchIntake')))+prime('提交接管审批',()=>command('requestIntake',{cap:Number($('io-cap')?.value)}))
+ }
+ if(canDecide)buttons=b4('驳回接管',()=>command('reviewIntake',{ok:false}))+prime('通过接管',()=>command('reviewIntake',{ok:true}));
+ if(recall)buttons=b4('撤回申请',()=>command('withdrawIntake'));
+ if(canApply||canDecide||recall)form+=`<label>${canDecide?'审批意见':recall?'撤回原因':'处理原因'}<input id="io-note" placeholder="${canDecide?'核对预算和接管授权后填写':'请填写客户要求或处理依据'}" maxlength="180"></label>`;
+ const state=linked?.state||t.status,time=t.taken?'接管生效 '+stamp(t.taken)+' · 负责人 '+esc(t.owner):'发现时间 '+stamp(t.at);
+ const head=`<div class="between"><div class="row">${mediaLabel(a)}<b>${esc(a.client)} / ${esc(a.name)}</b>${ioTag4(t)}${v4tag(state)}</div><small class="muted">${time}</small></div>`;
+ const record=`<div class="io-record"><div><small>${t.existing?'原媒体计划':'新增媒体计划'} · ${t.mediaPlan}</small><b>${esc(t.name)}</b><span>${esc(t.area)} · ${t.start} 至 ${t.end}</span></div><div><small>新增广告 · ${t.ad}</small><b>${esc(t.adName)}</b><span>发现时日预算 ${cost(t.daily)} · 出价 ${cost(t.bid)}</span></div><div><small>来源 · ${esc(t.actor)}</small>${mat4(find4('lib',t.material))}</div></div>`;
+ const note=review?`<div class="mc-request">${esc(t.applicant)} 申请接管　${t.existing?'使用原计划额度':'计划总额 '+yuan(t.cap)}　·　${esc(t.reason)}<p>${canDecide?'批准后沿用原编号，立即纳入广告管理。':team?'等待独立审批人处理。':'可切换到审批人许宁，在本页或审批中心处理。'}</p></div>`:managed?`<div class="note good">内部计划 ${t.plan} 已关联原媒体广告 ${t.ad}。接管后可直接调价、启停并同步消耗。${esc(t.reviewer)} 已审批。</div>`:t.stage==='仅同步'?'<div class="note">由广告主继续管理，品创保留消耗并核对费用。结算前可申请接管。</div>':`<div class="note ${t.stage==='已驳回'?'warn':''}">${t.stage==='已驳回'?'驳回意见　'+esc(t.opinion):t.history.some(e=>e.action==='原接管申请失效')?'媒体状态或消耗发生变化，上次接管申请已失效，请重新核对。':'当前由广告主自行投放，未纳入品创自动规则。确认授权和预算后可申请接管，或只同步数据。'}</div>`;
+ const basis=`<div class="between io-line"><div>历史费用　${ioPriceTag4(t)} ${t.basis?'　'+esc(t.financeBy)+' · '+esc(t.proof):z.pending?'　暂不计入应结，出账前须确认':''}</div>${finance()&&priceable&&t.before&&!bill?b4(t.basis?'修改费用归属':'确认费用归属',()=>ioPrice4(t)):''}</div>`;
+ const metrics=`<div class="io-summary io-mini">${[['接管前及自投',t.before],['接管后',z.after],['累计媒体消耗',z.total],['应结本金',z.principal]].map(([k,v])=>stat4(k,yuan(v))).join('')}</div>`;
+ const feeRate=bill?.service??a.fee,fee=amount(z.base*feeRate/100);
+ const settlement=priceable&&!z.pending?`<div class="io-price io-calculation">本广告预计应结　${yuan(z.principal)} 本金 ＋ ${yuan(fee)} 服务费 ＝ <strong>${yuan(amount(z.principal+fee))}</strong><small>计费消耗 ${yuan(z.base)} × ${feeRate}%　·　${bill?bill.state:'以账户月账单为准'}</small></div>`:'';
+ const detail=`<details class="mc-history"><summary>操作轨迹　${history.length} 条</summary><p class="io-caption">媒体创建 ${stamp(t.created)}　·　最近同步 ${stamp(t.lastSync)}　·　第 ${t.revision} 版</p>`+history.map(e=>`<div class="mc-log"><b>${esc(e.action)}　·　${esc(e.by)}</b><small>${stamp(e.at)}　${roles[e.role]}</small><p>${esc(e.note)}</p></div>`).join('')+'</details>';
+ let more='';
+ if(!team)more+=b4('切换角色',role4);
+ if(managed)more+=b4('查看广告',()=>{jump4('flight4');query=t.ad;render()});
+ if(managed&&isOp()&&state==='投放中'&&!bill)more+=b4('模拟接管后消耗',()=>ioSimSpend4(t));
+ if(!managed&&isOp()&&!bill)more+=b4('返回自投后台',()=>ioAdvance4(find4('outsidePool',t.source)));
+ if(bill)more+=prime('查看账单',()=>statement4(bill));
+ else if(finance()&&priceable&&!z.pending)more+=(buttons?b4:prime)('账户出账',()=>{jump4('statements4',a);bill4(a,monthOf(t.start))});
+ pop4('外部投放　'+t.id,`<div class="mc-wide io-detail">${head}${record}${metrics}${basis}${settlement}${note}${form}${detail}</div>`,more+buttons)
+}
+
+
+function ioBillInfo4(b,a,m){
+ const lines=b.extSnapshot?JSON.parse(b.extSnapshot):[];
+ if(!lines.length&&!b.external&&!b.managed)return '';
+ return `<div class="io-bill"><b>本期外部投放拆分</b><p>接管前及自投 ${yuan(b.external||0)}　·　接管后 ${yuan(b.managed||0)}</p>
+ <p>只收媒体费 ${yuan(b.withoutFee||0)}　·　已另结 ${yuan(b.excluded||0)}</p>
+ ${b.unpriced?`<p class="io-due">尚有 ${yuan(b.unpriced)} 未确认费用，暂未计入应结，请在外部投放中核对后出账。</p>`:''}
+ <p>全账户应结本金 ${yuan(b.principal??b.spend)}　·　服务费及返点基数 ${yuan(b.feeBase??b.spend)}</p>
+ <details><summary>外部广告明细　${lines.length} 条</summary>${lines.map(t=>{
+  const o=t;
+  return `<div class="mc-log"><b>${esc(t.adName)}　${t.ad}</b><small>历史 ${yuan(t.before)} · ${esc(t.basis||(t.before?'待确认':'无'))}　接管后 ${yuan(o.after)}</small><p>${esc(t.proof||'')}　应结本金 ${yuan(o.principal)} · 预计应结 ${yuan(amount(o.principal+amount(o.base*b.service/100)))}</p></div>`
+ }).join('')}</details></div>`
+}
+function ioStatement4(s){
+ const list=rows4('intakes',s);
+ if(!list.length)return '';
+ return sectionBox('外部投放费用',grid(['客户 / 媒体','外部广告 / 账期','接管前及自投','接管后','应结本金','费用归属','操作'],list.slice(0,6),t=>{
+  const o=intakeCost4(data,t);
+  return [line(esc(an(t).client),an(t).media),line(esc(t.adName),t.ad+' · '+monthOf(t.start)),yuan(o.before),yuan(o.after),yuan(o.principal),ioPriceTag4(t),action4('核对明细',()=>ioDetail4(t))]
+ },'暂无外部广告',false),link('intake4','全部外部投放','sm'))
+}
+
 
 let mcTab4='issues';
 const mcWhen4=t=>t?stamp(t).slice(5):'—';
@@ -3224,25 +3660,26 @@ function mcCard4(s,media){
  <div class="between"><div><strong>${records.length}</strong> 张待处理 <small>　${groups.length} 个媒体计划</small></div>${act4(()=>entry?action4('进入'+media+'后台 '+icon('out',13),()=>mcPortal4(media,entry.id),'sm mc-enter'):link('project4','先创建项目','sm'))}</div></div>`
 }
 function mcSchedule4(a){
- form4('配置同步设置',[['',esc(acc4(a)),'hint'],['minutes','检查媒体配置的频率',[0,1,5,15,30,60].map(n=>[n,n?'每 '+n+' 分钟':'只在手动同步时检查']),a.checkEvery||0,true],['','只读取媒体配置，独立于报表同步。原型仅在运营或管理员打开工作台、页面可见且未操作弹窗时定时运行。','hint']],'保存设置',o=>change4({type:'mediaTimer',account:a.id,minutes:+o.minutes},'已更新配置同步频率'))
+ form4('配置同步设置',[['',esc(acc4(a)),'hint'],['minutes','检查媒体配置的频率',[0,1,5,15,30,60].map(n=>[n,n?'每 '+n+' 分钟':'只在手动同步时检查']),a.checkEvery||0,true],['','按媒体编号扫描外部投放并补记已有消耗，独立于报表同步。原型仅在运营或管理员打开工作台、页面可见且未操作弹窗时定时运行。','hint']],'保存设置',o=>change4({type:'mediaTimer',account:a.id,minutes:+o.minutes},'已更新配置同步频率'))
 }
-function mcSync4(single){
+function mcSync4(single,intake=false){
  const accounts=single?[single]:scope().accounts;
  if(!accounts.length)return toast('当前没有可同步的账户');
  const optsList=[...(!single?[['*','当前筛选下全部已授权账户']]:[]),...accounts.map(a=>[a.id,a.media+' · '+a.client+' / '+a.name+(!authOK(a)?'（未授权）':'')])];
- form4('同步媒体配置',[['account','同步范围',optsList,single?.id||'*',true],['','核对计划、排期、广告、素材、预算及审核状态。不会覆盖品创配置或改变消耗。','hint'],['fault','模拟接口超时，保留最近成功记录','box',false,true]],'开始同步',async o=>{
+ form4(intake?'扫描外部计划与广告':'同步媒体配置',[['account','同步范围',optsList,single?.id||'*',true],['','按授权账户核对媒体计划和广告编号，识别新增投放与配置差异。同步已产生的自投消耗，重复扫描不重复扣款。','hint'],['fault','模拟接口超时，保留最近成功记录','box',false,true]],intake?'开始扫描':'开始同步',async o=>{
   const targets=accounts.filter(a=>o.account==='*'?authOK(a):o.account===a.id);
   if(!targets.length)return err('没有已授权账户，请先到媒体中心完成授权');
-  const before=new Set(data.mediaChanges.map(t=>t.id)),results=[];
+  const seen=new Map(data.intakes.map(t=>[t.id,t.revision])),before=new Set(data.mediaChanges.map(t=>t.id)),results=[];
   for(const a of targets){
    if(!await send({type:'scanMedia',account:a.id,fault:o.fault})){if(modal.open)modal.close();render();return}
    results.push(findA(a.id))
   }
   const added=data.mediaChanges.filter(t=>!before.has(t.id)),n=results.filter(a=>a.checkOK).length;
-  mcJump4(n?'issues':'sync');
-  pop4('配置同步结果',`<div class="mc-wide"><div class="note ${n<targets.length?'warn':'good'}">成功 ${n} 个账户，失败 ${targets.length-n} 个，新增 ${added.length} 张差异单。${o.account==='*'&&accounts.length!==n?'已跳过未授权账户 '+(accounts.length-targets.length)+' 个。':''}</div>`+
+  const fresh=data.intakes.filter(t=>seen.get(t.id)!==t.revision),view=intake||fresh.length;
+  if(view&&n)ioGo4();else mcJump4(n?'issues':'sync');
+  pop4('配置同步结果',`<div class="mc-wide"><div class="note ${n<targets.length?'warn':'good'}">成功 ${n} 个账户，失败 ${targets.length-n} 个，新增 ${added.length} 张差异单，发现或更新 ${fresh.length} 条外部投放。${o.account==='*'&&accounts.length!==n?'已跳过未授权账户 '+(accounts.length-targets.length)+' 个。':''}</div>`+
     results.map(a=>`<div class="mc-log"><b>${esc(a.name)}　${mcStatus4(a)}</b><small>${esc(a.media)} · ${esc(a.code)}</small><p>${esc(a.checkNote)}</p></div>`).join('')+'</div>',
-    (n<targets.length?b4('检查失败任务',()=>mcJump4('sync')):'')+(added.length===1?prime('查看差异',()=>mcDetail4(added[0])):prime('查看变更单',()=>mcJump4())))
+    (n<targets.length?b4('检查失败任务',()=>mcJump4('sync')):'')+(view&&n?(added.length?b4('查看变更单',()=>mcJump4()):'')+(fresh.length===1?prime('核对外部投放',()=>ioDetail4(fresh[0])):prime('查看外部投放',ioGo4)):(added.length===1?prime('查看差异',()=>mcDetail4(added[0])):prime('查看变更单',()=>mcJump4()))))
  })
 }
 
@@ -3293,7 +3730,7 @@ function mcPortal4(media,id,adId){
   return submit(payload)
  };
  function review(result){return submit({type:'outsideReview',result})}
- pop4('模拟广告主后台 · '+media,banner,b4('查看媒体操作记录',()=>mcEvents4(a,g))+prime('保存到媒体后台',save));
+ pop4('模拟广告主后台 · '+media,banner,b4('新建计划或广告',()=>ioPortal4(media,a.id))+b4('查看媒体操作记录',()=>mcEvents4(a,g))+prime('保存到媒体后台',save));
  $('mc-group').onchange=e=>mcPortal4(media,e.target.value);
  $('mc-ad').onchange=e=>mcPortal4(media,g.id,e.target.value);
  getv('unknown').onchange=e=>getv('actor').disabled=e.target.checked;
@@ -3381,20 +3818,21 @@ function mcPage4(s){
  }
  return `<div class="mc-grid">${channels.map(m=>mcCard4(s,m)).join('')}</div><div class="mc-line between">${tools}<div class="row"><span>高风险 <b>${pending.filter(t=>t.risk).length}</b></span><span>待审批 <b>${pending.filter(t=>t.status==='待审批').length}</b></span><span>同步失败 <b>${fail.length}</b></span></div></div>`+
    (fail.length&&mcTab4!=='sync'?`<div class="note warn between">有 ${fail.length} 个账户上次同步失败，当前显示最近一次成功的结果。${b4('查看失败任务',()=>mcJump4('sync'))}</div>`:'')+table+
-   `<div class="ar-caption">外站操作均为模拟。配置同步只读，不推进消耗。未核对项目会拦截品创配置写入与自动调价，媒体端可能仍在消耗。内部审批总额、账户月预算与媒体日预算分别管理。</div>`
+   `<div class="ar-caption">外站操作均为模拟。配置同步会补记已发生的外部消耗。未核对项目会拦截品创配置写入与自动调价，媒体端可能仍在消耗。内部审批总额、账户月预算与媒体日预算分别管理。</div>`
 }
 
 
 function inbox4(s){
  const rows=[];
  const put=(x,k,title,n,fn)=>rows.push({x,k,title,n,fn});
+ rows4('intakes',s).filter(t=>t.stage==='待审批').forEach(t=>put({...t,by:t.applicant,at:t.applied},'外部接管',(t.existing?'已有计划新增广告':'新建计划与广告')+' · '+t.adName,t.existing?null:t.cap,()=>ioDetail4(t)));
  rows4('mediaChanges',s).filter(t=>t.status==='待审批').forEach(t=>put({...t,by:t.applicant,at:t.requested},'媒体变更',t.intent+' · '+t.display+' · '+mcLabelSet4(t),null,()=>mcDetail4(t)));
  rows4('plans',s).filter(x=>x.state==='pending').forEach(x=>put(x,'投放计划',x.title,x.amount,()=>viewPlan(x.id)));
  s.tasks.forEach(x=>put(x,'预算调整',x.reason,x.after,()=>reviewRequest(x.id)));
  rows4('flows',s).filter(x=>x.state==='待审批').forEach(x=>put(x,'资金审批',x.kind+' · '+x.memo,x.value,()=>decideFund4(x)));
  rows4('bills',s).filter(x=>x.state==='待核对').forEach(x=>put(x,'账单核对',x.month+' 对账',x.total,()=>statement4(x)));
  const list=rows.filter(v=>searchHit(v.x.id,v.title,v.x.by)&&(!category4||category4===v.k)).sort((a,b)=>b.x.at.localeCompare(a.x.at));
- return `<div class="note">${reviewer()?'逐单核对账户、金额及申请事由。审批人不能处理本人提交的申请。':'由独立审批人处理。'+(team?'请使用审批人账号登录。':'点击“切换角色”，选择审批人许宁体验复核。')}</div>`+sectionBox('待处理 · '+rows.length,grid(['事项','名称 / 单号','账户','申请金额','申请人','时间','操作'],list,v=>[v.k,line(esc(v.title),v.x.id),acct(v.x),v.n===null?'见差异单':yuan(v.n),esc(v.x.by),stamp(v.x.at),action4(reviewer()&&v.x.by!==user.name?'审批':'详情',v.fn)],'当前没有待处理的申请'),tools4(['投放计划','预算调整','资金审批','账单核对','媒体变更'],'事项、单号或提交人'))
+ return `<div class="note">${reviewer()?'逐单核对账户、金额及申请事由。审批人不能处理本人提交的申请。':'由独立审批人处理。'+(team?'请使用审批人账号登录。':'点击“切换角色”，选择审批人许宁体验复核。')}</div>`+sectionBox('待处理 · '+rows.length,grid(['事项','名称 / 单号','账户','申请金额','申请人','时间','操作'],list,v=>[v.k,line(esc(v.title),v.x.id),acct(v.x),v.n===null?'见差异单':yuan(v.n),esc(v.x.by),stamp(v.x.at),action4(reviewer()&&v.x.by!==user.name?'审批':'详情',v.fn)],'当前没有待处理的申请'),tools4(['投放计划','预算调整','资金审批','账单核对','媒体变更','外部接管'],'事项、单号或提交人'))
 }
 
 
@@ -3468,7 +3906,7 @@ function ops4(s,p){
 function creativeRows4(rows){
  const source=new Map(data.ads.map(x=>[x.account+'/'+x.id,x.material]));
  return rows.flatMap(r=>{
-  const current=source.get(r.account+'/'+r.campaign);
+  const current=source.get(r.account+'/'+r.campaign)||data.intakes.find(t=>t.id===r.outside)?.material;
   if(!r.creativeParts?.length)return [{...r,material:current}];
   return creativeParts4(r,current).map(m=>({...r,...m}))
  })
@@ -3477,7 +3915,7 @@ function detailReport4(s,exp){
  const hourly=slice4==='按小时',dims=['按小时','按日期','按客户','按媒体','按账户','按项目','按广告','按素材','按定向人群','按投放地域','按设备定向'];
  const groupKey=r=>{
   const a=an(r),ad=data.ads.find(x=>x.id===r.campaign&&x.account===a.id),g=ad&&find4('groups',ad.group);
-  return [r.hour,r.date,a.client,a.media,acc4(a),g?.name,`${r.name} · ${r.campaign}`,ad&&find4('lib',r.material||ad.material)?.name,g?.audience,g?.area,g?.device][dims.indexOf(slice4)]||'未关联'
+  return [r.hour,r.date,a.client,a.media,acc4(a),g?.name,`${r.name} · ${r.campaign}`,(r.material||ad)&&find4('lib',r.material||ad?.material)?.name,g?.audience,g?.area,g?.device][dims.indexOf(slice4)]||'未关联'
  };
  const rows=hourly?rows4('hours',s).filter(x=>x.hour.slice(0,10)>=f.from&&x.hour.slice(0,10)<=f.to):s.sub;
  const list=[...aggregate(slice4==='按素材'?creativeRows4(rows):rows,groupKey)].map(([key,rs])=>({key,...sum(rs)})).sort((x,y)=>hourly||slice4==='按日期'?y.key.localeCompare(x.key):y.spend-x.spend);

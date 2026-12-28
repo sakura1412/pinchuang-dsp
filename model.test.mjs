@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fresh, apply, visible4 } from './model.mjs';
+import { fresh, apply, visible4, allocation } from './model.mjs';
 
 function fixture(){
   const data=fresh(), now='2026-06-30T03:00:00.000Z';
@@ -214,5 +214,91 @@ test('外站先审核后同步，保留实际编辑人和审核操作，审批�
  scan();assert.equal(ticket().source.length,2);assert.equal(ticket().actor,'广告主 · zy');ask('采纳');judge();
  assert.equal(x.state,'已通过');assert.equal(x.review,'已通过');assert.equal(x.material,'图2');
  run('adAction',{ids:[x.id],op:'开启'});assert.equal(x.state,'投放中')
+});
+
+
+function intakeSuite(i=0){
+ const setup=changeSuite(i),{d,a,g,run}=setup;
+ a.fee=5;a.rebate=3;d.plans[i].group=g.id;d.plans[i].channels=[a.media];
+ const create=(o={})=>run('outsideCreate',{name:'客户外部计划',area:'上海',actor:'zy',adName:'同名广告',title:'周末招募',daily:300,bid:25,material:'图1',spend:120,...o});
+ const latest=()=>d.intakes[0],item=()=>d.outsidePool[0];
+ const op=(type,o={},role='operator')=>run(type,{id:latest().id,note:'核对客户申请',...o},role);
+ const req=(cap=500)=>op('requestIntake',{cap}),allow=(ok=true)=>op('reviewIntake',{ok},'reviewer');
+ const more=(spend,status='投放中')=>run('outsideAdvance',{id:item().id,spend,status,actor:'zy'});
+ const rate=(basis='仅收媒体费')=>op('priceIntake',{basis,proof:'客户核对记录 HT-101'},'finance');
+ const bill=()=>run('bill',{month:'2026-05'},'finance');
+ const verify=(ok=true)=>run('checkBill',{id:d.bills[0].id,ok,comment:'已核对服务费'},'reviewer');
+ const close=()=>run('closeBill',{id:d.bills[0].id,memo:'客户付款凭据'},'finance');
+ return {...setup,create,latest,item,op,req,allow,more,rate,bill,verify,close}
+}
+for(const [i,media] of ['巨量引擎','腾讯广告'].entries())test(media+' · 新计划接管前后分账，同日数次同步不重扣，账单锁定',()=>{
+ const {d,a,create,latest,item,scan,req,allow,more,rate,run,bill,verify,close}=intakeSuite(i);
+ const initial=allocation(d,a,'2026-05').free;
+ create({spend:90});more(30);assert.equal(d.intakes.length,0);assert.equal(a.cash,2000);
+ assert.throws(()=>bill(),/未拉取/);scan({fault:true});assert.equal(d.intakes.length,0);
+ run('retryJob',{id:d.jobs[0].id});scan();scan();
+ assert.equal(d.intakes.length,1);const t=latest();assert.equal(t.before,120);assert.equal(a.cash,1880);
+ assert.equal(d.rows.length,1);assert.equal(d.rows[0].spend,120);assert.equal(d.mediaEvents.length,2);
+ assert.equal(allocation(d,a,'2026-05').free,initial-12000);
+ assert.throws(bill,/未核定/);assert.throws(()=>req(150),/日预算/);req();
+ assert.throws(()=>apply(d,{type:'reviewIntake',account:a.id,id:t.id,ok:true,note:'自己审核'},{role:'reviewer',name:'operator'},'2026-05-14T10:00:00Z'),/权限/);
+ allow();assert.equal(t.stage,'已接管');assert.equal(t.ad,item().ad);
+ assert.equal(d.groups.find(g=>g.id===t.mediaPlan).plan,t.plan);assert.equal(d.ads.filter(x=>x.id===t.ad).length,1);
+ assert.equal(allocation(d,a,'2026-05').free,initial-50000);
+ assert.throws(allow,/重复/);assert.throws(()=>more(5),/已接管/);
+ run('sync4',{kind:'报表同步',targetAd:t.ad,increment:60});scan();
+ assert.equal(d.rows.length,1);assert.equal(d.rows[0].spend,180);assert.equal(d.rows[0].preExternal,120);
+ assert.equal(a.cash,1820);assert.equal(allocation(d,a,'2026-05').free,initial-50000);
+ assert.throws(bill,/未核定/);rate();bill();
+ const b=d.bills[0];assert.equal(b.external,120);assert.equal(b.managed,60);assert.equal(b.feeBase,60);assert.equal(b.service,5);
+ assert.equal(b.total,183);assert.equal(b.fee,3);assert.equal(b.rebate,1.8);assert.equal(b.net,0);
+ verify();close();assert.equal(b.state,'已结算');assert.throws(()=>rate('已另结'),/锁定/);
+ assert.throws(()=>create(),/已锁账/);assert.throws(()=>run('sync4',{kind:'报表同步',targetAd:t.ad,increment:10}),/已结算/)
+});
+test('同名广告按独立编号发现，已有项目下接管不新建计划，不可重复导入',()=>{
+ const {d,a,g,create,latest,scan,op,req,allow,rate,bill,run}=intakeSuite(1);
+ create({group:g.id});scan();const t=latest();
+ op('watchIntake');rate('已另结');assert.equal(t.stage,'仅同步');
+ create({group:g.id,spend:50});scan();const u=latest();assert.notEqual(u.ad,t.ad);assert.equal(u.adName,t.adName);
+ req();allow();rate('按代投计费');
+ assert.equal(u.plan,g.plan);assert.equal(d.groups.length,2);assert.equal(d.plans.length,2);
+ assert.equal(d.plans[1].amount,5000);assert.ok(d.plans[1].channels.includes(u.ad));
+ assert.ok(!d.ads.some(x=>x.id===t.ad));assert.equal(d.rows.length,2);
+ assert.throws(()=>run('import',{file:'重复',rows:[d.rows[0]]}),/重复导入/);
+ run('adAction',{ids:[u.ad],op:'修改出价',value:40});assert.equal(d.ads[0].bid,40);
+ run('adAction',{ids:[u.ad],op:'复制'});assert.ok(!d.ads[0].origin);
+ bill();const b=d.bills[0];assert.equal(b.excluded,120);assert.equal(b.spend,170);assert.equal(b.principal,50);assert.equal(b.fee,2.5);assert.equal(b.total,52.5);assert.equal(a.cash,1830)
+});
+test('只同步的自投费用新增后必须重核，旧账单要退回重算',()=>{
+ const {d,a,create,latest,scan,op,more,rate,bill,verify,close}=intakeSuite();
+ create();scan();op('watchIntake');rate('已另结');bill();verify();
+ const orig=d.bills[0];assert.equal(orig.total,0);const prior=orig.extSnapshot;more(40);
+ assert.throws(close,/未拉取/);scan();assert.equal(orig.extSnapshot,prior);assert.ok(!latest().basis);
+ assert.throws(close,/未核定/);assert.throws(()=>rate(),/退回/);
+ verify(false);rate();bill();assert.equal(d.bills.length,1);assert.equal(orig.total,160);
+ assert.notEqual(orig.extSnapshot,prior);verify();close();assert.equal(a.cash,1840)
+});
+test('审批间新增消耗使申请失效，禁止超限和越权，支持撤回及驳回',()=>{
+ const {d,a,create,latest,scan,op,req,allow,more,run}=intakeSuite();
+ assert.throws(()=>create({spend:301}),/日预算/);assert.throws(()=>create({spend:2500,daily:3000}),/可用余额/);assert.equal(d.outsidePool.length,0);
+ create();scan();const t=latest();assert.throws(()=>req(16000),/可分配预算/);
+ req();more(25);allow();assert.equal(t.stage,'待认领');assert.equal(t.before,145);assert.equal(a.cash,1855);
+ assert.ok(!d.ads.some(x=>x.id===t.ad));req();op('withdrawIntake');req();allow(false);assert.equal(t.stage,'已驳回');
+ assert.throws(()=>op('requestIntake',{cap:500},'finance'),/权限/);req();
+ a.cap=5400;assert.throws(allow,/预算不足/);a.cap=20000;allow();
+ assert.equal(t.stage,'已接管');assert.ok(t.history.some(e=>e.action==='原接管申请失效'));
+ assert.throws(()=>run('outsideCreate',{},'viewer'),/权限/)
+});
+test('未授权只允许模拟媒体操作，授权后定时扫描，按账户隔离',()=>{
+ const {d,a,create,run,scan}=intakeSuite();
+ run('grant',{step:'revoke'});create();scan();assert.equal(a.checkOK,false);assert.equal(d.rows.length,0);
+ run('grant',{step:'invite'});run('grant',{step:'accept',code:a.code,invite:a.invite});
+ run('mediaTimer',{minutes:1});
+ apply(d,{type:'scanMedia',account:a.id,scheduled:true},{role:'operator',name:'operator'},'2026-05-14T09:01:08Z');
+ assert.equal(d.rows.length,1);assert.equal(d.intakes.length,1);assert.equal(a.cash,1880);
+ const scoped={name:'restricted',role:'operator',scoped:true};d.staff.push({...scoped,enabled:true,clients:[],ids:[d.accounts[1].id]});
+ assert.equal(visible4(d,scoped).outsidePool.length,0);assert.equal(visible4(d,scoped).intakes.length,0);
+ assert.equal(visible4(d,{name:'finance',role:'finance'}).outsidePool.length,0);
+ assert.throws(()=>apply(d,{type:'requestIntake',account:a.id,id:d.intakes[0].id,cap:500,note:'越权'},scoped,'2026-05-14T09:10:00Z'),/权限/)
 });
 
