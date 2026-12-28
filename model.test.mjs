@@ -302,3 +302,84 @@ test('未授权只允许模拟媒体操作，授权后定时扫描，按账户�
  assert.throws(()=>apply(d,{type:'requestIntake',account:a.id,id:d.intakes[0].id,cap:500,note:'越权'},scoped,'2026-05-14T09:10:00Z'),/权限/)
 });
 
+
+function sharedFixture(i=0){
+ const h=intakeSuite(i),{d,a,x,run,op}=h;
+ a.cash=0;a.credit=0;a.cap=10000;x.daily=4000;
+ const rules=(options={})=>run('sharedPolicy',{managed:8000,daily:3000,self:500,warn:80,floor:1000,reason:'合同约定',auto:i===0,canPause:i===0,...options});
+ const top=(kind,value)=>{
+  run('fund',{kind,value,memo:'资金测试'},'finance');
+  run('moneyDecision',{id:d.flows[0].id,ok:true,comment:'确认'},'reviewer')
+ };
+ const own=n=>run('sync4',{kind:'报表同步',targetAd:x.id,increment:n});
+ const assign=(mode='仅收媒体费')=>op('sharedAssign',{mode,note:'客户回签'});
+ const approve=(ok=true)=>op('sharedApprove',{ok,note:'订单复核'},'reviewer');
+ const receive=(value,ref,way='银行收款')=>op('sharedReceipt',{value,ref,way},'finance');
+ const check=(balance=a.cash,spent=d.rows.reduce((v,r)=>v+r.spend,0))=>run('sharedCheck',{month:'2026-05',ref:'对账001',balance,spent},'finance');
+ rules();top('公司垫资充值',10000);own(2000);
+ return {...h,rules,top,own,assign,approve,receive,check}
+}
+test('公司垫资账户按广告分摊，自动止损、核实争议、部分回款和月结只记一次',()=>{
+ const {d,a,x,create,scan,latest,item,op,assign,approve,receive,check,bill,verify,close,rate}=sharedFixture();
+ assert.equal(a.cash,8000);assert.equal(a.credit,0);
+ create({daily:2000,spend:1200});assert.equal(a.cash,8000);
+ scan();scan();const t=latest();
+ assert.equal(t.before,1200);assert.equal(t.status,'已暂停');assert.equal(item().status,'已暂停');
+ assert.equal(x.state,'投放中');assert.equal(a.cash,6800);assert.equal(d.jobs.filter(j=>j.title==='暂停外部广告').length,1);
+ assert.throws(()=>rate('已另结'),/独立复核/);
+ op('sharedDispute');assert.throws(bill,/争议/);assert.throws(()=>receive(100,'缺少确认'),/先由/);
+ assign();assert.throws(()=>apply(d,{type:'sharedApprove',ok:true,account:a.id,id:t.id,note:'自己确认'},{role:'reviewer',name:'operator'},'2026-05-14T10:00:00Z'),/权限/);
+ approve(false);assign();approve();assert.equal(t.stage,'仅同步');
+ receive(300,'收款01');assert.throws(()=>receive(300,'收款01'),/重复/);assert.throws(()=>receive(901,'收款02'),/剩余/);
+ check(6900);assert.equal(d.sharedChecks[0].ok,false);assert.throws(bill,/重新核对/);
+ check();receive(900,'收款02');assert.throws(bill,/重新核对/);check();bill();
+ const b=d.bills[0];assert.equal(b.spend,3200);assert.equal(b.feeBase,2000);assert.equal(b.byClient,1200);assert.equal(b.byDSP,2000);
+ assert.equal(b.total,3300);assert.equal(b.fee,100);assert.equal(b.received,1200);assert.equal(b.due,2100);
+ assert.equal(b.net,0);assert.equal(a.cash,6800);assert.equal(a.credit,0);
+ verify();close();assert.equal(b.state,'已结算');assert.throws(()=>receive(1,'收款03'),/出账/);
+ assert.throws(()=>op('sharedVoid',{flow:d.flows[0].id},'finance'),/出账/)
+});
+test('只读媒体告警、客户继续花费，原归属失效，已核销款保留，先同步再结算',()=>{
+ const {a,create,scan,latest,item,op,assign,approve,receive,check,more,bill,d}=sharedFixture(1);
+ create({daily:2000,spend:1200});scan();const t=latest();
+ assert.equal(t.status,'投放中');assert.equal(t.stop,'待客户暂停');
+ assert.throws(()=>op('sharedStop'),/未授权/);assert.equal(item().status,'投放中');
+ assign();approve();receive(500,'补回500');more(100,'已暂停');assert.throws(check,/未同步/);
+ scan();assert.equal(a.cash,6700);assert.equal(t.status,'已暂停');assert.equal(t.responsibility,null);
+ assert.throws(bill,/待复核/);assign();approve();check();bill();const b=d.bills[0];
+ assert.equal(b.total,3400);assert.equal(b.received,500);assert.equal(b.due,2900)
+});
+test('代投日限、月限、余额保护线约束代投，外部写入失败时保留已发生成本',()=>{
+ const {a,x,own,scan,create,latest,rules,op,run}=sharedFixture();
+ assert.throws(()=>own(1001),/最多/);
+ assert.throws(()=>rules({daily:4000,managed:2400}),/不能超过/);
+ rules({daily:2400,managed:2400});assert.throws(()=>own(401),/最多/);
+ rules({floor:7900});assert.throws(()=>own(101),/最多/);own(100);assert.equal(x.state,'已暂停');assert.equal(a.cash,7900);
+ create({spend:200,daily:500});scan({pauseFault:true});assert.equal(a.cash,7700);assert.equal(latest().stop,'暂停失败');assert.equal(latest().status,'投放中');
+ op('sharedStop');assert.equal(latest().status,'已暂停');assert.equal(a.cash,7700);
+ assert.throws(()=>run('adAction',{op:'开启',ids:[x.id]}),/余额底线/);
+})
+
+
+test('客户预付款抵扣与撤销都不会改变媒体余额，撤销需要重新核对',()=>{
+ const {a,d,create,scan,top,assign,approve,receive,op,check,bill}=sharedFixture(1);
+ top('客户充值',500);create({spend:250});scan();assign('按代投计费');approve();
+ receive(200,'抵扣-1','预付款抵扣');assert.equal(a.cash,7750);assert.equal(a.credit,300);check();
+ const flow=d.flows[0].id;assert.throws(()=>op('sharedVoid',{flow}),/权限/);
+ op('sharedVoid',{flow,note:'错录'},'finance');assert.equal(a.credit,500);assert.equal(a.cash,7750);
+ assert.throws(()=>op('sharedVoid',{flow},'finance'),/未撤销/);
+ assert.throws(bill,/重新核对/);receive(250,'抵扣-2','预付款抵扣');check();bill();
+ assert.equal(a.credit,250);assert.equal(d.bills[0].fee,112.5);assert.equal(d.bills[0].due,2112.5)
+});
+test('共用账户不混用客户资金，零自投限额即时检查，接管时拆分同广告同日消耗',()=>{
+ const {a,d,rules,create,scan,latest,req,allow,run,assign,approve,check,bill}=sharedFixture();
+ assert.throws(()=>rules({self:2100}),/合计/);
+ assert.throws(()=>rules({auto:true,canPause:false}),/权限/);
+ assert.throws(()=>run('fund',{kind:'媒体充值',memo:'冲抵',value:100}),/有效选项/);
+ assert.throws(()=>run('import',{rows:d.rows}),/共用垫资/);
+ rules({self:0});create({spend:10});scan();const t=latest();assert.equal(t.status,'已暂停');
+ req();allow();assert.equal(t.stage,'已接管');assign();approve();
+ run('adAction',{op:'开启',ids:[t.ad]});run('sync4',{kind:'报表同步',targetAd:t.ad,increment:90});check();bill();
+ const b=d.bills[0];assert.equal(b.byClient,10);assert.equal(b.byDSP,2090);assert.equal(b.fee,104.5);assert.equal(b.total,2204.5);assert.equal(a.cash,7900)
+});
+
